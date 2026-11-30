@@ -1,0 +1,256 @@
+\section{Phân tích tác nhân và Use Case}
+
+\subsection{Xác định tác nhân}
+
+TravelTrip hướng đến đối tượng sử dụng là các nhóm du khách tự tổ chức chuyến đi. Bên cạnh sự tương tác của người dùng, hệ thống còn cần trao đổi dữ liệu với các dịch vụ bên ngoài để hỗ trợ những nghiệp vụ liên quan đến xác thực, khám phá địa điểm, lưu trữ hình ảnh và khai thác thông tin vị trí.
+
+Ranh giới hệ thống bao gồm ứng dụng phía người dùng, Backend và các thành phần quản lý dữ liệu nội bộ. Những cá nhân, thiết bị hoặc hệ thống nằm ngoài ranh giới và có tương tác với các chức năng của TravelTrip được xác định là tác nhân.
+
+Trong phạm vi phân tích, các tác nhân được phân thành hai nhóm: tác nhân chính (Primary Actor), đại diện cho những người sử dụng hệ thống để thực hiện các mục tiêu nghiệp vụ; và tác nhân hỗ trợ (Supporting Actor), cung cấp dữ liệu hoặc dịch vụ cần thiết cho quá trình thực hiện các chức năng của hệ thống.
+
+\textbf{a. Tác nhân chính (Primary Actors)}
+
+Quyền hạn của người dùng trong TravelTrip được xác định theo phạm vi từng chuyến đi. Một người dùng có thể giữ vai trò chủ sở hữu trong chuyến đi này nhưng là người điều phối hoặc thành viên trong chuyến đi khác.
+
+Khi tạo một chuyến đi, người dùng trở thành chủ sở hữu của chuyến đi đó. Những người dùng khác có thể tham gia thông qua lời mời và được gán vai trò phù hợp.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.28\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|p{\dimexpr0.72\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|}
+\caption{Các tác nhân chính của hệ thống}\label{tab:tac-nhan-chinh}\\
+\hline
+\textbf{Actor} & \textbf{Mô tả} \\ \hline
+\endfirsthead
+\caption[]{Các tác nhân chính của hệ thống (tiếp theo)}\\
+\hline
+\textbf{Actor} & \textbf{Mô tả} \\ \hline
+\endhead
+Guest & Người chưa xác thực, có thể đăng ký tài khoản, đăng nhập hoặc thực hiện khôi phục mật khẩu. \\ \hline
+User & Người dùng đã xác thực, có thể quản lý thông tin cá nhân, khám phá địa điểm, tạo chuyến đi và phản hồi lời mời tham gia. \\ \hline
+Owner & Chủ sở hữu chuyến đi, có quyền quản lý thành viên, phân quyền, chuyển giao quyền sở hữu, quyết định lựa chọn địa điểm, quản lý lịch trình và xác nhận bắt đầu hoặc kết thúc chuyến đi. \\ \hline
+Editor & Thành viên có quyền tham gia đóng góp ý kiến, chỉnh sửa thông tin chuyến đi, quyết định lựa chọn địa điểm, quản lý lịch trình và cập nhật trạng thái thực hiện hoạt động theo phạm vi thiết kế. \\ \hline
+Member & Thành viên có quyền xem thông tin chuyến đi, đề xuất địa điểm, bình luận và biểu quyết, nhưng không có quyền quyết định lựa chọn địa điểm, trực tiếp chỉnh sửa lịch trình hoặc thay đổi trạng thái thực hiện hoạt động. \\ \hline
+\end{longtable}
+
+Guest và User biểu diễn các vai trò tương tác với hệ thống tương ứng với tình trạng xác thực. Owner, Editor và Member là các vai trò của người dùng trong phạm vi một chuyến đi cụ thể, không phải các loại tài khoản độc lập.
+
+Việc phân chia vai trò nhằm bảo đảm các thành viên có thể tham gia đóng góp ý kiến, đồng thời giới hạn quyền thực hiện những thao tác ảnh hưởng trực tiếp đến kế hoạch chung. Quyền thực hiện một thao tác còn phụ thuộc vào trạng thái của chuyến đi và đối tượng nghiệp vụ liên quan.
+
+\textbf{b. Tác nhân hỗ trợ (Supporting Actors)}
+
+Để đáp ứng các yêu cầu nghiệp vụ, TravelTrip sử dụng các hệ thống và dịch vụ bên ngoài nhằm bổ sung những khả năng không được thực hiện trực tiếp bởi hệ thống.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.28\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|p{\dimexpr0.72\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|}
+\caption{Các tác nhân hỗ trợ của hệ thống}\label{tab:tac-nhan-ho-tro}\\
+\hline
+\textbf{Actor} & \textbf{Mô tả} \\ \hline
+\endfirsthead
+\caption[]{Các tác nhân hỗ trợ của hệ thống (tiếp theo)}\\
+\hline
+\textbf{Actor} & \textbf{Mô tả} \\ \hline
+\endhead
+Identity Provider (Google) & Cung cấp dịch vụ xác thực danh tính người dùng thông qua Google OAuth2/OIDC. \\ \hline
+Place Provider (Google Places API) & Cung cấp dữ liệu tìm kiếm, thông tin chi tiết và dữ liệu vị trí của các địa điểm. \\ \hline
+Email Service (Resend) & Hỗ trợ gửi email xác thực tài khoản và khôi phục mật khẩu. \\ \hline
+Object Storage Service (Cloudflare R2) & Hỗ trợ lưu trữ và truy xuất dữ liệu hình ảnh của hệ thống. \\ \hline
+Device Location Service & Cung cấp thông tin tọa độ vị trí của người dùng để hỗ trợ các nghiệp vụ tìm kiếm địa điểm lân cận và theo dõi hành trình. \\ \hline
+Map and Route Provider & Cung cấp dữ liệu bản đồ, tuyến đường, khoảng cách và thời gian di chuyển phục vụ việc xây dựng và sử dụng lịch trình. \\ \hline
+\end{longtable}
+
+Trong đó, Device Location Service và Map and Route Provider được xác định theo phạm vi thiết kế tổng thể của hệ thống. Mức độ tích hợp và hoàn thiện của các dịch vụ này được đánh giá dựa trên kết quả hiện thực thực tế.
+
+\subsection{Use Case tổng quan}
+
+Dựa trên các yêu cầu chức năng và tác nhân đã xác định, sơ đồ Use Case tổng quan được xây dựng nhằm mô tả phạm vi chức năng của TravelTrip và các tương tác giữa hệ thống với những tác nhân bên ngoài.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{images/chap3/TravelTrip_UseCase.png}
+\vspace{3mm}
+\caption{Sơ đồ Use Case tổng quan của hệ thống TravelTrip}
+\label{fig:use-case-tong-quan}
+\end{figure}
+
+Các chức năng quản lý tài khoản, khám phá địa điểm và tạo chuyến đi được thực hiện ở phạm vi người dùng. Các nghiệp vụ quản lý thành viên, cộng tác lựa chọn địa điểm và xây dựng lịch trình được kiểm soát theo vai trò của người dùng trong từng chuyến đi.
+
+Trong sơ đồ, Trip Participant được sử dụng như một tác nhân tổng quát để biểu diễn những tương tác chung của các thành viên trong chuyến đi. Trip Planner biểu diễn nhóm tác nhân có quyền điều phối và xây dựng kế hoạch, bao gồm Owner và Editor. Các tác nhân tổng quát này phục vụ việc mô hình hóa những tương tác chung, không phải các vai trò phân quyền độc lập của hệ thống.
+
+Owner chịu trách nhiệm quản lý thành viên, phân quyền và thực hiện các thay đổi quan trọng đối với vòng đời chuyến đi. Owner và Editor có quyền điều phối kế hoạch, quyết định lựa chọn địa điểm, quản lý lịch trình và sử dụng chức năng hỗ trợ xây dựng lịch trình. Tất cả thành viên đều có thể tham gia đóng góp ý kiến và theo dõi kế hoạch chung.
+
+Các tác nhân hỗ trợ tương tác với những Use Case tương ứng để cung cấp dữ liệu hoặc dịch vụ cần thiết cho hệ thống.
+
+Để làm rõ những tương tác nghiệp vụ đặc trưng của TravelTrip, các kịch bản sử dụng tiêu biểu được trình bày tại mục tiếp theo.
+
+\subsection{Kịch bản các Use Case chính}
+
+Các kịch bản Use Case được lựa chọn dựa trên mức độ quan trọng đối với quá trình cộng tác lập kế hoạch. Mỗi kịch bản mô tả mục tiêu, tác nhân tham gia, điều kiện thực hiện, luồng tương tác chính và các tình huống thay thế hoặc ngoại lệ có ảnh hưởng trực tiếp đến kết quả nghiệp vụ.
+
+\textbf{a. Tạo chuyến đi và mời thành viên}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.28\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|p{\dimexpr0.72\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|}
+\caption{Kịch bản tạo chuyến đi và mời thành viên}\label{tab:tao-chuyen-di-moi-thanh-vien}\\
+\hline
+\textbf{Field} & \textbf{Description} \\ \hline
+\endfirsthead
+\caption[]{Kịch bản tạo chuyến đi và mời thành viên (tiếp theo)}\\
+\hline
+\textbf{Field} & \textbf{Description} \\ \hline
+\endhead
+Use Case Name & Tạo chuyến đi và mời thành viên \\ \hline
+Primary Actors & User, Owner, người dùng được mời \\ \hline
+Goal & Khởi tạo chuyến đi và hình thành nhóm cộng tác lập kế hoạch. \\ \hline
+Preconditions & Người tạo chuyến đi đã đăng nhập hệ thống. \\ \hline
+Main Flow & 
+\begin{enumerate}
+\item Người dùng nhập các thông tin cơ bản của chuyến đi.
+\item Hệ thống kiểm tra thông tin, tạo chuyến đi và gán vai trò Owner cho người tạo.
+\item Owner lựa chọn người dùng cần mời và chỉ định vai trò Editor hoặc Member.
+\item Hệ thống tạo lời mời.
+\item Người nhận truy cập lời mời và xác nhận tham gia.
+\item Hệ thống bổ sung người nhận vào danh sách thành viên với vai trò tương ứng.
+\end{enumerate}
+ \\ \hline
+Alternative Flows & 
+\begin{itemize}
+\item A1. Owner có thể tiếp tục lập kế hoạch mà chưa mời thành viên.
+\item A2. Người nhận có thể từ chối lời mời.
+\end{itemize}
+ \\ \hline
+Exception Flows & 
+\begin{itemize}
+\item E1. Hệ thống từ chối yêu cầu tạo chuyến đi nếu thông tin không hợp lệ.
+\item E2. Hệ thống từ chối lời mời nếu người nhận đã thuộc chuyến đi hoặc đã có lời mời hợp lệ đang chờ xử lý.
+\item E3. Hệ thống không cho phép chấp nhận lời mời đã hết hạn hoặc đã được xử lý.
+\end{itemize}
+ \\ \hline
+Postconditions & Chuyến đi được tạo với một Owner; các thành viên chấp nhận lời mời được cấp quyền tương ứng. \\ \hline
+\end{longtable}
+
+\textbf{b. Khám phá địa điểm}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.28\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|p{\dimexpr0.72\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|}
+\caption{Kịch bản khám phá địa điểm}\label{tab:kham-pha-dia-diem}\\
+\hline
+\textbf{Field} & \textbf{Description} \\ \hline
+\endfirsthead
+\caption[]{Kịch bản khám phá địa điểm (tiếp theo)}\\
+\hline
+\textbf{Field} & \textbf{Description} \\ \hline
+\endhead
+Use Case Name & Khám phá địa điểm \\ \hline
+Primary Actor & User \\ \hline
+Supporting Actor & Place Provider \\ \hline
+Goal & Tìm kiếm và tra cứu thông tin về những địa điểm phù hợp với nhu cầu du lịch. \\ \hline
+Preconditions & Người dùng đã đăng nhập hệ thống. \\ \hline
+Main Flow & 
+\begin{enumerate}
+\item Người dùng nhập tên hoặc từ khóa tìm kiếm địa điểm.
+\item Hệ thống thực hiện tìm kiếm từ nguồn dữ liệu phù hợp.
+\item Danh sách địa điểm được hiển thị cho người dùng.
+\item Người dùng lựa chọn một địa điểm quan tâm.
+\item Hệ thống truy xuất thông tin cần thiết và hiển thị nội dung chi tiết của địa điểm.
+\end{enumerate}
+ \\ \hline
+Alternative Flows & 
+\begin{itemize}
+\item A1. Khi tìm kiếm theo tên hoặc từ khóa không có kết quả trong dữ liệu nội bộ, hệ thống sử dụng Place Provider nếu dịch vụ khả dụng.
+\item A2. Trong phạm vi chuyến đi, thành viên có thể khám phá các địa điểm được hệ thống gợi ý dựa trên sở thích của nhóm theo chức năng hỗ trợ lập kế hoạch được thiết kế.
+\item A3. Nếu không tìm thấy địa điểm phù hợp, hệ thống hiển thị trạng thái không có kết quả.
+\end{itemize}
+ \\ \hline
+Exception Flows & 
+\begin{itemize}
+\item E1. Khi dữ liệu đầu vào không hợp lệ, hệ thống thông báo lỗi tương ứng.
+\item E2. Khi dịch vụ bên ngoài gặp lỗi, hệ thống thông báo trạng thái phù hợp cho người dùng.
+\end{itemize}
+ \\ \hline
+Postconditions & Người dùng có thể xem thông tin địa điểm và sử dụng địa điểm đã lựa chọn cho quá trình lập kế hoạch. \\ \hline
+\end{longtable}
+
+\textbf{c. Cộng tác lựa chọn địa điểm}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.28\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|p{\dimexpr0.72\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|}
+\caption{Kịch bản cộng tác lựa chọn địa điểm}\label{tab:cong-tac-lua-chon-dia-diem}\\
+\hline
+\textbf{Field} & \textbf{Description} \\ \hline
+\endfirsthead
+\caption[]{Kịch bản cộng tác lựa chọn địa điểm (tiếp theo)}\\
+\hline
+\textbf{Field} & \textbf{Description} \\ \hline
+\endhead
+Use Case Name & Cộng tác lựa chọn địa điểm \\ \hline
+Primary Actors & Owner, Editor, Member \\ \hline
+Goal & Thu thập ý kiến của các thành viên và thống nhất lựa chọn địa điểm cho chuyến đi. \\ \hline
+Preconditions & Người dùng là thành viên hợp lệ của chuyến đi và chuyến đi đang ở trạng thái cho phép lập kế hoạch. \\ \hline
+Main Flow & 
+\begin{enumerate}
+\item Một thành viên lựa chọn địa điểm và đề xuất địa điểm đó vào chuyến đi.
+\item Hệ thống ghi nhận đề xuất với trạng thái PROPOSED.
+\item Các thành viên xem thông tin đề xuất, tham gia bình luận và biểu quyết nếu có nhu cầu.
+\item Owner hoặc Editor xem xét thông tin và ý kiến của nhóm.
+\item Owner hoặc Editor xác nhận chấp nhận đề xuất.
+\item Hệ thống cập nhật trạng thái đề xuất thành ACCEPTED và cập nhật thông tin liên quan cho các thành viên.
+\end{enumerate}
+ \\ \hline
+Alternative Flows & 
+\begin{itemize}
+\item A1. Owner hoặc Editor có thể từ chối đề xuất, hệ thống cập nhật trạng thái thành REJECTED.
+\item A2. Owner hoặc Editor có thể mở lại đề xuất đã được chấp nhận hoặc từ chối để nhóm tiếp tục xem xét.
+\item A3. Đề xuất có thể tiếp tục duy trì trạng thái PROPOSED khi nhóm chưa đưa ra quyết định.
+\end{itemize}
+ \\ \hline
+Exception Flows & 
+\begin{itemize}
+\item E1. Hệ thống không tạo trùng đề xuất cho cùng một địa điểm trong chuyến đi.
+\item E2. Các thao tác không phù hợp với quyền hạn của thành viên bị từ chối.
+\item E3. Các thao tác không phù hợp với trạng thái chuyến đi hoặc trạng thái đề xuất bị từ chối.
+\end{itemize}
+ \\ \hline
+Postconditions & Đề xuất và các ý kiến đóng góp được lưu lại. Những địa điểm được chấp nhận có thể được đưa vào lịch trình. \\ \hline
+\end{longtable}
+
+\textbf{d. Xây dựng và điều chỉnh lịch trình}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.28\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|p{\dimexpr0.72\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|}
+\caption{Kịch bản xây dựng và điều chỉnh lịch trình}\label{tab:xay-dung-dieu-chinh-lich-trinh}\\
+\hline
+\textbf{Field} & \textbf{Description} \\ \hline
+\endfirsthead
+\caption[]{Kịch bản xây dựng và điều chỉnh lịch trình (tiếp theo)}\\
+\hline
+\textbf{Field} & \textbf{Description} \\ \hline
+\endhead
+Use Case Name & Xây dựng và điều chỉnh lịch trình \\ \hline
+Primary Actors & Owner, Editor \\ \hline
+Goal & Tổ chức những địa điểm đã được thống nhất thành lịch trình theo từng ngày thông qua phương thức thủ công hoặc có hỗ trợ thuật toán. \\ \hline
+Preconditions & Người dùng có quyền chỉnh sửa lịch trình, chuyến đi cho phép lập kế hoạch và có địa điểm đã được chấp nhận. \\ \hline
+Main Flow & 
+\begin{enumerate}
+\item Người dùng lựa chọn địa điểm đã được chấp nhận để đưa vào lịch trình.
+\item Người dùng xác định ngày thực hiện hoạt động.
+\item Hệ thống tạo hoạt động tương ứng và đưa hoạt động vào lịch trình của ngày đã chọn.
+\item Người dùng xác định hoặc điều chỉnh giờ bắt đầu, thời lượng và các thông tin cần thiết.
+\item Hệ thống kiểm tra tính hợp lệ của dữ liệu và lưu thay đổi.
+\item Lịch trình được cập nhật để các thành viên theo dõi.
+\end{enumerate}
+ \\ \hline
+Alternative Flows & 
+\begin{itemize}
+\item A1. Hoạt động có thể được lưu khi chưa xác định giờ cụ thể.
+\item A2. Người dùng có thể chuyển hoạt động sang ngày khác hoặc điều chỉnh thời gian và thời lượng.
+\item A3. Khi các hoạt động chồng lấn, hệ thống hiển thị tình trạng chồng lấn để người dùng chủ động điều chỉnh, không tự động thay đổi lịch trình.
+\item A4. Khi hoạt động bị loại khỏi lịch trình, địa điểm tương ứng được đưa về trạng thái ACCEPTED.
+\item A5. Theo phương thức lập lịch có hỗ trợ thuật toán, người dùng có thể yêu cầu hệ thống đề xuất lịch trình từ tập địa điểm đã được lựa chọn và các ràng buộc của chuyến đi. Người dùng xem xét phương án trước khi quyết định áp dụng hoặc tiếp tục lập lịch thủ công.
+\end{itemize}
+ \\ \hline
+Exception Flows & 
+\begin{itemize}
+\item E1. Hệ thống từ chối yêu cầu nếu người dùng không có quyền chỉnh sửa hoặc chuyến đi không cho phép lập kế hoạch.
+\item E2. Hệ thống từ chối dữ liệu không hợp lệ, chẳng hạn ngày thực hiện nằm ngoài khoảng thời gian của chuyến đi.
+\item E3. Khi phát sinh xung đột chỉnh sửa đồng thời, hệ thống từ chối thay đổi không hợp lệ và yêu cầu người dùng cập nhật dữ liệu mới nhất.
+\item E4. Trong phương thức có hỗ trợ thuật toán, nếu dữ liệu đầu vào chưa đáp ứng yêu cầu hoặc thuật toán không tìm được phương án khả thi, hệ thống thông báo kết quả và giữ nguyên lịch trình hiện tại.
+\end{itemize}
+ \\ \hline
+Postconditions & Lịch trình được lưu dưới dạng các hoạt động có cấu trúc theo ngày và có thể tiếp tục được điều chỉnh trong phạm vi quyền hạn cho phép. \\ \hline
+\end{longtable}
+
+Các kịch bản trên phản ánh những tương tác chính trong quá trình hình thành kế hoạch chuyến đi, từ khởi tạo nhóm, khám phá địa điểm đến thống nhất lựa chọn và xây dựng lịch trình. Mối liên hệ giữa các nghiệp vụ được trình bày tại mục 3.3, trong khi các quy tắc phân quyền, quản lý trạng thái và xử lý dữ liệu được làm rõ tại mục 3.6.

@@ -1,0 +1,58 @@
+\section{Phân tích yêu cầu hệ thống}
+
+Xuất phát từ mục tiêu và phạm vi đề tài đã xác định ở Chương~\ref{chap:1}, TravelTrip cần cung cấp một không gian làm việc chung để các thành viên có thể khám phá địa điểm, trao đổi ý kiến, thống nhất lựa chọn và xây dựng lịch trình cho chuyến đi.
+
+Các yêu cầu hệ thống được phân thành hai nhóm: yêu cầu chức năng, xác định những nghiệp vụ mà hệ thống cần cung cấp; và yêu cầu phi chức năng, xác định các đặc tính chất lượng cần được bảo đảm trong quá trình thiết kế và hiện thực.
+
+\subsection{Yêu cầu chức năng}
+
+Các yêu cầu chức năng được xác định dựa trên quá trình tổ chức chuyến đi của người dùng, trong đó tập trung vào các nghiệp vụ quản lý chuyến đi, khám phá địa điểm, cộng tác lập kế hoạch và hỗ trợ xây dựng lịch trình.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.12\textwidth-2\tabcolsep-1.34\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.25\textwidth-2\tabcolsep-1.34\arrayrulewidth\relax}|p{\dimexpr0.63\textwidth-2\tabcolsep-1.34\arrayrulewidth\relax}|}
+\caption{Các yêu cầu chức năng chính của hệ thống}\label{tab:yeu-cau-chuc-nang}\\
+\hline
+\textbf{Mã} & \textbf{Nhóm chức năng} & \textbf{Mô tả yêu cầu} \\ \hline
+\endfirsthead
+\caption[]{Các yêu cầu chức năng chính của hệ thống (tiếp theo)}\\
+\hline
+\textbf{Mã} & \textbf{Nhóm chức năng} & \textbf{Mô tả yêu cầu} \\ \hline
+\endhead
+FR01 & Quản lý tài khoản & Cho phép người dùng đăng ký, xác thực và quản lý thông tin cá nhân. Tài khoản là cơ sở để xác định danh tính của người dùng trong quá trình tham gia các chuyến đi. \\ \hline
+FR02 & Quản lý chuyến đi & Cho phép tạo, tra cứu và cập nhật thông tin chuyến đi, bao gồm điểm đến, thời gian và các thông tin liên quan. Quản lý chuyến đi theo từng trạng thái trong vòng đời của chuyến đi. \\ \hline
+FR03 & Quản lý thành viên & Hỗ trợ gửi và phản hồi lời mời tham gia, quản lý danh sách thành viên, phân quyền theo ba vai trò Owner, Editor, Member và chuyển giao quyền sở hữu chuyến đi. \\ \hline
+FR04 & Khám phá địa điểm & Hỗ trợ tìm kiếm theo tên, từ khóa hoặc vị trí lân cận; tra cứu thông tin địa điểm như địa chỉ, tọa độ, hình ảnh và giờ hoạt động khi dữ liệu khả dụng. \\ \hline
+FR05 & Cộng tác lựa chọn địa điểm & Cho phép thành viên đề xuất các địa điểm quan tâm, bình luận và biểu quyết. Owner và Editor có thể chấp nhận, từ chối hoặc mở lại đề xuất để tiếp tục xem xét. \\ \hline
+FR06 & Quản lý lịch trình & Cho phép đưa các địa điểm đã được chấp nhận vào lịch trình, phân bổ hoạt động theo ngày, điều chỉnh thời gian và thời lượng tham quan. Hỗ trợ nhận biết các hoạt động chồng lấn để người dùng chủ động điều chỉnh kế hoạch. \\ \hline
+FR07 & Cộng tác và cập nhật thông tin & Hỗ trợ cập nhật những thay đổi liên quan đến chuyến đi giữa các thành viên, nhận thông báo về các sự kiện nghiệp vụ và ghi nhận lịch sử thay đổi quan trọng. \\ \hline
+FR08 & Gợi ý địa điểm và tối ưu lịch trình & Hỗ trợ gợi ý địa điểm dựa trên sở thích và mức độ am hiểu điểm đến của các thành viên. Từ tập địa điểm đã được nhóm lựa chọn, hệ thống đề xuất lịch trình hướng đến tối đa hóa mức độ hữu dụng và đáp ứng các ràng buộc của chuyến đi. Người dùng có thể xem xét và quyết định áp dụng phương án được đề xuất. \\ \hline
+FR09 & Thực hiện và tổng hợp hành trình & Hỗ trợ theo dõi lịch trình, xem bản đồ và tuyến đường, cập nhật kết quả thực hiện hoạt động, ghi nhận những thay đổi và xem lại hành trình sau khi chuyến đi kết thúc. \\ \hline
+\end{longtable}
+
+Các nhóm chức năng trên hình thành nền tảng cho quá trình tổ chức và quản lý chuyến đi theo nhóm. Trong đó, khám phá địa điểm, cộng tác lựa chọn địa điểm và quản lý lịch trình là những nghiệp vụ có mối liên hệ trực tiếp với nhau.
+
+Chức năng gợi ý địa điểm và tối ưu lịch trình đóng vai trò hỗ trợ quá trình ra quyết định của nhóm, giúp người dùng lựa chọn những địa điểm phù hợp và xây dựng phương án lịch trình đáp ứng các ràng buộc của chuyến đi. Phương pháp mô hình hóa và giải quyết bài toán này được trình bày riêng tại Chương~\ref{chap:4}.
+
+Các yêu cầu chức năng phản ánh phạm vi thiết kế tổng thể của đề tài. Mức độ hoàn thiện của từng chức năng được xác định dựa trên kết quả hiện thực và kiểm thử thực tế tại Chương~\ref{chap:5} và Chương~\ref{chap:6}.
+
+\subsection{Yêu cầu phi chức năng}
+
+Bên cạnh việc đáp ứng các nghiệp vụ đã xác định, hệ thống cần bảo đảm các đặc tính về bảo mật, tính nhất quán dữ liệu, hiệu năng, khả năng sử dụng và khả năng mở rộng.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.12\textwidth-2\tabcolsep-1.34\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.25\textwidth-2\tabcolsep-1.34\arrayrulewidth\relax}|p{\dimexpr0.63\textwidth-2\tabcolsep-1.34\arrayrulewidth\relax}|}
+\caption{Các yêu cầu phi chức năng của hệ thống}\label{tab:yeu-cau-phi-chuc-nang}\\
+\hline
+\textbf{Mã} & \textbf{Yêu cầu} & \textbf{Mô tả} \\ \hline
+\endfirsthead
+\caption[]{Các yêu cầu phi chức năng của hệ thống (tiếp theo)}\\
+\hline
+\textbf{Mã} & \textbf{Yêu cầu} & \textbf{Mô tả} \\ \hline
+\endhead
+NFR01 & Bảo mật và kiểm soát truy cập & Các tài nguyên riêng tư của chuyến đi chỉ được truy cập bởi những người dùng có quyền phù hợp. Các thao tác thay đổi dữ liệu phải được kiểm tra quyền hạn tại phía máy chủ. \\ \hline
+NFR02 & Tính toàn vẹn và nhất quán dữ liệu & Bảo đảm sự nhất quán giữa thông tin chuyến đi, thành viên, địa điểm đề xuất và lịch trình. Hạn chế nguy cơ mất dữ liệu hoặc ghi đè ngoài ý muốn khi nhiều thành viên thực hiện thao tác đồng thời. \\ \hline
+NFR03 & Hiệu năng và khả năng phản hồi & Các thao tác tìm kiếm, truy xuất và cập nhật thông tin cần có thời gian phản hồi phù hợp với quá trình tương tác của người dùng. Hạn chế những truy vấn và yêu cầu đến dịch vụ bên ngoài không cần thiết. \\ \hline
+NFR04 & Khả năng sử dụng & Giao diện được thiết kế theo định hướng thiết bị di động, hỗ trợ người dùng theo dõi thông tin chuyến đi, thực hiện thao tác cộng tác và chỉnh sửa lịch trình một cách thuận tiện. \\ \hline
+NFR05 & Khả năng bảo trì và mở rộng & Các thành phần hệ thống cần được tổ chức theo trách nhiệm rõ ràng, hạn chế sự phụ thuộc trực tiếp giữa các nghiệp vụ và dịch vụ bên ngoài, tạo điều kiện cho việc tích hợp thuật toán và mở rộng chức năng. \\ \hline
+NFR06 & Khả năng xử lý lỗi & Hệ thống cần phát hiện dữ liệu không hợp lệ, xử lý các lỗi phát sinh trong quá trình tương tác và thông báo trạng thái phù hợp cho người dùng, tránh hiển thị kết quả không phản ánh đúng dữ liệu thực tế. \\ \hline
+\end{longtable}
+
+Các yêu cầu phi chức năng là cơ sở để lựa chọn kiến trúc và thiết kế các cơ chế xử lý của hệ thống. Đặc biệt, tính nhất quán dữ liệu và kiểm soát truy cập có vai trò quan trọng đối với TravelTrip do đặc thù nhiều thành viên cùng tham gia vào một chuyến đi và có quyền hạn khác nhau.

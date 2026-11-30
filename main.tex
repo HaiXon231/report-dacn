@@ -1,0 +1,100 @@
+\documentclass[12pt]{report}
+
+\input{preamble.tex}
+
+\begin{document}
+
+% --- TITLE PAGE ---
+\def\thepage{Cover}
+\input{frontmatter/titlepage.tex}
+
+\clearpage
+
+% --- FRONT MATTER ---
+\pagestyle{empty}
+\pagenumbering{roman}
+
+\input{chapters/0-mo-dau/loicamdoan.tex}
+
+\input{chapters/0-mo-dau/loicamon.tex}
+
+\input{chapters/0-mo-dau/tomtat.tex}
+
+\phantomsection
+\pdfbookmark[0]{MỤC LỤC}{contents}
+\tableofcontents
+
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh sách bảng}
+\listoftables
+
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh sách hình vẽ}
+\listoffigures
+
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh sách lệnh}
+\lstlistoflistings
+
+\clearpage
+
+\input{frontmatter/acronyms.tex}
+
+\clearpage
+
+% --- MAIN CONTENT ---
+\pagestyle{fancy}
+\pagenumbering{arabic}
+
+\chapter{Tổng quan về đề tài}
+\label{chap:1}
+\import{chapters/1-tong-quan/}{main.tex}
+
+\chapter{Cơ sở lý thuyết và công nghệ liên quan}
+\label{chap:2}
+\thispagestyle{fancy}
+\import{chapters/2-co-so-ly-thuyet/}{main.tex}
+
+\chapter{Phân tích và thiết kế hệ thống TravelTrip}
+\label{chap:3}
+\thispagestyle{fancy}
+\import{chapters/3-phan-tich-thiet-ke/}{main.tex}
+
+\chapter{Nghiên cứu bài toán gợi ý địa điểm và tối ưu lịch trình du lịch}
+\label{chap:4}
+\thispagestyle{fancy}
+\import{chapters/4-nghien-cuu-thuat-toan/}{main.tex}
+
+\chapter{Hiện thực hệ thống TravelTrip}
+\label{chap:5}
+\thispagestyle{fancy}
+\import{chapters/5-hien-thuc-he-thong/}{main.tex}
+
+\chapter{Kiểm thử và đánh giá}
+\label{chap:6}
+\thispagestyle{fancy}
+\import{chapters/6-kiem-thu-danh-gia/}{main.tex}
+
+\chapter{Tổng kết và hướng phát triển}
+\label{chap:7}
+\thispagestyle{fancy}
+\import{chapters/7-tong-ket/}{main.tex}
+
+% --- TÀI LIỆU THAM KHẢO ---
+\clearpage
+% Keep the heading even before any genuine references have been added.
+\printbibheading[heading=bibintoc, title={TÀI LIỆU THAM KHẢO}]
+\printbibliography[heading=none]
+
+% --- PHỤ LỤC ---
+\clearpage
+\appendix
+\import{chapters/phu-luc/}{main.tex}
+
+\end{document}

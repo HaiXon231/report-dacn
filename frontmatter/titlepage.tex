@@ -1,0 +1,61 @@
+\begin{titlepage}
+    \setlength{\parskip}{0pt}
+    \setlength{\parindent}{0pt}
+    \begin{tikzpicture}[remember picture,overlay]
+    	\draw[black,line width=0.5pt]
+    	($(current page.south west) + (2.5cm,2.0cm)$)
+    	rectangle
+    	($(current page.north east) + (-1.5cm,-2.0cm)$);
+        
+    	\draw[black,line width=4pt]
+    	($(current page.south west) + (2.6cm,2.1cm)$)
+    	rectangle
+    	($(current page.north east) + (-1.6cm,-2.1cm)$);
+    \end{tikzpicture}%
+    
+    \centering
+    \fontsize{15pt}{17pt}\selectfont
+    \textbf{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH \\
+        TRƯỜNG ĐẠI HỌC BÁCH KHOA \\
+        KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
+    
+    \vspace*{1cm}
+    
+    \includegraphics[width=4cm]{images/logo_hcmut.jpg}
+    
+    \vspace*{1cm}
+    
+    \begin{tikzpicture}
+        \draw[white] (0, 2.5) -- (\textwidth, 2.5);
+        
+        \node at (.5\textwidth, 2) {\fontsize{15}{17}\selectfont\textbf{BÁO CÁO}};
+        \node at (.5\textwidth, 1.2) {\fontsize{15}{17}\selectfont\textbf{ĐỒ ÁN CHUYÊN NGÀNH}};
+        
+        \node at (.5\textwidth, -0.3) {\fontsize{18}{20}\selectfont\textbf{XÂY DỰNG NỀN TẢNG}};
+        \node at (.5\textwidth, -1.2) {\fontsize{18}{20}\selectfont\textbf{HỖ TRỢ KHÁM PHÁ VÀ QUẢN LÝ}};
+        \node at (.5\textwidth, -2.1) {\fontsize{18}{20}\selectfont\textbf{HÀNH TRÌNH DU LỊCH}};
+        
+        \node at (.5\textwidth, -3.5) {\fontsize{14}{16}\selectfont\textbf{NGÀNH: KHOA HỌC MÁY TÍNH}};
+    \end{tikzpicture}\par
+    
+    \vspace{.5cm}
+    \begin{table}[h!]
+        \raggedleft
+        \bfseries
+        \renewcommand{\arraystretch}{1.2}
+        \begin{tabular}{llc}
+            HỘI ĐỒNG: & Đồ án chuyên ngành ... & \\
+            GVHD:     & TS. Lê Thanh Vân & \\
+            TKHĐ:     & TS. Lê Thanh Vân & \\
+                      & ---o0o--- & \\
+            SVTH 1: & Võ Lâm Gia Bảo         & 2310273 \\
+            SVTH 2: & Nguyễn Hữu Thiên Cường & 2310393 \\
+            SVTH 3: & Đặng Hải Sơn           & 2312955 \\
+        \end{tabular}
+    \end{table}
+    
+    \begin{center}
+        \vspace{0.2cm}
+        {TP. HỒ CHÍ MINH, 12/2026}
+    \end{center}
+\end{titlepage}

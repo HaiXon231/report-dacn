@@ -1,0 +1,8 @@
+\chapter*{Danh mục từ viết tắt}
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
+\begingroup
+    % The heading above remains visible while the acronym database is empty.
+    \renewcommand*{\glossarysection}[2][]{}
+    \printglossary[type=\acronymtype]
+\endgroup

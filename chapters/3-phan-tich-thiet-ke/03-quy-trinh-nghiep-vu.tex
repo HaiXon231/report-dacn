@@ -1,0 +1,56 @@
+\section{Thiết kế quy trình nghiệp vụ}
+
+Quy trình nghiệp vụ của TravelTrip được thiết kế theo vòng đời của một chuyến đi, bao gồm ba giai đoạn chính: chuẩn bị và lập kế hoạch, thực hiện chuyến đi và tổng hợp hành trình. Trong đó, giai đoạn chuẩn bị và lập kế hoạch giữ vai trò trọng tâm, kết hợp quá trình khám phá địa điểm, cộng tác ra quyết định và xây dựng lịch trình phù hợp với nhu cầu của nhóm.
+
+Khác với phương thức lập kế hoạch cá nhân, việc tổ chức chuyến đi theo nhóm đòi hỏi sự phối hợp giữa nhiều thành viên có sở thích, kinh nghiệm và quyền hạn khác nhau. Vì vậy, quy trình nghiệp vụ được xây dựng theo hướng cho phép các thành viên cùng tham gia đóng góp ý kiến, đồng thời xác định rõ trách nhiệm của những người có quyền điều phối và quyết định kế hoạch chung.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{images/chap3/TravelTrip_Business_Workflow.png}
+\vspace{3mm}
+\caption{Quy trình nghiệp vụ tổng thể của hệ thống TravelTrip.}
+\label{fig:quy-trinh-nghiep-vu}
+\end{figure}
+
+\subsection*{a. Khởi tạo chuyến đi và hình thành nhóm}
+
+Quy trình bắt đầu khi người dùng khởi tạo chuyến đi với các thông tin cơ bản như tên chuyến đi, điểm đến và khoảng thời gian dự kiến thực hiện. Hệ thống tạo không gian làm việc chung và gán vai trò Owner cho người tạo.
+
+Owner có thể lập kế hoạch độc lập hoặc gửi lời mời đến những người dùng khác với vai trò phù hợp. Khi lời mời được chấp nhận, hệ thống bổ sung người dùng vào danh sách thành viên và cấp quyền tương ứng. Các thành viên thực hiện khảo sát về sở thích cá nhân và mức độ am hiểu điểm đến, tạo cơ sở cho chức năng gợi ý địa điểm của hệ thống.
+
+Quá trình hình thành nhóm có thể tiếp tục trong suốt giai đoạn lập kế hoạch mà không yêu cầu toàn bộ thành viên phải tham gia ngay từ thời điểm khởi tạo chuyến đi.
+
+\subsection*{b. Khám phá và lựa chọn địa điểm}
+
+TravelTrip hỗ trợ hai phương thức khám phá địa điểm: tìm kiếm chủ động dựa trên nhu cầu của người dùng và tiếp nhận danh sách địa điểm do hệ thống gợi ý dựa trên sở thích của nhóm. Hai phương thức này bổ trợ cho nhau, giúp các thành viên vừa chủ động lựa chọn những địa điểm quan tâm, vừa mở rộng phạm vi khám phá tại điểm đến.
+
+Các địa điểm được quan tâm có thể được đề xuất vào chuyến đi để thành viên cùng xem xét, bình luận và biểu quyết. Dựa trên thông tin địa điểm và ý kiến đóng góp của nhóm, Owner hoặc Editor thực hiện việc chấp nhận hoặc từ chối từng đề xuất. Biểu quyết đóng vai trò hỗ trợ quá trình ra quyết định, không trực tiếp quyết định trạng thái của đề xuất.
+
+Quá trình khám phá, đề xuất và thảo luận có thể được lặp lại trong suốt giai đoạn lập kế hoạch. Những địa điểm được chấp nhận hình thành tập lựa chọn chung, làm cơ sở cho quá trình xây dựng lịch trình.
+
+\subsection*{c. Xây dựng và hoàn thiện lịch trình}
+
+Từ tập địa điểm đã được chấp nhận, Owner và Editor tiến hành xây dựng lịch trình thông qua hai phương thức:
+
+\begin{itemize}
+\item \textbf{Lập lịch thủ công:} Người dùng trực tiếp lựa chọn địa điểm, phân bổ hoạt động theo từng ngày và xác định thời gian thực hiện. Hệ thống cung cấp giao diện lịch trình trực quan, hỗ trợ việc bổ sung, sắp xếp và điều chỉnh các hoạt động theo nhu cầu của nhóm.
+
+\item \textbf{Lập lịch có hỗ trợ thuật toán:} Hệ thống sử dụng tập địa điểm đã được nhóm lựa chọn cùng các thông tin và ràng buộc của chuyến đi để xây dựng phương án lịch trình. Quá trình tối ưu hướng đến việc lựa chọn tập địa điểm có mức độ hữu dụng cao, xác định thứ tự ghé thăm và phân bổ thời gian phù hợp. Phương pháp giải quyết bài toán được trình bày tại Chương~\ref{chap:4}.
+
+\end{itemize}
+
+Lịch trình do hệ thống đề xuất được cung cấp để người dùng xem xét trước khi quyết định áp dụng. Nếu phương án chưa phù hợp hoặc thuật toán không tìm được nghiệm khả thi, người dùng có thể tiếp tục lập lịch thủ công hoặc xem xét lại các địa điểm đã lựa chọn.
+
+Cả hai phương thức đều hướng đến một lịch trình chung có thể tiếp tục được điều chỉnh. Trong quá trình hoàn thiện kế hoạch, nhóm có thể quay lại khám phá, đề xuất và lựa chọn thêm địa điểm khi cần thiết.
+
+Khi đã thống nhất với kế hoạch hiện tại, Owner chủ động xác nhận bắt đầu chuyến đi, chuyển sang giai đoạn thực hiện hành trình.
+
+\subsection*{d. Thực hiện và tổng hợp hành trình}
+
+Trong quá trình thực hiện chuyến đi, các thành viên sử dụng lịch trình chung kết hợp với thông tin bản đồ, vị trí và tuyến đường để theo dõi các hoạt động và hỗ trợ việc di chuyển giữa các địa điểm.
+
+Owner và Editor có thể cập nhật kết quả thực hiện hoạt động và ghi nhận những thay đổi phát sinh so với kế hoạch ban đầu. Thông tin thực hiện được quản lý tách biệt với thông tin lập kế hoạch nhằm duy trì khả năng đối chiếu giữa hành trình dự kiến và hành trình thực tế.
+
+Khi chuyến đi kết thúc, Owner xác nhận hoàn thành chuyến đi. Hệ thống tổng hợp các thông tin đã ghi nhận, cho phép thành viên xem lại lịch trình, các địa điểm đã ghé thăm và kết quả thực hiện hành trình.
+
+Thông qua quy trình trên, TravelTrip hướng đến việc hỗ trợ toàn bộ vòng đời của chuyến đi, trong đó cộng tác nhóm, gợi ý địa điểm và tối ưu lịch trình là những nghiệp vụ trọng tâm. Hệ thống đóng vai trò hỗ trợ quá trình lập kế hoạch và thực hiện hành trình, trong khi quyền quyết định cuối cùng vẫn thuộc về người dùng.
