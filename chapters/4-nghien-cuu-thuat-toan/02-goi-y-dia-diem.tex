@@ -1,2 +1,63 @@
-\section{Mô hình gợi ý địa điểm cho nhóm}
-% TODO: Bổ sung nội dung.
+\section{Gợi ý địa điểm cho nhóm}
+
+Bài toán gợi ý \acrshort{poi} xác định mức độ phù hợp của các địa điểm đối với một nhóm du khách, làm cơ sở để các thành viên xem xét và thống nhất tập ứng viên cho bước xây dựng lịch trình. Gọi $\mathcal M\ne\varnothing$ là tập thành viên và $\mathcal P$ là tập \acrshort{poi} tại điểm đến, gồm các địa điểm tham quan $\mathcal P_A$ và địa điểm ăn uống $\mathcal P_R$, với $\mathcal P=\mathcal P_A\cup\mathcal P_R$ và $\mathcal P_A\cap\mathcal P_R=\varnothing$. Kết quả của bước này gồm điểm hữu dụng của từng \acrshort{poi} và tỷ lệ phân bổ thời gian mong muốn cho các nhóm \acrshort{poi}.
+
+\subsection{Mức độ am hiểu thành phố}
+
+Các \acrshort{poi} được phân thành ba nhóm $\mathcal C=\{\textit{MustVisit},\textit{Popular},\textit{HiddenGem}\}$, tương ứng với các địa điểm tiêu biểu, phổ biến và ít được biết đến. Trong đó, \textit{MustVisit} là tên nhóm địa điểm tiêu biểu, không có nghĩa là bắt buộc phải ghé thăm. Mỗi \acrshort{poi} thuộc đúng một nhóm, với $\mathcal P_c$ là tập \acrshort{poi} thuộc nhóm $c$.
+
+Mỗi thành viên cung cấp mức độ am hiểu thành phố, gồm lần đầu ghé thăm, từng ghé thăm hoặc cư dân địa phương. Từ mức độ này, hệ thống xác định tỷ lệ phân bổ mục tiêu $p_{mc}$ của thành viên $m$ cho nhóm \acrshort{poi} $c$, theo ma trận cấu hình trong Bảng~\ref{tab:ch4:allocation-matrix}. Các tỷ lệ thỏa mãn $p_{mc}\ge0$ và $\sum_{c\in\mathcal C}p_{mc}=1$. Tỷ lệ phân bổ chung được tính bằng trung bình cộng:
+\begin{equation}
+\gamma_c=\frac{1}{|\mathcal M|}\sum_{m\in\mathcal M}p_{mc},
+\qquad \forall c\in\mathcal C.
+\label{eq:ch4:group-allocation}
+\end{equation}
+
+\input{tables/4-1-table.tex}
+
+Các giá trị $\gamma_c$ được chuyển sang bước xây dựng lịch trình để xác định hạn mức thời gian mềm cho từng nhóm \acrshort{poi}. Việc vượt hạn mức được cho phép nhưng chịu phạt theo lượng thời gian vượt.
+
+\subsection{Sở thích của các thành viên}
+
+Gọi $\mathcal T$ là tập thẻ chủ đề mô tả các \acrshort{poi}, chẳng hạn lịch sử, kiến trúc, văn hóa hoặc thiên nhiên. Mỗi \acrshort{poi} $i$ được gắn tập thẻ $\mathcal T_i\subseteq\mathcal T$, còn mỗi thành viên $m$ lựa chọn tập thẻ yêu thích $\mathcal T_m\subseteq\mathcal T$. Tập thẻ được ít nhất một thành viên quan tâm là
+\begin{equation}
+\mathcal T_{\mathrm{grp}}=\bigcup_{m\in\mathcal M}\mathcal T_m.
+\label{eq:ch4:group-tags}
+\end{equation}
+
+Mức độ quan tâm chung đối với thẻ $q$ được xác định bằng tỷ lệ thành viên lựa chọn thẻ đó:
+\begin{equation}
+\omega_q=\frac{|\{m\in\mathcal M:q\in\mathcal T_m\}|}{|\mathcal M|},
+\qquad \forall q\in\mathcal T.
+\label{eq:ch4:tag-interest}
+\end{equation}
+
+Dựa trên các trọng số này, mỗi \acrshort{poi} được đánh giá theo hai thành phần. Điểm phù hợp $f_i$ phản ánh mức độ quan tâm trung bình của nhóm đối với các thẻ của \acrshort{poi}; điểm bao phủ $g_i$ phản ánh phần trọng số sở thích chung được \acrshort{poi} đáp ứng:
+\begin{equation}
+ f_i=\begin{cases}
+ \displaystyle\frac{\sum_{q\in\mathcal T_i}\omega_q}{|\mathcal T_i|},&|\mathcal T_i|>0,\\[6pt]
+ 0,&|\mathcal T_i|=0,
+ \end{cases}
+ \qquad \forall i\in\mathcal P,
+ \label{eq:ch4:poi-fit}
+\end{equation}
+\begin{equation}
+ g_i=\begin{cases}
+ \displaystyle\frac{\sum_{q\in\mathcal T_i}\omega_q}{\sum_{q\in\mathcal T_{\mathrm{grp}}}\omega_q},
+ &\displaystyle\sum_{q\in\mathcal T_{\mathrm{grp}}}\omega_q>0,\\[8pt]
+ 0,&\text{ngược lại},
+ \end{cases}
+ \qquad \forall i\in\mathcal P.
+ \label{eq:ch4:poi-coverage}
+\end{equation}
+
+Với trọng số cân bằng $\beta\in[0,1]$, điểm hữu dụng của \acrshort{poi} $i$ được tính:
+\begin{equation}
+ u_i=\beta f_i+(1-\beta)g_i,
+ \qquad \forall i\in\mathcal P.
+ \label{eq:ch4:poi-utility}
+\end{equation}
+
+Hai thành phần $f_i,g_i$ đều thuộc $[0,1]$, do đó $u_i\in[0,1]$. Giá trị $\beta$ lớn ưu tiên các \acrshort{poi} có thẻ phù hợp tập trung với sở thích của nhóm; giá trị nhỏ ưu tiên các \acrshort{poi} bao phủ nhiều trọng số sở thích chung hơn.
+
+Các \acrshort{poi} được sắp xếp giảm dần theo $u_i$ để các thành viên xem xét và biểu quyết. Kết quả biểu quyết hình thành tập ứng viên $\mathcal P_{\mathrm{cand}}\subseteq\mathcal P$. Tập này cùng điểm hữu dụng $u_i$ và tỷ lệ phân bổ $\gamma_c$ được sử dụng làm đầu vào cho bài toán xây dựng lịch trình; việc một \acrshort{poi} thuộc tập ứng viên không đồng nghĩa với việc \acrshort{poi} đó bắt buộc được ghé thăm.

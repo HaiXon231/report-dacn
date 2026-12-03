@@ -1,2 +1,41 @@
-\section{Cơ sở lý thuyết bài toán xây dựng lộ trình}
-% TODO: Bổ sung nội dung.
+\section{Cơ sở lý thuyết bài toán xây dựng lộ trình du lịch}
+
+\subsection{Bài toán định hướng}
+
+Bài toán định hướng (\textit{Orienteering Problem}, \acrshort{op}) được Tsiligirides đề xuất lần đầu vào năm 1984 \cite{tsiligiridesHeuristicMethodsApplied1984}. Đến năm 1987, Golden, Levy và Vohra chính thức đặt tên cho mô hình này, lấy cảm hứng từ môn thể thao cùng tên \cite{goldenOrienteeringProblem1987}. Trong môn thể thao đó, người chơi xuất phát từ một vị trí ban đầu, đi qua các trạm kiểm soát rải rác trên bản đồ để tích lũy nhiều điểm thưởng nhất và phải quay về đích trước thời hạn quy định.
+
+Về bản chất, \acrshort{op} là sự kết hợp giữa bài toán ba lô (\textit{Knapsack Problem}, \acrshort{kp}) và bài toán người du lịch (\textit{Traveling Salesperson Problem}, \acrshort{tsp}) \cite{ruiz-mezaSystematicLiteratureReview2022}. Khác với \acrshort{tsp} yêu cầu một chu trình ngắn nhất đi qua toàn bộ các đỉnh, \acrshort{op} bị giới hạn bởi ngân sách thời gian hoặc chi phí nên không thể ghé thăm tất cả các đỉnh. Bài toán cần chọn ra một tập con các đỉnh và thứ tự đi qua chúng để tối đa hóa tổng điểm thưởng, trong khi tổng chi phí di chuyển không vượt quá ngưỡng cho phép. Điểm xuất phát và điểm kết thúc có thể trùng nhau hoặc khác nhau tùy ngữ cảnh \cite{gavalasSurveyAlgorithmicApproaches2014}.
+
+Về độ phức tạp tính toán, \acrshort{op} thuộc lớp bài toán NP-hard \cite{goldenOrienteeringProblem1987}. Các phương pháp giải chính xác chỉ khả thi trên đồ thị nhỏ, thời gian tính toán tăng nhanh theo quy mô bài toán \cite{gavalasSurveyAlgorithmicApproaches2014}. Vì vậy, các thuật toán heuristic và metaheuristic được dùng phổ biến để tìm nghiệm gần tối ưu trong thời gian chấp nhận được \cite{paulaviciusNovelGreedyGenetic2023}.
+
+\subsection{Bài toán xây dựng lịch trình du lịch và các biến thể}
+
+Bài toán xây dựng lịch trình du lịch (\textit{Tourist Trip Design Problem}, \acrshort{ttdp}) được Vansteenwegen và Van Oudheusden giới thiệu năm 2007 \cite{vansteenwegenMobileTouristGuide2007}. Từ một tập lớn các điểm quan tâm (\textit{Point of Interest}, \acrshort{poi}), hệ thống cần chọn ra một tập con phù hợp nhất và sắp xếp thứ tự ghé thăm theo từng ngày để tối đa hóa mức độ hài lòng của du khách, đồng thời thỏa mãn các ràng buộc về thời gian, ngân sách và sở thích cá nhân \cite{gavalasSurveyAlgorithmicApproaches2014, ruiz-mezaSystematicLiteratureReview2022}. Có thể thấy \acrshort{ttdp} chính là \acrshort{op} trong ngữ cảnh du lịch, trong đó đỉnh là các \acrshort{poi} và điểm thưởng là mức độ phù hợp của \acrshort{poi} với du khách.
+
+Để đáp ứng các yêu cầu thực tế, \acrshort{ttdp} thường được mô hình hóa bằng các biến thể mở rộng của \acrshort{op}:
+\begin{itemize}
+    \item \acrshort{optw} (\textit{Orienteering Problem with Time Windows}): bổ sung khung giờ hoạt động của từng \acrshort{poi}. Du khách đến sớm phải chờ, đến muộn thì không thể tham quan \cite{gavalasSurveyAlgorithmicApproaches2014};
+    \item \acrshort{tdop} (\textit{Time-Dependent Orienteering Problem}): thời gian di chuyển giữa các \acrshort{poi} thay đổi theo thời điểm xuất phát trong ngày, phản ánh tình trạng giao thông hoặc lịch trình phương tiện công cộng \cite{fominApproximationAlgorithmsTimedependent2002};
+    \item \acrshort{top} (\textit{Team Orienteering Problem}): lập đồng thời nhiều lộ trình không trùng \acrshort{poi}, tương ứng với kế hoạch nhiều ngày \cite{chaoTeamOrienteeringProblem1996};
+    \item \acrshort{toptw} (\textit{Team Orienteering Problem with Time Windows}): kết hợp \acrshort{top} với khung thời gian, cho phép lập kế hoạch nhiều ngày mà mỗi \acrshort{poi} vẫn được ghé thăm trong giờ mở cửa \cite{vansteenwegenPlanningTourismPublic2009};
+    \item \acrshort{tdtoptw} (\textit{Time-Dependent Team Orienteering Problem with Time Windows}): kết hợp nhiều ngày, khung giờ hoạt động và thời gian di chuyển phụ thuộc thời điểm trong ngày trên mạng giao thông công cộng đa phương thức \cite{garciaIntelligentRoutingSystem2009}.
+\end{itemize}
+
+Bên cạnh đó, các mô hình hiện đại còn tích hợp thêm ràng buộc nghiệp vụ như ngân sách chi tiêu, địa điểm bắt buộc ghé thăm hoặc giới hạn số địa điểm cùng loại \cite{gavalasSurveyAlgorithmicApproaches2014}. Một hướng mở rộng khác là lập lịch trình cho cả nhóm du khách có sở thích khác nhau \cite{limNextGenerationTouring2016, kolaeeSustainableGroupTourist2024}. Ngoài ra, thay vì chỉ tối đa hóa mức độ hài lòng, nhiều nghiên cứu xét \acrshort{ttdp} đa mục tiêu, tối ưu đồng thời độ hài lòng, chi phí di chuyển, thời gian chờ hoặc mức độ mệt mỏi của du khách \cite{ruiz-mezaSystematicLiteratureReview2022}.
+
+\subsection{Các hướng tiếp cận giải bài toán}
+
+Theo khảo sát của Ruiz-Meza và Montoya-Torres \cite{ruiz-mezaSystematicLiteratureReview2022}, đa số nghiên cứu về \acrshort{ttdp} xét bài toán đơn mục tiêu (khoảng 67.64\%). Trong nhóm này, các phương pháp metaheuristic chiếm ưu thế với 57.93\% số công trình, tiếp theo là heuristic (26.53\%) và phương pháp chính xác (15.54\%). Với bài toán đa mục tiêu (khoảng 24.5\%), metaheuristic chiếm khoảng 68\%, heuristic 20\% và phương pháp chính xác 12\%.
+
+Các phương pháp chính xác như nhánh và cận hay quy hoạch động chỉ phù hợp với dữ liệu nhỏ và chủ yếu dùng làm chuẩn đối sánh do thời gian xử lý tăng theo cấp số mũ \cite{ruiz-mezaSystematicLiteratureReview2022}. Ngược lại, các hệ thống thực tế cần phản hồi nhanh nên thường sử dụng các thuật toán metaheuristic như tìm kiếm cục bộ lặp (\textit{Iterated Local Search}, \acrshort{ils}) \cite{vansteenwegenIteratedLocalSearch2009}, thủ tục tìm kiếm thích ứng ngẫu nhiên tham lam (\textit{Greedy Randomized Adaptive Search Procedure}, \acrshort{grasp}) \cite{britoFuzzyGRASPAlgorithm2017} hay thuật toán di truyền (\textit{Genetic Algorithm}, \acrshort{ga}) \cite{paulaviciusNovelGreedyGenetic2023}. Đối với bài toán đa mục tiêu, các biến thể của những thuật toán này vẫn được dùng để xấp xỉ tập nghiệm Pareto \cite{gavalasSurveyAlgorithmicApproaches2014, ruiz-mezaSystematicLiteratureReview2022}.
+
+\subsection{Giải thuật tìm kiếm lân cận lớn thích ứng}
+\label{subsec:alns-theory}
+
+Từ các phân tích trên, đề tài mô hình hóa bài toán lập lịch trình dựa trên biến thể mở rộng của \acrshort{toptw} và sử dụng giải thuật tìm kiếm lân cận lớn thích ứng (\textit{Adaptive Large Neighborhood Search}, \acrshort{alns}) để tối ưu.
+
+\acrshort{alns} do Ropke và Pisinger đề xuất, mở rộng từ tìm kiếm lân cận lớn (\textit{Large Neighborhood Search}, \acrshort{lns}) \cite{ropkeAdaptiveLargeNeighborhood2006, pisingerGeneralHeuristicVehicle2007}. Ý tưởng chính của giải thuật này là cải thiện nghiệm bằng cách phá hủy một phần nghiệm hiện tại rồi tái cấu trúc lại, thay vì chỉ thực hiện những thay đổi nhỏ như các phương pháp tìm kiếm cục bộ thông thường. Với bài toán lập lịch trình du lịch, việc này tương ứng với loại bỏ một số \acrshort{poi} khỏi lịch trình rồi chèn lại các \acrshort{poi} khác vào những vị trí phù hợp hơn, nhờ đó thuật toán có thể thay đổi đồng thời cả tập \acrshort{poi} được chọn lẫn thứ tự ghé thăm.
+
+So với \acrshort{lns} nguyên bản, điểm khác biệt của \acrshort{alns} là sử dụng đồng thời nhiều toán tử phá hủy và sửa chữa, đồng thời tự điều chỉnh mức độ ưu tiên của từng toán tử trong quá trình tìm kiếm dựa trên hiệu quả mà chúng đã đạt được \cite{ropkeAdaptiveLargeNeighborhood2006}. Nhờ cơ chế thích ứng này, thuật toán không phụ thuộc vào việc chọn trước một toán tử duy nhất phù hợp cho mọi dạng dữ liệu, mà có thể tự thiên về những toán tử hoạt động tốt trên từng bài toán cụ thể. Bên cạnh đó, việc cho phép chấp nhận có kiểm soát một số nghiệm kém hơn giúp quá trình tìm kiếm thoát khỏi cực trị cục bộ. Ảnh hưởng của tiêu chí chấp nhận nghiệm, của tập toán tử và của cơ chế thích ứng đến chất lượng nghiệm đã được phân tích trong nhiều nghiên cứu \cite{santiniComparisonAcceptanceCriteria2018, turkesMetaanalysisMetaheuristicsQuantifying2021, voigtReviewRankingOperators2025}.
+
+\acrshort{alns} đã được áp dụng cho nhiều bài toán định tuyến, trong đó có \acrshort{op} \cite{santiniAdaptiveLargeNeighbourhood2019} và lập lịch trình du lịch theo nhóm \cite{kolaeeSustainableGroupTourist2024}. Có thể thấy cơ chế chèn và loại bỏ \acrshort{poi} của \acrshort{alns} phù hợp với đặc điểm của \acrshort{ttdp}: thao tác loại bỏ giúp thay đổi tập \acrshort{poi} được chọn, thao tác chèn kiểm tra trực tiếp các ràng buộc như khung thời gian và ngân sách, và có thể bổ sung toán tử mới khi phát sinh ràng buộc nghiệp vụ mới. Chi tiết thuật toán áp dụng cho hệ thống TravelTrip được trình bày ở Chương~\ref{chap:4}.

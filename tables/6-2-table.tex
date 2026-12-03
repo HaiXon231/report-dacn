@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Bộ tham số của thuật toán ALNS sau khi hiệu chỉnh}
+	\label{tab:ch6:tuned-params}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c l}
+		\toprule
+		\textbf{Tham số} & \textbf{Ký hiệu} & \textbf{Giá trị} \\
+		\midrule
+		Cận dưới số POI bị xóa & $q_{\min}$ & 3 (cố định) \\
+		Tỷ lệ xóa tối đa & $r_{\max}$ & 0.0656 \\
+		Số mũ thiên lệch & $\nu$ & 2.387 \\
+		Trọng số độ liên quan Shaw & $\varphi_1,\varphi_2,\varphi_3$ & 0.9351; 0.0118; 0.0531 \\
+		Điểm thưởng & $\sigma_1,\sigma_2,\sigma_3$ & 16.084; 10.907; 3.848 \\
+		Độ dài phân đoạn & $n_{\mathrm{seg}}$ & 65 \\
+		Hệ số phản ứng$^{\dagger}$ & $\rho$ & 0.1 \\
+		Độ xấu đi tương đối đầu / cuối & $\delta_0,\ \delta_{\mathrm{end}}$ & 0.0606; $8.656\times10^{-5}$ \\
+		\bottomrule
+	\end{tabularx}
+	\par\vspace{2pt}
+	{\footnotesize\justifying\noindent $^{\dagger}$ Chọn sau bước hiệu chỉnh bằng khảo sát riêng tham số này; giá trị Optuna chọn là $0.01$.\par}
+\end{table}

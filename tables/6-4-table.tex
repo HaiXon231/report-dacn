@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Kết quả trên bộ kiểm thử (gap trung bình theo \%, 10 seed mỗi instance)}
+	\label{tab:ch6:test-results}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X *{7}{r}}
+		\toprule
+		\textbf{Cấu hình} & \textbf{Gap} & \textbf{S} & \textbf{M} & \textbf{L} & \textbf{XL} & \textbf{$\Delta$} & \textbf{$p_{\mathrm{Holm}}$} \\
+		\midrule
+		ALNS (bốn toán tử phá hủy) & \textbf{0.279} & \textbf{0.004} & \textbf{0.304} & \textbf{0.570} & \textbf{0.139} & -- & -- \\
+		\midrule
+		GRASP (đã hiệu chỉnh) & 1.349 & 0.662 & 1.234 & 2.223 & 1.105 & +1.070 & $<0.001$$^{*}$ \\
+		Chỉ khởi tạo nghiệm & 5.989 & 6.684 & 6.146 & 5.833 & 3.670 & +5.711 & $<0.001$$^{*}$ \\
+		\bottomrule
+	\end{tabularx}
+	\par\vspace{2pt}
+	{\footnotesize\justifying\noindent $\Delta$: gap của cấu hình trừ gap của ALNS (dương là kém hơn). $p_{\mathrm{Holm}}$: kiểm định Wilcoxon theo cặp trên 66 instance, hiệu chỉnh Holm cho 2 phép so sánh; $^{*}$ là $p_{\mathrm{Holm}}<0.05$. In đậm: giá trị gap nhỏ nhất (tốt nhất) trong mỗi cột.\par}
+\end{table}

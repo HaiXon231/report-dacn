@@ -1,0 +1,11 @@
+\section{Các công nghệ được sử dụng}
+
+TravelTrip được xây dựng theo mô hình máy khách -- máy chủ, gồm ứng dụng di động giao tiếp với máy chủ thông qua các API. Các công nghệ chính của hệ thống như sau:
+\begin{itemize}
+    \item \textbf{Spring Boot (Java):} nền tảng xây dựng máy chủ, cung cấp các API nghiệp vụ, cơ chế xác thực và phân quyền thông qua Spring Security, đồng thời truy cập cơ sở dữ liệu bằng Spring Data JPA;
+    \item \textbf{PostgreSQL:} hệ quản trị cơ sở dữ liệu quan hệ lưu trữ thông tin người dùng, chuyến đi, địa điểm và lịch trình. Lược đồ cơ sở dữ liệu được quản lý theo phiên bản bằng Flyway;
+    \item \textbf{Redis:} kho dữ liệu trong bộ nhớ dùng làm bộ nhớ đệm, giúp giảm số lần truy vấn cơ sở dữ liệu và rút ngắn thời gian phản hồi;
+    \item \textbf{Cloudflare R2:} dịch vụ lưu trữ đối tượng dùng để lưu các tệp đa phương tiện như ảnh của địa điểm và chuyến đi;
+    \item \textbf{React Native và Expo:} nền tảng xây dựng ứng dụng di động bằng TypeScript, cho phép dùng chung một mã nguồn cho nhiều hệ điều hành;
+    \item \textbf{Docker:} đóng gói máy chủ thành container, giúp việc triển khai nhất quán giữa các môi trường.
+\end{itemize}

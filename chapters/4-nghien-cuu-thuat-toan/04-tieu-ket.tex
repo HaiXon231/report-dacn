@@ -1,0 +1,16 @@
+\section{Kết chương}
+
+Chương này trình bày bài toán gợi ý địa điểm và xây dựng lịch trình du lịch cho nhóm, được tách thành hai bài toán con nối tiếp nhau.
+
+Ở bài toán gợi ý địa điểm, hệ thống tổng hợp mức độ am hiểu thành phố và sở thích theo thẻ chủ đề của các thành viên để xác định hai kết quả: tỷ lệ phân bổ thời gian mong muốn cho từng nhóm \acrshort{poi} và điểm hữu dụng của từng \acrshort{poi} đối với nhóm. Các \acrshort{poi} được xếp hạng theo điểm hữu dụng để các thành viên xem xét và biểu quyết, từ đó hình thành tập ứng viên cho bước xây dựng lịch trình.
+
+Ở bài toán xây dựng lịch trình, đề tài mô hình hóa bài toán nhiều ngày dưới dạng một biến thể mở rộng của \acrshort{toptw}: mỗi ngày nhóm xuất phát từ khách sạn và quay về khách sạn, mỗi \acrshort{poi} được ghé nhiều nhất một lần, giờ hoạt động của \acrshort{poi} và khung giờ ăn trưa là ràng buộc cứng, còn hạn mức thời gian theo nhóm \acrshort{poi} là ràng buộc mềm được đưa vào hàm mục tiêu dưới dạng khoản phạt. Để giải mô hình này, đề tài sử dụng \acrshort{alns} kết hợp các thành phần sau:
+\begin{itemize}
+    \item thủ tục khởi tạo nghiệm khả thi bằng cách bố trí nhà hàng cho từng ngày rồi chèn tham lam các \acrshort{poi} tham quan;
+    \item bốn toán tử phá hủy (\textit{Random}, \textit{Worst}, \textit{Shaw} và \textit{Random Sequence Removal}) và hai toán tử sửa chữa (\textit{Regret-position} và \textit{Random-order insertion});
+    \item bước tìm kiếm cục bộ sau mỗi lần sửa chữa với sáu dạng biến đổi lân cận;
+    \item cơ chế cập nhật trọng số toán tử theo từng phân đoạn và tiêu chí chấp nhận nghiệm dựa trên \acrshort{sa}.
+\end{itemize}
+Mọi nghiệm được đưa vào bước chấp nhận đều thỏa các ràng buộc cứng, nên lịch trình trả về luôn có thể sử dụng trực tiếp.
+
+Các tham số của thuật toán như số \acrshort{poi} xóa tối thiểu, tỷ lệ xóa tối đa, các điểm thưởng, hệ số phản ứng và nhiệt độ ban đầu sẽ được hiệu chỉnh bằng thực nghiệm ở Chương~\ref{chap:6}.

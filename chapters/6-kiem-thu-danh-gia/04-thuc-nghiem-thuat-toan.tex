@@ -1,2 +1,102 @@
 \section{Thực nghiệm và đánh giá thuật toán}
-% TODO: Bổ sung nội dung.
+\label{sec:ch6:algorithm-evaluation}
+
+Mục này đánh giá thuật toán \acrshort{alns} trình bày ở Mục~\ref{sec:ch4:scheduling}. Các câu hỏi cần trả lời gồm: tham số nào làm thuật toán chạy tốt, từng thành phần của thuật toán có đóng góp hay không, và thuật toán hơn các đường cơ sở đơn giản bao nhiêu. Thuật toán được cài đặt bằng Java 21; việc sinh dữ liệu và chạy các thực nghiệm dùng Python 3.12, trong đó nghiệm tối ưu của mô hình quy hoạch tuyến tính nguyên hỗn hợp được tính bằng Gurobi 13.0.3 và các tham số được hiệu chỉnh bằng Optuna 5.0.0. Các thực nghiệm chạy trên máy tính cá nhân Intel Core i7-13700H.
+
+\subsection{Thiết lập thực nghiệm}
+
+\subsubsection{Dữ liệu}
+
+Các instance được chia thành bốn cỡ S, M, L và XL theo quy mô tăng dần, được sinh để bao phủ nhiều mức độ chặt của ràng buộc thời gian cùng các đặc trưng khác như hạn mức nhóm \acrshort{poi}, giờ mở cửa, phân bố địa lý và vị trí khách sạn. Bộ dữ liệu được tách thành hai phần độc lập:
+\begin{itemize}
+    \item \textit{bộ hiệu chỉnh} gồm 36 instance (12 instance mỗi cỡ S, M, L), dùng để chọn tham số và phân tích thành phần;
+    \item \textit{bộ kiểm thử} gồm 66 instance (20 instance mỗi cỡ S, M, L và 6 instance cỡ XL), chỉ dùng cho đánh giá cuối cùng.
+\end{itemize}
+Bảng~\ref{tab:ch6:instances} tóm tắt quy mô các bộ.
+
+\input{tables/6-1-table.tex}
+
+\subsubsection{Cách sinh instance}
+
+Mỗi instance là một chuyến đi nhiều ngày (1, 3, 5 và 7 ngày cho cỡ S, M, L, XL) được sinh từ một seed cố định.
+\begin{itemize}
+    \item \textit{Đầu vào của bài toán.} Độ hữu dụng $u_i$ của \acrshort{poi} và hạn mức $\gamma_c$ được lấy mẫu trực tiếp: $\gamma_c$ là trung bình các hàng của Bảng~\ref{tab:ch4:allocation-matrix} theo mức độ am hiểu thành phố của từng thành viên, còn $u_i$ được rút từ phân phối Beta.
+    \item \textit{Điểm tham quan và nhà hàng.} Mỗi điểm tham quan thuộc một trong năm loại (ngoài trời, bảo tàng, chợ, biểu diễn, điểm ngắm cảnh), quyết định thời lượng tham quan $s_i$ (từ 20 đến 150 phút) và khung giờ mở cửa. Một phần điểm có khung giờ hẹp hoặc đóng cửa cả ngày, còn nhà hàng có khung giờ trưa riêng.
+    \item \textit{Địa lý.} Vị trí các \acrshort{poi} nằm trong một thành phố vuông $10\times10$ km, tập trung thành cụm hoặc rải đều; khách sạn ở trung tâm hoặc ngoại vi. Thời gian di chuyển được tính từ khoảng cách rồi hiệu chỉnh để thỏa bất đẳng thức tam giác.
+    \item \textit{Độ khó.} Độ khó được điều khiển bằng bốn yếu tố: \emph{áp lực thời gian} (tổng thời lượng tham quan chia cho thời gian khả dụng, lỏng 0.8, trung bình 1.5, chặt 2.5), tỷ lệ khung giờ hẹp, mức khớp giữa cơ cấu \acrshort{poi} ứng viên và $\gamma_c$, và việc $N_{\max}$ có ràng buộc hay không. Số điểm tham quan được sinh đến khi đạt áp lực yêu cầu nên tăng theo áp lực và số ngày. Mỗi instance được kiểm tra là có thể xếp đủ bữa trưa cho mọi ngày.
+    \item \textit{Phân bổ các yếu tố.} Bộ hiệu chỉnh là thiết kế đầy đủ các yếu tố (cỡ, áp lực, khung giờ, hạn mức), còn vị trí khách sạn, phân bố địa lý và $N_{\max}$ được gán cân bằng ngẫu nhiên. Bộ kiểm thử lấy ngẫu nhiên tổ hợp các yếu tố và số thành viên từ 2 đến 8.
+\end{itemize}
+Hệ số phạt $\lambda_\gamma$ trong hàm mục tiêu~\eqref{eq:ch4:obj} được đặt bằng $1$ cho mọi instance.
+
+\subsubsection{Ngân sách thời gian}
+
+Mọi thuật toán được so sánh với cùng một ngân sách thời gian thực cho mỗi lần chạy: 1 giây cho cỡ S, 3 giây cho cỡ M, 15 giây cho cỡ L và 40 giây cho cỡ XL. Các mức này được chọn từ phép đo tốc độ hội tụ trên các instance khó nhất. Với một instance cỡ L, giá trị mục tiêu trung bình trên 5 seed tại các ngân sách 8, 15 và 30 giây lần lượt là $23.470$, $23.506$ và $23.519$; với một instance cỡ XL, tại 20, 40 và 60 giây là $33.911$, $33.939$ và $33.947$. Phần cải thiện khi tăng ngân sách vượt các mức đã chọn là rất nhỏ.
+
+\subsubsection{Đại lượng đo}
+
+Chất lượng nghiệm được đo bằng độ lệch (\textit{gap}) so với giá trị tốt nhất đã biết, tính theo phần trăm:
+\begin{equation}
+    \mathrm{gap}=100\,\frac{F^{\mathrm{bk}}-F}{|F^{\mathrm{bk}}|},
+    \label{eq:ch6:gap}
+\end{equation}
+trong đó $F$ là giá trị hàm mục tiêu~\eqref{eq:ch4:obj} của nghiệm tìm được và $F^{\mathrm{bk}}$ là giá trị tốt nhất đã biết của instance. Với những instance mà Gurobi chứng minh được nghiệm tối ưu cho mô hình quy hoạch tuyến tính nguyên hỗn hợp ở Mục~\ref{sec:ch4:model}, $F^{\mathrm{bk}}$ là giá trị tối ưu. Với các instance còn lại, $F^{\mathrm{bk}}$ là giá trị lớn nhất trong các nghiệm khả thi đã tìm được, gồm nghiệm tốt nhất của Gurobi, kết quả các lần chạy dài của chính thuật toán (10 seed, ngân sách gấp 10 lần) và nghiệm tìm được trong các lần chạy của thuật toán ở các thí nghiệm. Gurobi chứng minh được nghiệm tối ưu cho 11/12 instance cỡ S, 3/12 cỡ M và 3/12 cỡ L của bộ hiệu chỉnh, và cho 7/20 instance cỡ M của bộ kiểm thử. Bộ kiểm thử chỉ chạy Gurobi trên cỡ M, nên các cỡ S, L và XL dùng nghiệm tốt nhất đã biết theo cách nêu trên. Gap càng nhỏ càng tốt.
+
+Mỗi cấu hình được chạy 10 seed trên mỗi instance, 10 lần chạy song song trên cùng một máy. Do ngân sách tính theo thời gian thực nên số vòng lặp mỗi lần chạy phụ thuộc vào tải của máy và kết quả giữa các lần chạy lặp lại có nhiễu. Chạy lặp lại bốn lần cùng một cấu hình (cùng 10 seed) trên bộ hiệu chỉnh cho gap trung bình từ $0.314$ đến $0.339$, tức nhiễu cỡ $0.03$ điểm phần trăm.
+
+\subsubsection{Kiểm định thống kê}
+
+Mỗi cấu hình được so với thuật toán đầy đủ theo cặp trên từng instance: gap của instance là trung bình trên 10 seed, sau đó áp dụng kiểm định Wilcoxon dấu hạng trên các chênh lệch theo instance. Vì nhiều cấu hình cùng được so với một mốc, các giá trị $p$ được hiệu chỉnh theo phương pháp Holm; một chênh lệch được coi là có ý nghĩa khi $p_{\mathrm{Holm}}<0.05$. Việc hiệu chỉnh được thực hiện riêng trong từng nhóm cấu hình cùng trả lời một câu hỏi: bỏ từng toán tử phá hủy, toán tử sửa chữa, các thành phần của khung thuật toán và các đường cơ sở. Cách chia nhóm theo nội dung thí nghiệm được chốt sau khi đã có kết quả, nên đây là một lựa chọn của người thực hiện, không phải kế hoạch xác định từ trước.
+
+\subsubsection{Đường cơ sở}
+
+Ngoài thuật toán đầy đủ, thực nghiệm sử dụng hai đường cơ sở:
+\begin{itemize}
+    \item \textit{Chỉ khởi tạo nghiệm:} nghiệm tham lam ở Thuật toán~\ref{alg:ch4:initial-solution}, không cải thiện thêm;
+    \item \textit{\acrshort{grasp}:} lặp lại việc dựng nghiệm tham lam ngẫu nhiên hóa (chọn ngẫu nhiên trong danh sách ứng viên giới hạn khi chèn \acrshort{poi} và khi chọn nhà hàng mỗi ngày), sau mỗi lần dựng áp dụng đúng thủ tục tìm kiếm cục bộ của \acrshort{alns} và giữ nghiệm tốt nhất. Hai tham số độ rộng danh sách ứng viên được hiệu chỉnh bằng cùng quy trình với \acrshort{alns}.
+\end{itemize}
+
+\subsection{Hiệu chỉnh tham số}
+
+Các tham số của \acrshort{alns} được hiệu chỉnh bằng thư viện Optuna với bộ lấy mẫu TPE đa biến, 60 lần thử và 11 tham số tự do. Các ràng buộc giữa các tham số ($\varphi_1+\varphi_2+\varphi_3=1$, $\sigma_1>\sigma_2>\sigma_3>0$, $\delta_{\mathrm{end}}\le\delta_0$) được cài sẵn trong cách biến đổi tham số. Trong đó $\delta_0$ và $\delta_{\mathrm{end}}$ là độ xấu đi tương đối so với $|C(S_0)|$ được chấp nhận với xác suất $0.5$ lúc đầu và lúc cuối, tức $\theta_0=\delta_0|C(S_0)|/\ln 2$ và $\theta_{\mathrm{end}}=\delta_{\mathrm{end}}|C(S_0)|/\ln 2$ với $S_0$ là nghiệm khởi tạo.
+
+Hàm mục tiêu của việc hiệu chỉnh là gap trung bình trên bộ hiệu chỉnh ở cả ba cỡ, tính trên 5 seed. Để tránh chọn một bộ tham số chỉ phù hợp với 5 seed này, ba bộ tốt nhất và bộ tham số mặc định ban đầu được chấm lại trên 10 seed khác. Gap trên 10 seed mới của bốn ứng viên lần lượt là $0.238$ (bộ được chọn), $0.350$, $0.385$ và $0.388$ (mặc định), tức bộ được chọn giảm gap khoảng $39\%$ so với mặc định. Bộ tham số được chọn trình bày ở Bảng~\ref{tab:ch6:tuned-params}, riêng hệ số phản ứng $\rho$ được điều chỉnh thêm như mô tả dưới đây.
+
+\input{tables/6-2-table.tex}
+
+Hệ số phản ứng $\rho$ do Optuna chọn là $0.01$, gần cận dưới của khoảng tìm kiếm. Để kiểm tra độ nhạy, $\rho$ được khảo sát riêng với các giá trị $0.01$, $0.03$, $0.1$ và $0.3$, mỗi giá trị chạy 10 seed trên bộ hiệu chỉnh trong cùng một đợt, các tham số còn lại giữ nguyên. Gap trung bình lần lượt là $0.358$, $0.320$, $0.314$ và $0.323$. Chênh lệch giữa ba giá trị lớn hơn nằm trong mức nhiễu của thực nghiệm. Giá trị $\rho=0.1$ được chọn vì cả gap trung bình lẫn độ phân tán đều nghiêng về hướng tốt hơn. Mọi kết quả ở các mục sau đều dùng $\rho=0.1$; con số $0.238$ ở trên ứng với bộ tham số có $\rho=0.01$. Một khảo sát tương tự với cận trên tỷ lệ xóa $r_{\max}$ cho thấy tăng từ $0.0656$ lên $0.2$ không cải thiện (gap $0.358$ so với $0.339$).
+
+\subsection{Đóng góp của từng thành phần}
+
+Để đánh giá đóng góp của từng thành phần, mỗi lần thay đổi một thành phần của thuật toán đầy đủ và giữ nguyên các tham số còn lại ở Bảng~\ref{tab:ch6:tuned-params}. Kết quả trên bộ hiệu chỉnh trình bày ở Bảng~\ref{tab:ch6:ablation}.
+
+\input{tables/6-3-table.tex}
+
+\subsubsection{Các thành phần có đóng góp rõ rệt}
+
+Bỏ tìm kiếm cục bộ làm gap tăng từ $0.339$ lên $1.068$, và bỏ tiêu chí \acrshort{sa} (chỉ nhận nghiệm không kém hơn) làm gap tăng lên $0.530$, trong đó cỡ S không còn đạt tối ưu (gap $0.146$). Cả hai đều khác biệt có ý nghĩa thống kê ($p_{\mathrm{Holm}}<0.001$). So với đường cơ sở, \acrshort{grasp} đã hiệu chỉnh đạt gap $2.246$ và chỉ khởi tạo nghiệm đạt $7.348$, đều kém hơn thuật toán đầy đủ có ý nghĩa thống kê. Do \acrshort{grasp} dùng cùng tìm kiếm cục bộ nên khoảng cách này thể hiện giá trị của khung phá hủy và sửa chữa kết hợp tiêu chí \acrshort{sa}.
+
+\subsubsection{Các thành phần chưa phân biệt được}
+
+Việc bỏ từng toán tử phá hủy làm gap thay đổi từ $-0.007$ đến $+0.022$, và các chênh lệch này không có ý nghĩa thống kê. Tương tự, chọn toán tử ngẫu nhiên thay cho cơ chế trọng số thích ứng cho gap $0.363$ ($+0.024$, $p_{\mathrm{Holm}}=0.145$). Với toán tử sửa chữa, Random-order đứng một mình gần bằng thuật toán đầy đủ ($0.357$), còn Regret-position đứng một mình cho gap $0.663$ nhưng chênh lệch này tập trung ở cỡ S (gap $0.918$, trong khi ở cỡ M và L là $0.622$ và $0.447$). Vì chỉ một số instance chịu ảnh hưởng nên kiểm định theo cặp không cho kết quả có ý nghĩa ($p_{\mathrm{Holm}}=0.272$).
+
+Điều này không có nghĩa các thành phần đóng góp như nhau. Với mức nhiễu khoảng $0.03$ điểm phần trăm, thực nghiệm hiện tại chưa đủ độ nhạy để chỉ ra sự khác biệt giữa chúng.
+
+\subsection{Kết quả trên bộ kiểm thử}
+\label{sec:ch6:test-results}
+
+Sau khi các tham số và thiết kế đã được chốt trên bộ hiệu chỉnh, thuật toán được đánh giá một lần trên bộ kiểm thử gồm 66 instance (Bảng~\ref{tab:ch6:test-results}), với bộ tham số ở Bảng~\ref{tab:ch6:tuned-params}, ngân sách thời gian đã chọn cho từng cỡ và 10 seed mỗi instance. Giá trị tốt nhất đã biết được xác định như ở mục thiết lập thực nghiệm. Với những instance chưa có nghiệm tối ưu được chứng minh, gap đo mức độ gần với nghiệm tốt nhất đã tìm được, không phải khoảng cách tới nghiệm tối ưu.
+
+\input{tables/6-4-table.tex}
+
+\acrshort{alns} đạt gap trung bình $0.279\%$ trên toàn bộ kiểm thử, so với $1.349\%$ của \acrshort{grasp} đã hiệu chỉnh và $5.989\%$ của nghiệm khởi tạo. Chênh lệch giữa \acrshort{alns} và hai đường cơ sở có ý nghĩa thống kê ($p_{\mathrm{Holm}}<0.001$) và xuất hiện ở cả bốn cỡ. \acrshort{alns} đạt giá trị tốt nhất đã biết ở $51.1\%$ số lần chạy, so với $24.2\%$ của \acrshort{grasp} và $4.5\%$ của nghiệm khởi tạo. Toàn bộ 660 lần chạy của mỗi cấu hình đều cho lịch trình khả thi. Thứ tự các thuật toán và độ lớn tương đối của khoảng cách giữa chúng giống với kết quả trên bộ hiệu chỉnh (Bảng~\ref{tab:ch6:ablation}), nên kết quả không bị chi phối bởi việc tham số được chọn trên bộ hiệu chỉnh.
+
+\subsection{Hạn chế của đánh giá}
+
+Các kết luận ở trên có một số hạn chế:
+\begin{itemize}
+    \item Nhiễu giữa các lần chạy khoảng $0.03$ điểm phần trăm nên các chênh lệch nhỏ hơn mức đó không thể kết luận. Vì vậy các kết luận đáng tin cậy chỉ là về những thành phần có tác động lớn (tìm kiếm cục bộ, tiêu chí \acrshort{sa}, khung phá hủy và sửa chữa so với \acrshort{grasp});
+    \item bộ tham số được hiệu chỉnh cho thuật toán đầy đủ trên chính bộ hiệu chỉnh dùng để phân tích thành phần, nên thuật toán đầy đủ có lợi thế nhất định so với các biến thể. Riêng hệ số $\rho$ được chọn sau bước hiệu chỉnh trên cùng bộ dữ liệu này nên có thể có lợi thế tương tự, dù bộ kiểm thử không bị ảnh hưởng;
+    \item ngân sách thời gian ngắn có thể làm các lựa chọn tối ưu thiên về thay đổi nhỏ mỗi vòng lặp (số \acrshort{poi} bị xóa nhỏ), điều này chưa được kiểm chứng với ngân sách dài hơn;
+    \item các giá trị $p_{\mathrm{Holm}}$ phụ thuộc vào cách chia nhóm cấu hình để hiệu chỉnh, được chọn sau khi đã có kết quả;
+    \item hệ số phạt $\lambda_\gamma$ được cố định bằng $1$ ở mọi instance và độ nhạy của kết quả theo hệ số này chưa được khảo sát.
+\end{itemize}

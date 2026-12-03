@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Kết quả thí nghiệm loại bỏ thành phần trên bộ hiệu chỉnh (gap trung bình theo \%, 10 seed mỗi instance)}
+	\label{tab:ch6:ablation}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X *{6}{r}}
+		\toprule
+		\textbf{Cấu hình} & \textbf{Gap} & \textbf{S} & \textbf{M} & \textbf{L} & \textbf{$\Delta$} & \textbf{$p_{\mathrm{Holm}}$} \\
+		\midrule
+		Toàn bộ thuật toán & 0.339 & \textbf{0.000} & 0.595 & \textbf{0.423} & -- & -- \\
+		\midrule
+		Bỏ Random Removal & 0.361 & \textbf{0.000} & 0.622 & 0.462 & +0.022 & 1.000 \\
+		Bỏ Worst Removal & 0.352 & \textbf{0.000} & 0.589 & 0.467 & +0.012 & 1.000 \\
+		Bỏ Shaw Removal & 0.358 & \textbf{0.000} & 0.581 & 0.491 & +0.018 & 1.000 \\
+		Bỏ Random Sequence Removal & \textbf{0.332} & \textbf{0.000} & \textbf{0.547} & 0.450 & $-$0.007 & 1.000 \\
+		\midrule
+		Chỉ Random-order insertion & 0.357 & \textbf{0.000} & 0.593 & 0.477 & +0.017 & 0.629 \\
+		Chỉ Regret-position insertion & 0.663 & 0.918 & 0.622 & 0.447 & +0.323 & 0.272 \\
+		\midrule
+		Chọn toán tử ngẫu nhiên & 0.363 & \textbf{0.000} & 0.633 & 0.456 & +0.024 & 0.145 \\
+		Bỏ SA (chỉ nhận nghiệm không kém hơn) & 0.530 & 0.146 & 0.815 & 0.629 & +0.190 & $<0.001$$^{*}$ \\
+		Bỏ tìm kiếm cục bộ & 1.068 & 0.327 & 1.547 & 1.329 & +0.728 & $<0.001$$^{*}$ \\
+		\midrule
+		GRASP (đã hiệu chỉnh) & 2.246 & 2.092 & 2.686 & 1.959 & +1.906 & $<0.001$$^{*}$ \\
+		Chỉ khởi tạo nghiệm & 7.348 & 5.976 & 9.008 & 7.061 & +7.009 & $<0.001$$^{*}$ \\
+		\bottomrule
+	\end{tabularx}
+	\par\vspace{2pt}
+	{\footnotesize\justifying\noindent $\Delta$: gap của cấu hình trừ gap của thuật toán đầy đủ (dương là kém hơn). $p_{\mathrm{Holm}}$: kiểm định Wilcoxon theo cặp trên 36 instance, hiệu chỉnh Holm riêng trong từng khối của bảng (các khối ngăn cách bởi đường kẻ ngang): bỏ từng toán tử phá hủy (4 phép), toán tử sửa chữa (2 phép), thành phần của khung (3 phép) và đường cơ sở (2 phép); $^{*}$ là $p_{\mathrm{Holm}}<0.05$. In đậm: giá trị gap nhỏ nhất (tốt nhất) trong mỗi cột.\par}
+\end{table}

@@ -1,0 +1,389 @@
+\section{Xây dựng lịch trình}
+\label{sec:ch4:scheduling}
+
+\subsection{Mô hình hóa bài toán}
+\label{sec:ch4:model}
+
+Xét một nhóm du khách xây dựng lịch trình trong tập ngày $\mathcal D$. Gọi $\mathcal P_{\mathrm{cand}}$ là tập \acrshort{poi} ứng viên đã được nhóm thống nhất, gồm tập địa điểm tham quan $\mathcal P_{A,\mathrm{cand}}$ và tập địa điểm ăn uống $\mathcal P_{R,\mathrm{cand}}$, với $\mathcal P_{\mathrm{cand}}=\mathcal P_{A,\mathrm{cand}}\cup\mathcal P_{R,\mathrm{cand}}$ và $\mathcal P_{A,\mathrm{cand}}\cap\mathcal P_{R,\mathrm{cand}}=\varnothing$. Các \acrshort{poi} ứng viên không bắt buộc đều được đưa vào lịch trình. Bài toán được xác định trên đồ thị có hướng $G=(\mathcal V,\mathcal A)$, trong đó $\mathcal V=\mathcal P_{\mathrm{cand}}\cup\{h\}$, $h$ là khách sạn cố định và $\mathcal A$ là tập cung di chuyển hợp lệ giữa các đỉnh khác nhau. Mỗi ngày, nhóm xuất phát từ khách sạn và trở về cùng khách sạn; mỗi \acrshort{poi} được ghé nhiều nhất một lần trong toàn bộ chuyến đi.
+
+Mỗi \acrshort{poi} $i$ có điểm hữu dụng $u_i\ge0$, kế thừa từ giai đoạn gợi ý, và thời gian lưu lại $s_i>0$. Thời gian di chuyển trên cung $(i,j)$ là $t_{ij}\ge0$. Trong ngày $d$, nhóm có khoảng thời gian khả dụng $[H_d^s,H_d^e]$, còn \acrshort{poi} $i$ có các khung giờ hoạt động $[a_{ikd},b_{ikd}]$, với $k\in\mathcal K_{id}$. Toàn bộ hoạt động tại \acrshort{poi} phải nằm trong một khung giờ mở cửa; nhóm được phép đến sớm và chờ. Mỗi ngày phải bố trí đúng một nhà hàng, với thời điểm bắt đầu ăn trưa thuộc khoảng cố định $[\ell^s,\ell^e]$. Tổng số \acrshort{poi} trong lịch trình không vượt quá $N_{\max}$. Các thời lượng và thời điểm đều được biểu diễn bằng phút, trong đó thời điểm được tính từ đầu ngày tương ứng.
+
+Các \acrshort{poi} được phân thành các nhóm thuộc $\mathcal C=\{\textit{MustVisit},\textit{Popular},\textit{HiddenGem}\}$. Gọi $\mathcal P_c$ là tập \acrshort{poi} thuộc nhóm $c$ và $\gamma_c$ là tỷ lệ phân bổ thời gian mong muốn, được xác định từ thông tin của các thành viên. Với tổng quỹ thời gian $H_{\mathrm{trip}}=\sum_{d\in\mathcal D}(H_d^e-H_d^s)>0$, nhóm $c$ có hạn mức $\gamma_cH_{\mathrm{trip}}$. Đây là hạn mức mềm: lịch trình được phép vượt nhưng chịu phạt theo lượng thời gian vượt.
+
+Biến nhị phân $x_{ijd}$ bằng $1$ nếu nhóm di chuyển trực tiếp từ $i$ đến $j$ trong ngày $d$, và bằng $0$ trong trường hợp ngược lại. Biến $\tau_{id}$ là thời điểm bắt đầu hoạt động tại \acrshort{poi} $i$ trong ngày $d$, khi \acrshort{poi} được ghé. Để rút gọn biểu thức, đặt
+\[
+v_{id}:=\sum_{j:(i,j)\in\mathcal A}x_{ijd},
+\qquad
+v_i:=\sum_{d\in\mathcal D}v_{id}.
+\]
+Tổng thời gian quy cho nhóm $c$, gồm thời gian lưu lại và di chuyển đến các \acrshort{poi} thuộc nhóm, là
+\[
+B_c(x):=\sum_{i\in\mathcal P_{\mathrm{cand}}\cap\mathcal P_c}
+\left(s_iv_i+\sum_{d\in\mathcal D}\sum_{j:(j,i)\in\mathcal A}t_{ji}x_{jid}\right).
+\]
+Thời gian vượt hạn mức được quy đổi sang điểm bằng hệ số
+\[
+\bar u:=\frac{\sum_{i\in\mathcal P_{\mathrm{cand}}}u_i}
+{\sum_{i\in\mathcal P_{\mathrm{cand}}}s_i},
+\]
+có đơn vị điểm/phút và được tính trên tập ứng viên không rỗng. Với $\lambda_\gamma\ge0$ là hệ số điều chỉnh mức phạt (không có đơn vị), mô hình được phát biểu như sau:
+{
+\allowdisplaybreaks
+\begin{align}
+\max_{x,\tau}\quad &\sum_{i\in\mathcal P_{\mathrm{cand}}}u_iv_i
+-\lambda_\gamma\bar u\sum_{c\in\mathcal C}
+\max\{0,B_c(x)-\gamma_cH_{\mathrm{trip}}\}
+\label{eq:ch4:obj}\\
+\text{s.t.}\quad &v_i\le1,
+&&\forall i\in\mathcal P_{\mathrm{cand}}
+\label{eq:ch4:visit-once}\\
+&\sum_{i\in\mathcal P_{\mathrm{cand}}}v_i\le N_{\max}
+\label{eq:ch4:max-poi}\\
+&\sum_{j:(j,i)\in\mathcal A}x_{jid}=v_{id},
+&&\forall i\in\mathcal P_{\mathrm{cand}},\ d\in\mathcal D
+\label{eq:ch4:flow-in}\\
+&\sum_{j:(h,j)\in\mathcal A}x_{hjd}
+=\sum_{i:(i,h)\in\mathcal A}x_{ihd}=1,
+&&\forall d\in\mathcal D
+\label{eq:ch4:hotel-tour}\\
+&x_{ijd}=1\ \Longrightarrow\
+\tau_{jd}\ge\tau_{id}+s_i+t_{ij},
+&&\substack{\forall(i,j)\in\mathcal A,\ i,j\ne h,\\d\in\mathcal D}
+\label{eq:ch4:time-precedence}\\
+&x_{hjd}=1\ \Longrightarrow\
+\tau_{jd}\ge H_d^s+t_{hj},
+&&\forall(h,j)\in\mathcal A,\ d\in\mathcal D
+\label{eq:ch4:time-hotel-start}\\
+&x_{ihd}=1\ \Longrightarrow\
+\tau_{id}+s_i+t_{ih}\le H_d^e,
+&&\forall(i,h)\in\mathcal A,\ d\in\mathcal D
+\label{eq:ch4:time-hotel-return}\\
+&\begin{aligned}
+v_{id}=1\ \Longrightarrow\ &\exists k\in\mathcal K_{id}:\\
+&a_{ikd}\le\tau_{id},\quad \tau_{id}+s_i\le b_{ikd},
+\end{aligned}
+&&\forall i\in\mathcal P_{\mathrm{cand}},\ d\in\mathcal D
+\label{eq:ch4:time-windows}\\
+&\sum_{i\in\mathcal P_{R,\mathrm{cand}}}v_{id}=1,
+&&\forall d\in\mathcal D
+\label{eq:ch4:lunch-select}\\
+&v_{id}=1\ \Longrightarrow\ \ell^s\le\tau_{id}\le\ell^e,
+&&\forall i\in\mathcal P_{R,\mathrm{cand}},\ d\in\mathcal D
+\label{eq:ch4:lunch-time}\\
+&x_{ijd}\in\{0,1\},
+&&\forall(i,j)\in\mathcal A,\ d\in\mathcal D
+\label{eq:ch4:bin-x}\\
+&\tau_{id}\ge0,
+&&\forall i\in\mathcal P_{\mathrm{cand}},\ d\in\mathcal D.
+\label{eq:ch4:continuous-vars-tau}
+\end{align}
+}
+
+Hàm mục tiêu~\eqref{eq:ch4:obj} tối đa hóa tổng điểm hữu dụng sau khi trừ khoản phạt vượt hạn mức thời gian theo nhóm \acrshort{poi}; phần thời gian sử dụng thấp hơn hạn mức không bị phạt. Các ràng buộc~\eqref{eq:ch4:visit-once}--\eqref{eq:ch4:hotel-tour} giới hạn số lần ghé, số \acrshort{poi} được chọn và duy trì luồng di chuyển từ khách sạn trở về khách sạn. Các ràng buộc~\eqref{eq:ch4:time-precedence}--\eqref{eq:ch4:time-windows} bảo đảm tính tiếp nối thời gian, thời gian khả dụng trong ngày và giờ hoạt động của \acrshort{poi}. Với $s_i>0$, ràng buộc~\eqref{eq:ch4:time-precedence} đồng thời loại trừ các chu trình \acrshort{poi} tách rời khách sạn. Các ràng buộc~\eqref{eq:ch4:lunch-select}--\eqref{eq:ch4:lunch-time} bố trí đúng một bữa trưa mỗi ngày trong khung giờ quy định; các ràng buộc còn lại xác định miền giá trị của biến.
+
+Theo cách tính $B_c(x)$, thời gian chờ và chặng về khách sạn không được quy cho nhóm \acrshort{poi} nào nhưng vẫn chịu giới hạn thời gian trong ngày.
+
+\subsection{Ví dụ minh họa bài toán và nghiệm khả thi}
+\label{sec:ch4:example}
+
+Để làm rõ thế nào là một lịch trình thỏa mãn mô hình ở Mục~\ref{sec:ch4:model}, mục này xét một bài toán nhỏ gồm $2$ ngày, một khách sạn $h$, năm địa điểm tham quan $A,\dots,E$ và hai nhà hàng $R_1$, $R_2$. Để dễ đọc, các thời điểm được viết theo giờ trong ngày thay cho số phút tính từ đầu ngày. Mỗi ngày nhóm có thể hoạt động từ $08{:}00$ đến $15{:}00$, nên $H_{\mathrm{trip}}=840$ phút. Bữa trưa phải bắt đầu trong khoảng $[11{:}30,\,13{:}30]$, số \acrshort{poi} tối đa là $N_{\max}=8$ và $\lambda_\gamma=1$. Tỷ lệ phân bổ thời gian mong muốn là $\gamma_{\textit{MustVisit}}=0.5$, $\gamma_{\textit{Popular}}=0.3$ và $\gamma_{\textit{HiddenGem}}=0.2$, tương ứng hạn mức $420$, $252$ và $168$ phút. Dữ liệu của các \acrshort{poi} được cho ở Bảng~\ref{tab:ch4:example-poi}, thời gian di chuyển (đối xứng, đơn vị phút) ở Bảng~\ref{tab:ch4:example-travel}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Dữ liệu các POI trong ví dụ}
+	\label{tab:ch4:example-poi}
+	\begin{tabular}{lcccc}
+		\toprule
+		\textbf{\acrshort{poi}} & \textbf{Nhóm} & \textbf{Điểm $u_i$} & \textbf{Lưu lại $s_i$ (phút)} & \textbf{Giờ mở cửa} \\
+		\midrule
+		$A$ & \textit{MustVisit} & $0.90$ & $90$ & $08{:}00$--$17{:}00$ \\
+		$B$ & \textit{MustVisit} & $0.80$ & $90$ & $09{:}00$--$17{:}00$ \\
+		$C$ & \textit{Popular} & $0.70$ & $60$ & $08{:}00$--$17{:}00$ \\
+		$D$ & \textit{Popular} & $0.60$ & $45$ & $08{:}00$--$16{:}00$ \\
+		$E$ & \textit{HiddenGem} & $0.65$ & $90$ & $09{:}00$--$17{:}00$ \\
+		$R_1$ & \textit{Popular} & $0.55$ & $60$ & $10{:}30$--$21{:}00$ \\
+		$R_2$ & \textit{Popular} & $0.50$ & $60$ & $11{:}00$--$21{:}00$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Thời gian di chuyển $t_{ij}$ giữa các điểm trong ví dụ (phút)}
+	\label{tab:ch4:example-travel}
+	\begin{tabular}{l*{8}{c}}
+		\toprule
+		& $h$ & $A$ & $B$ & $C$ & $D$ & $E$ & $R_1$ & $R_2$ \\
+		\midrule
+		$h$ & $0$ & $10$ & $15$ & $20$ & $15$ & $25$ & $15$ & $20$ \\
+		$A$ & $10$ & $0$ & $10$ & $15$ & $20$ & $25$ & $15$ & $25$ \\
+		$B$ & $15$ & $10$ & $0$ & $10$ & $15$ & $20$ & $10$ & $20$ \\
+		$C$ & $20$ & $15$ & $10$ & $0$ & $10$ & $15$ & $15$ & $10$ \\
+		$D$ & $15$ & $20$ & $15$ & $10$ & $0$ & $10$ & $20$ & $15$ \\
+		$E$ & $25$ & $25$ & $20$ & $15$ & $10$ & $0$ & $25$ & $20$ \\
+		$R_1$ & $15$ & $15$ & $10$ & $15$ & $20$ & $25$ & $0$ & $15$ \\
+		$R_2$ & $20$ & $25$ & $20$ & $10$ & $15$ & $20$ & $15$ & $0$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Xét lịch trình $S=\{R_1',R_2'\}$ với tuyến ngày $1$ là $R_1'=(h,A,B,R_1,C,h)$ và tuyến ngày $2$ là $R_2'=(h,D,E,R_2,h)$. Thời điểm đến, thời điểm bắt đầu $\tau_{id}$ và thời gian chờ được cho ở Bảng~\ref{tab:ch4:example-solution}. Ở ngày $2$, nhóm đến $R_2$ lúc $11{:}00$ nhưng phải chờ đến $11{:}30$ mới được bắt đầu bữa trưa, do khung giờ ăn trưa chỉ mở từ $11{:}30$.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Lịch trình khả thi trong ví dụ}
+	\label{tab:ch4:example-solution}
+	\begin{tabular}{clcccc}
+		\toprule
+		\textbf{Ngày} & \textbf{Điểm} & \textbf{Đến lúc} & \textbf{Bắt đầu $\tau_{id}$} & \textbf{Kết thúc} & \textbf{Chờ (phút)} \\
+		\midrule
+		\multirow{5}{*}{$1$} & $A$ & $08{:}10$ & $08{:}10$ & $09{:}40$ & $0$ \\
+		& $B$ & $09{:}50$ & $09{:}50$ & $11{:}20$ & $0$ \\
+		& $R_1$ & $11{:}30$ & $11{:}30$ & $12{:}30$ & $0$ \\
+		& $C$ & $12{:}45$ & $12{:}45$ & $13{:}45$ & $0$ \\
+		& $h$ (về) & $14{:}05$ & -- & -- & -- \\
+		\midrule
+		\multirow{4}{*}{$2$} & $D$ & $08{:}15$ & $08{:}15$ & $09{:}00$ & $0$ \\
+		& $E$ & $09{:}10$ & $09{:}10$ & $10{:}40$ & $0$ \\
+		& $R_2$ & $11{:}00$ & $11{:}30$ & $12{:}30$ & $30$ \\
+		& $h$ (về) & $12{:}50$ & -- & -- & -- \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Lịch trình này thỏa các ràng buộc cứng của mô hình. Mỗi \acrshort{poi} xuất hiện đúng một lần, tổng cộng $7\le N_{\max}$ \acrshort{poi}, thỏa~\eqref{eq:ch4:visit-once} và~\eqref{eq:ch4:max-poi}. Mỗi ngày bắt đầu và kết thúc ở khách sạn, và nhóm về lại khách sạn lúc $14{:}05$ và $12{:}50$, trước thời điểm kết thúc $15{:}00$ của ngày, thỏa~\eqref{eq:ch4:hotel-tour} và~\eqref{eq:ch4:time-hotel-return}. Thời điểm bắt đầu tại mỗi điểm không sớm hơn thời điểm đến cộng thời gian di chuyển, thỏa~\eqref{eq:ch4:time-precedence}. Mọi hoạt động nằm trọn trong giờ mở cửa của \acrshort{poi}, chẳng hạn $E$ bắt đầu lúc $09{:}10\ge09{:}00$ và kết thúc lúc $10{:}40\le17{:}00$, thỏa~\eqref{eq:ch4:time-windows}. Mỗi ngày có đúng một nhà hàng ($R_1$ ngày $1$, $R_2$ ngày $2$), bắt đầu lúc $11{:}30$ trong cả hai ngày, đều thuộc khoảng $[11{:}30,13{:}30]$, thỏa~\eqref{eq:ch4:lunch-select} và~\eqref{eq:ch4:lunch-time}.
+
+Về ràng buộc mềm, tổng thời gian quy cho từng nhóm là $B_{\textit{MustVisit}}=200$, $B_{\textit{Popular}}=285$ và $B_{\textit{HiddenGem}}=100$ phút. Nhóm \textit{Popular} vượt hạn mức $252$ phút là $33$ phút, hai nhóm còn lại không vượt. Với $\bar u=4.7/495\approx0.0095$ điểm/phút, khoản phạt bằng $\bar u\cdot33\approx0.31$, nên giá trị hàm mục tiêu~\eqref{eq:ch4:obj} là
+\[
+F(S)=4.7-0.31\approx4.39,
+\]
+trong đó $4.7$ là tổng điểm hữu dụng của bảy \acrshort{poi}. Lịch trình vượt hạn mức mềm vẫn là nghiệm khả thi, chỉ bị trừ điểm.
+
+Ngược lại, nếu ngày $1$ đổi thành $(h,A,B,C,D,R_1,h)$ thì nhóm kết thúc $D$ lúc $13{:}25$ và đến $R_1$ lúc $13{:}45$. Thời điểm bắt đầu bữa trưa này nằm ngoài khoảng $[11{:}30,13{:}30]$ nên vi phạm~\eqref{eq:ch4:lunch-time}, và đây không phải là nghiệm khả thi. Tương tự, đưa cùng một \acrshort{poi} vào cả hai ngày cũng vi phạm~\eqref{eq:ch4:visit-once}.
+
+\subsection{Thuật toán tối ưu lịch trình dựa trên ALNS}
+
+Do bài toán xây dựng lịch trình có không gian nghiệm rất lớn và thuộc nhóm bài toán định tuyến có ràng buộc thời gian, đề tài sử dụng giải thuật \acrshort{alns} đã giới thiệu ở Mục~\ref{subsec:alns-theory}. \acrshort{alns} lặp lại hai pha phá hủy và sửa chữa nghiệm, đồng thời duy trì nhiều toán tử và tự điều chỉnh xác suất lựa chọn toán tử theo hiệu quả quan sát được trong quá trình tìm kiếm \cite{ropkeAdaptiveLargeNeighborhood2006, voigtReviewRankingOperators2025}. Cách tiếp cận này phù hợp với bài toán vì một phép phá hủy có thể đồng thời thay đổi tập \acrshort{poi} được chọn, ngày ghé thăm và thứ tự ghé thăm của nhiều \acrshort{poi}, từ đó giúp thoát khỏi các cực trị địa phương mà phép đổi chỗ cục bộ khó xử lý.
+
+Trong thiết kế này, mọi nghiệm được đưa vào cơ chế chấp nhận đều phải thỏa các ràng buộc cứng của mô hình ở Mục~\ref{sec:ch4:model}. Cụ thể, khi thử chèn một \acrshort{poi} vào một tuyến, thuật toán tính lại thời điểm bắt đầu phục vụ theo thứ tự tuyến; thời gian chờ được thêm vào khi nhóm đến sớm, còn vị trí chèn bị loại nếu làm vi phạm giờ mở cửa, thời điểm kết thúc ngày, khung giờ ăn trưa hoặc số lượng \acrshort{poi} tối đa. Việc vượt hạn mức thời gian theo nhóm \acrshort{poi} được tính vào hàm phạt trong~\eqref{eq:ch4:obj}, không làm vị trí chèn mất tính khả thi. Cách xử lý này giữ cho lịch trình trả về luôn có thể sử dụng trực tiếp, thay vì phải sửa một nghiệm không khả thi ở bước hậu xử lý.
+
+\subsubsection{Khung thuật toán tổng thể}
+
+Ký hiệu $S$ là lịch trình hiện tại và $S^\star$ là lịch trình tốt nhất đã tìm được. Để thống nhất với framework hiện thực theo hướng tối thiểu hóa, thuật toán sử dụng hàm chi phí
+\begin{equation}
+C(S):=-F(S),
+\label{eq:ch4:alns-cost}
+\end{equation}
+trong đó $F(S)$ là giá trị hàm mục tiêu~\eqref{eq:ch4:obj} của lịch trình $S$. Vì vậy, chi phí càng nhỏ thì lịch trình càng tốt. Khung \acrshort{alns} được trình bày trong Thuật toán~\ref{alg:ch4:alns}, theo cấu trúc cô đọng của Voigt~\cite{voigtReviewRankingOperators2025}.
+
+\begin{algorithm}[H]
+\caption{Khung ALNS tối ưu lịch trình du lịch}
+\label{alg:ch4:alns}
+\begin{algorithmic}[1]
+\Require Lịch trình khởi tạo khả thi $S$ và các tham số ALNS
+\Ensure Lịch trình tốt nhất $S^\star$
+\State $S^\star\gets S$; khởi tạo trọng số toán tử và nhiệt độ $\theta$
+\While{chưa thỏa điều kiện dừng}
+    \State $(o^-,o^+)\gets\Call{ChooseOperators}{w}$
+    \State $S^-\gets\Call{Destroy}{S,o^-}$
+    \State $\mathcal P_{\mathrm{ins}}\gets\Call{UnselectedPOIs}{S^-,\mathcal P_{A,\mathrm{cand}}}$
+    \State $S'\gets\Call{Repair}{S^-,\mathcal P_{\mathrm{ins}},o^+}$
+    \State $S'\gets\Call{LocalSearch}{S'}$
+    \If{$C(S')<C(S^\star)$}
+        \State $S^\star\gets S'$; $S\gets S'$
+    \ElsIf{$\Call{AcceptBySA}{S',S,\theta}$}
+        \State $S\gets S'$
+    \EndIf
+    \State \Call{UpdateParameters()}{}
+\EndWhile
+\State \Return $S^\star$
+\end{algorithmic}
+\end{algorithm}
+
+Hai toán tử $o^-\in\Omega^-$ và $o^+\in\Omega^+$ được chọn theo trọng số. Pha phá hủy lấy ngẫu nhiên số \acrshort{poi} cần xóa trong khoảng $[q_{\min},q_{\max}]$, chỉ xóa các \acrshort{poi} tham quan và giữ nguyên nhà hàng, khách sạn. Tập $\mathcal P_{\mathrm{ins}}$ gồm toàn bộ \acrshort{poi} tham quan ứng viên chưa có trong $S^-$, bao gồm cả các \acrshort{poi} vừa bị xóa. Pha sửa chữa chỉ thực hiện các phép chèn thỏa ràng buộc cứng; phần vượt hạn mức gamma được tính trong $C$. Do đó, $S'$ luôn khả thi đối với các ràng buộc cứng.
+
+Sau pha sửa chữa, \textsc{LocalSearch} cải thiện lịch trình bằng các phép biến đổi lân cận làm giảm chi phí $C$ và vẫn thỏa các ràng buộc cứng, trước khi nghiệm được xét chấp nhận. Khoản phạt vượt hạn mức gamma được tính khi đánh giá mỗi phép biến đổi.
+
+Hàm \textsc{AcceptBySA} sử dụng tiêu chí tôi luyện mô phỏng (\textit{Simulated Annealing}, \acrshort{sa}) trên chi phí $C$: nghiệm có chi phí không lớn hơn nghiệm hiện tại luôn được chấp nhận; nghiệm có chi phí lớn hơn được chấp nhận với xác suất $e^{-\frac{C(S')-C(S)}{\theta}}$. Bước \textsc{UpdateParameters} ghi nhận điểm thưởng, cập nhật trọng số khi kết thúc phân đoạn và hạ nhiệt độ theo tiến độ sử dụng ngân sách chạy. Điểm thưởng được xác định từ kết quả so với nghiệm hiện tại và nghiệm tốt nhất trước khi cập nhật; kết quả chấp nhận được lưu lại để không lấy mẫu \acrshort{sa} lần thứ hai cho cùng một nghiệm.
+
+Thuật toán dừng khi đạt giới hạn thời gian chạy, số vòng lặp tối đa hoặc số vòng lặp liên tiếp không cải thiện nghiệm tốt nhất. Nghiệm khởi tạo được xây dựng bằng thủ tục trình bày ở phần tiếp theo; nếu khởi tạo thất bại, vòng lặp \acrshort{alns} chưa được thực hiện.
+
+\subsubsection{Biểu diễn nghiệm và khởi tạo nghiệm ban đầu}
+
+Một lịch trình được biểu diễn bởi tập tuyến $S=\{R_d\mid d\in\mathcal D\}$, với $R_d=(h,i_{d,1},\ldots,i_{d,n_d},h)$ và $n_d$ là số \acrshort{poi} trong ngày $d$. Mỗi tuyến lưu thứ tự ghé thăm, thời điểm bắt đầu hoạt động và thời gian chờ; tổng thời gian theo nhóm \acrshort{poi} được dùng để tính khoản phạt gamma. Mỗi \acrshort{poi} xuất hiện nhiều nhất một lần trong toàn bộ lịch trình. Bảng~\ref{tab:ch4:example-solution} ở Mục~\ref{sec:ch4:example} là một ví dụ của cách biểu diễn này, gồm hai tuyến ứng với hai ngày.
+
+Nghiệm ban đầu được xây dựng theo hai pha như Thuật toán~\ref{alg:ch4:initial-solution}. Pha đầu bố trí một nhà hàng khác nhau cho mỗi ngày, bảo đảm giờ mở cửa, khung giờ ăn trưa, thời gian khả dụng và giới hạn số \acrshort{poi}. Trong các lựa chọn khả thi, ưu tiên nhà hàng có điểm hữu dụng cao; khi hòa, chọn phương án có thời lượng tuyến nhỏ hơn. Nếu không bố trí được bữa trưa cho một ngày, thủ tục trả về trạng thái chưa tìm được nghiệm khởi tạo. Trạng thái này không chứng minh bài toán vô nghiệm, vì một cách phân bổ nhà hàng khác có thể vẫn khả thi.
+
+Pha tiếp theo chèn các \acrshort{poi} tham quan chưa được chọn. Với phương án chèn $\xi=(d,p)$, gồm ngày $d$ và vị trí $p$ trên tuyến, đặt
+\[
+\Delta C(i,\xi)=C(S\oplus(i,\xi))-C(S),
+\]
+trong đó $S\oplus(i,\xi)$ là lịch trình sau khi chèn \acrshort{poi} $i$ theo phương án $\xi$. Mỗi bước chọn phép chèn thỏa các ràng buộc cứng có $\Delta C$ nhỏ nhất; khi hòa, ưu tiên mức tăng thời lượng tuyến nhỏ hơn. Khoản phạt gamma được tính trong $C$, không dùng để loại phép chèn. Quá trình dừng khi không còn phép chèn làm giảm chi phí.
+
+\begin{algorithm}[H]
+\caption{Khởi tạo lịch trình khả thi}
+\label{alg:ch4:initial-solution}
+\begin{algorithmic}[1]
+\Require Dữ liệu bài toán
+\Ensure Lịch trình khả thi $S$ hoặc trạng thái khởi tạo thất bại
+\State $S\gets\{R_d=(h,h)\mid d\in\mathcal D\}$
+\State Bố trí một nhà hàng khác nhau cho mỗi ngày, thỏa các ràng buộc cứng
+\If{không bố trí được bữa trưa cho mọi ngày}
+    \State \Return \textsc{InitializationFailed}
+\EndIf
+\Loop
+    \State $(i^\star,\xi^\star,\Delta C^\star)\gets\Call{BestFeasibleInsertion}{S,\mathcal P_{A,\mathrm{cand}}}$
+    \If{không có phép chèn khả thi hoặc $\Delta C^\star\ge0$}
+        \State \textbf{break}
+    \EndIf
+    \State $S\gets S\oplus(i^\star,\xi^\star)$
+\EndLoop
+\State \Return $S$
+\end{algorithmic}
+\end{algorithm}
+
+Hàm \textsc{BestFeasibleInsertion} xét các \acrshort{poi} tham quan ứng viên chưa có trong $S$ và các vị trí chèn trên mọi tuyến ngày. Sau mỗi lần chèn, các phương án được đánh giá lại trên lịch trình mới. Các \acrshort{poi} chưa được chọn khi khởi tạo vẫn được xét trong pha sửa chữa của \acrshort{alns}.
+
+\subsubsection{Các toán tử phá hủy nghiệm}
+
+Các toán tử phá hủy chỉ xóa \acrshort{poi} tham quan; nhà hàng và khách sạn được giữ nguyên. Gọi $\mathcal P_{\mathrm{rem}}(S)$ là tập \acrshort{poi} tham quan đang có trong $S$. Số \acrshort{poi} dự kiến xóa được lấy ngẫu nhiên đều trong $[q_{\min},q_{\max}]$ và giới hạn bởi $|\mathcal P_{\mathrm{rem}}(S)|$. Cận dưới $q_{\min}$ là một số nguyên cố định, không phụ thuộc kích thước lịch trình; cận trên là $q_{\max}=\max\{q_{\min},\lceil r_{\max}\,|\mathcal P_{\mathrm{rem}}(S)|\rceil\}$ với $r_{\max}\in(0,1]$ là tỷ lệ xóa tối đa. Sau mỗi lần xóa, thuật toán nối lại tuyến và tính lại lịch thời gian. Phép xóa chỉ được thực hiện nếu lịch trình còn lại thỏa các ràng buộc cứng; nếu không còn phép xóa hợp lệ, pha phá hủy kết thúc sớm. Khi cập nhật thời gian, nhóm được phép chờ để giữ giờ ăn trưa hoặc giờ mở cửa của các điểm còn lại.
+
+Bốn toán tử được thiết kế như sau. Các quy tắc chọn và cập nhật được mô tả trực tiếp để tránh lặp lại cùng một khung mã giả.
+\begin{itemize}[label=--]
+\item \textit{Random Removal}: tại mỗi bước, chọn đều ngẫu nhiên một \acrshort{poi} có thể xóa hợp lệ. Toán tử này tạo sự đa dạng mà không phụ thuộc điểm số hay vị trí của \acrshort{poi}.
+
+\item \textit{Worst Removal}: với mỗi \acrshort{poi} có thể xóa, tính
+\[
+\kappa_i=C(S\setminus\{i\})-C(S),
+\]
+trong đó $S\setminus\{i\}$ là lịch trình sau khi xóa $i$ và nối lại tuyến. Giá trị $\kappa_i$ nhỏ biểu thị việc xóa gây tăng chi phí ít hoặc làm giảm chi phí, tức $i$ là \acrshort{poi} nên ưu tiên xóa. Thuật toán sắp \acrshort{poi} theo $\kappa_i$ tăng dần rồi chọn thiên lệch về đầu danh sách. Điểm số được tính lại sau mỗi lần xóa, bao gồm cả thay đổi của khoản phạt gamma.
+
+\item \textit{Shaw Removal}: chọn ngẫu nhiên một \acrshort{poi} hạt giống, sau đó lần lượt chọn một \acrshort{poi} đã xóa làm mốc và ưu tiên xóa các \acrshort{poi} có quan hệ gần với mốc đó. Độ liên quan kết hợp ba yếu tố: thời gian di chuyển, chênh lệch thời điểm ghé thăm và nhóm \acrshort{poi}:
+\[
+\operatorname{rel}(i,j)=
+\varphi_1\frac{t_{ij}+t_{ji}}{2t_{\mathrm{ref}}}
++\varphi_2\Delta_{\mathrm{time}}(i,j)
++\varphi_3\mathbf 1_{\{c(i)\ne c(j)\}},
+\]
+trong đó $c(i)$ là nhóm của \acrshort{poi} $i$, $\mathbf 1$ là hàm chỉ báo và $t_{\mathrm{ref}}$ là thời gian di chuyển lớn nhất trong ma trận. Nếu $t_{\mathrm{ref}}=0$, thành phần khoảng cách được quy ước bằng $0$. Chênh lệch thời điểm ghé được chuẩn hóa như sau:
+\[
+\Delta_{\mathrm{time}}(i,j)=
+\begin{cases}
+\displaystyle\frac{|\tau_{id}-\tau_{jd}|}{H_d^e-H_d^s},
+&\text{nếu $i,j$ cùng được ghé trong ngày $d$},\\[6pt]
+1,&\text{nếu $i,j$ được ghé trong hai ngày khác nhau}.
+\end{cases}
+\]
+Ngày ghé và thời điểm bắt đầu hoạt động được lấy từ nghiệm trước pha phá hủy và giữ cố định khi tính độ liên quan. Các trọng số $\varphi_1,\varphi_2,\varphi_3$ không âm, có tổng bằng $1$ và được hiệu chỉnh bằng thực nghiệm. Giá trị liên quan càng nhỏ thì các \acrshort{poi} càng được ưu tiên xóa; danh sách được sắp tăng dần rồi chọn thiên lệch về đầu danh sách. Toán tử hướng đến việc phá vỡ các cụm \acrshort{poi} gần nhau về không gian, thời gian và nhóm trải nghiệm để pha sửa chữa có thể tái cấu trúc lịch trình.
+
+\item \textit{Random Sequence Removal}: ghép các \acrshort{poi} tham quan theo thứ tự tuyến và thứ tự ngày thành một dãy, chọn đều ngẫu nhiên một đoạn có độ dài bằng số \acrshort{poi} dự kiến xóa rồi xóa các \acrshort{poi} trong đoạn. Đoạn có thể đi qua ranh giới giữa hai ngày; nhà hàng và khách sạn không thuộc dãy. Nếu xóa toàn đoạn làm vi phạm ràng buộc cứng, thử rút ngắn đoạn từ cuối cho đến khi hợp lệ; nếu không có đoạn không rỗng hợp lệ, giữ nguyên lịch trình.
+\end{itemize}
+
+Với danh sách đã sắp gồm $n$ phần tử, phép chọn thiên lệch sử dụng vị trí $\lfloor z^\nu n\rfloor+1$, trong đó $z$ được lấy đều trên $[0,1)$ và $\nu\ge1$. Khi $\nu=1$, các vị trí có cùng xác suất; khi $\nu>1$, các phần tử đầu danh sách được ưu tiên. Ba toán tử đầu kế thừa nguyên tắc xóa của Ropke và Pisinger~\cite{ropkeAdaptiveLargeNeighborhood2006}; toán tử theo chuỗi bổ sung một cách phá vỡ thứ tự ghé thăm~\cite{voigtReviewRankingOperators2025}.
+
+\subsubsection{Các toán tử sửa chữa nghiệm}
+
+Pha sửa chữa xét tập $\mathcal P_{\mathrm{ins}}$ gồm các \acrshort{poi} tham quan ứng viên chưa có trong nghiệm bộ phận. Với mỗi \acrshort{poi} $i$, gọi $\mathcal H_i(S)$ là tập phương án chèn $\xi=(d,p)$ thỏa các ràng buộc cứng. Chi phí chèn là $\Delta C(i,\xi)=C(S\oplus(i,\xi))-C(S)$, có tính đến khoản phạt gamma. Phương án tốt nhất có $\Delta C$ nhỏ nhất; khi hòa, ưu tiên mức tăng thời lượng tuyến nhỏ hơn. Do các \acrshort{poi} tham quan là tùy chọn, hai toán tử dưới đây chỉ thực hiện phép chèn có $\Delta C<0$.
+
+\textit{Regret-position insertion} ưu tiên \acrshort{poi} dễ mất cơ hội chèn tốt nếu bị trì hoãn. Với mỗi \acrshort{poi} có phương án chèn cải thiện, lấy hai chi phí chèn khả thi nhỏ nhất $c_i^{(1)}\le c_i^{(2)}$ và đặt
+\[
+\operatorname{regret}_i=c_i^{(2)}-c_i^{(1)}.
+\]
+Nếu chỉ có một phương án khả thi, đặt $\operatorname{regret}_i=+\infty$. \acrshort{poi} có regret lớn nhất được chèn vào phương án tốt nhất; khi hòa, ưu tiên $c_i^{(1)}$ nhỏ hơn. Regret được tính lại sau mỗi lần chèn. Quy tắc một vị trí nhằm giữ cơ hội chọn \acrshort{poi}, không biến \acrshort{poi} đó thành điểm bắt buộc.
+
+\begin{algorithm}[H]
+\caption{Regret-position insertion}
+\label{alg:ch4:regret-position-insertion}
+\begin{algorithmic}[1]
+\Require Nghiệm bộ phận $S^-$ và tập POI ứng viên $\mathcal P_{\mathrm{ins}}$
+\Ensure Lịch trình đã sửa chữa $S'$
+\State $S'\gets S^-$
+\Loop
+    \State Đánh giá phương án tốt nhất và regret của các POI còn lại
+    \State $\mathcal B\gets\{i\in\mathcal P_{\mathrm{ins}}:\mathcal H_i(S')\ne\varnothing,\ c_i^{(1)}<0\}$
+    \If{$\mathcal B=\varnothing$} \State \textbf{break} \EndIf
+    \State Chọn $i^\star\in\mathcal B$ có regret lớn nhất và phương án tốt nhất $\xi^\star$
+    \State $S'\gets S'\oplus(i^\star,\xi^\star)$; $\mathcal P_{\mathrm{ins}}\gets\mathcal P_{\mathrm{ins}}\setminus\{i^\star\}$
+\EndLoop
+\State \Return $S'$
+\end{algorithmic}
+\end{algorithm}
+
+\textit{Random-order insertion} xáo trộn thứ tự \acrshort{poi} ứng viên, rồi lần lượt chèn mỗi \acrshort{poi} vào phương án tốt nhất nếu phép chèn làm giảm chi phí. \acrshort{poi} không có phép chèn cải thiện được bỏ qua trong lượt này; tập phương án chèn luôn được xác định trên lịch trình hiện tại.
+
+\begin{algorithm}[H]
+\caption{Random-order insertion}
+\label{alg:ch4:random-best-insertion}
+\begin{algorithmic}[1]
+\Require Nghiệm bộ phận $S^-$ và tập POI ứng viên $\mathcal P_{\mathrm{ins}}$
+\Ensure Lịch trình đã sửa chữa $S'$
+\State $S'\gets S^-$
+\For{mỗi POI $i$ theo một hoán vị ngẫu nhiên của $\mathcal P_{\mathrm{ins}}$}
+    \State Tìm phương án chèn khả thi tốt nhất $\xi_i^\star$ trên $S'$
+    \If{có phương án và $\Delta C(i,\xi_i^\star)<0$}
+        \State $S'\gets S'\oplus(i,\xi_i^\star)$
+    \EndIf
+\EndFor
+\State \Return $S'$
+\end{algorithmic}
+\end{algorithm}
+
+Hai toán tử kết hợp việc ưu tiên cơ hội chèn với đa dạng hóa thứ tự chọn \acrshort{poi}, theo các nhóm toán tử được khảo sát bởi Voigt~\cite{voigtReviewRankingOperators2025}. Điều kiện $\Delta C<0$ là điều chỉnh cho bài toán chọn tập con \acrshort{poi} có khoản phạt mềm. Pha sửa chữa không bắt buộc khôi phục mọi \acrshort{poi} đã xóa; lịch trình sau sửa chữa vẫn có thể kém hơn nghiệm trước phá hủy và được xét chấp nhận theo \acrshort{sa}.
+
+\subsubsection{Tìm kiếm cục bộ}
+
+Tìm kiếm cục bộ được thực hiện sau mỗi lần sửa chữa, theo nguyên tắc \textit{steepest descent}: tại mỗi vòng, duyệt toàn bộ tập láng giềng khả thi $\mathcal N(S)$, chọn lịch trình có chi phí $C$ nhỏ nhất và chỉ chấp nhận nếu chi phí giảm nghiêm ngặt. Quá trình dừng khi không còn phép biến đổi cải thiện hoặc hết thời gian chạy chung. Mọi láng giềng phải thỏa các ràng buộc cứng, kể cả giờ ăn trưa; khoản phạt gamma được tính trong $C$ khi đánh giá từng phép biến đổi.
+
+Gọi $\mathcal P_A(S)$ là tập \acrshort{poi} tham quan đang có trong $S$ và $\mathcal P_{A,\mathrm{out}}(S)=\mathcal P_{A,\mathrm{cand}}\setminus\mathcal P_A(S)$ là tập \acrshort{poi} tham quan ứng viên chưa được chọn. Tương tự, $\mathcal P_R(S)$ là tập nhà hàng đang được sử dụng và $\mathcal P_{R,\mathrm{out}}(S)=\mathcal P_{R,\mathrm{cand}}\setminus\mathcal P_R(S)$ là tập nhà hàng ứng viên chưa dùng. Tập $\mathcal N(S)$ gồm các lịch trình khả thi tạo bởi sáu dạng biến đổi sau:
+\begin{itemize}[label=--]
+\item \textit{Drop}: bỏ một \acrshort{poi} tham quan khỏi lịch trình. Phép biến đổi có thể làm giảm chi phí nếu khoản phạt tiết kiệm được lớn hơn điểm hữu dụng bị mất.
+\item \textit{Relocate}: chuyển một \acrshort{poi} tham quan sang vị trí khác trong cùng ngày hoặc khác ngày.
+\item \textit{Swap}: đổi chỗ hai \acrshort{poi} tham quan trong cùng ngày hoặc khác ngày.
+\item \textit{Exchange}: thay \acrshort{poi} $i\in\mathcal P_A(S)$ bằng \acrshort{poi} $j\in\mathcal P_{A,\mathrm{out}}(S)$, đặt $j$ đúng vào vị trí và ngày của $i$. Phép biến đổi giữ nguyên số \acrshort{poi} nhưng cho phép thay đổi tập địa điểm được chọn, chẳng hạn khi \acrshort{poi} mới có thời gian lưu lại ngắn hơn, phù hợp khung giờ hơn hoặc giúp giảm khoản phạt gamma.
+\item \textit{Restaurant swap}: đổi nhà hàng giữa hai ngày khác nhau, giữ nguyên vị trí ăn trưa trong mỗi tuyến. Cả hai tuyến sau đổi phải thỏa giờ mở cửa, khung giờ ăn trưa và các ràng buộc cứng còn lại.
+\item \textit{Restaurant replacement}: thay nhà hàng của một ngày bằng một nhà hàng thuộc $\mathcal P_{R,\mathrm{out}}(S)$, tại cùng vị trí trên tuyến. Phép thay thế chỉ được xét khi lịch trình mới thỏa mọi ràng buộc cứng.
+\end{itemize}
+
+Khách sạn được giữ cố định. Hai phép đổi nhà hàng duy trì đúng một nhà hàng mỗi ngày và không lặp nhà hàng giữa các ngày; tính khả thi về thời gian vẫn phải được kiểm tra. Thời điểm phục vụ được tính lại trên các tuyến bị tác động khi đánh giá mỗi láng giềng. Các tập \acrshort{poi} đang có và chưa được chọn được cập nhật sau mỗi phép biến đổi được chấp nhận.
+
+\begin{algorithm}[H]
+\caption{Tìm kiếm cục bộ}
+\label{alg:ch4:local-search}
+\begin{algorithmic}[1]
+\Require Lịch trình khả thi $S$
+\Ensure Lịch trình khả thi có chi phí không lớn hơn ban đầu
+\While{còn thời gian chạy chung}
+    \State $\widehat S\gets\Call{BestFeasibleNeighbor}{S,\mathcal N}$
+    \If{không có láng giềng hoặc $C(\widehat S)\ge C(S)$}
+        \State \textbf{break}
+    \EndIf
+    \State $S\gets\widehat S$
+\EndWhile
+\State \Return $S$
+\end{algorithmic}
+\end{algorithm}
+
+Hàm \textsc{BestFeasibleNeighbor} kiểm tra giới hạn thời gian ngay trong quá trình duyệt sáu dạng lân cận. Khi đủ thời gian, hàm trả về láng giềng có chi phí nhỏ nhất trên toàn bộ $\mathcal N(S)$. Nếu hết thời gian giữa lượt duyệt, hàm trả về phương án tốt nhất đã đánh giá; phương án này chỉ được nhận nếu làm giảm chi phí, sau đó kết thúc tìm kiếm cục bộ. Việc dừng giữa lượt duyệt không được xem là đã đạt cực tiểu địa phương.
+
+\subsubsection{Cơ chế cập nhật trọng số thích ứng và điều kiện chấp nhận nghiệm}
+
+Mỗi toán tử phá hủy và sửa chữa $o$ có trọng số $w_o$. Ở đầu mỗi vòng lặp, toán tử được chọn theo quy tắc roulette wheel:
+\[
+\Pr(o)=\frac{w_o}{\sum_{o'\in\Omega}w_{o'}},
+\]
+trong đó $\Omega$ là tập toán tử cùng loại. Ban đầu các trọng số bằng nhau. Trong một phân đoạn gồm $n_{\mathrm{seg}}$ vòng lặp, toán tử được cộng điểm $\sigma_1$, $\sigma_2$ hoặc $\sigma_3$ tương ứng khi cặp toán tử tạo ra nghiệm tốt nhất toàn cục mới, nghiệm cải thiện nghiệm hiện tại, hoặc nghiệm không cải thiện nhưng vẫn được chấp nhận. Chọn $\sigma_1>\sigma_2>\sigma_3>0$ để ưu tiên cải thiện nhưng vẫn ghi nhận đóng góp vào đa dạng hóa. Cuối phân đoạn, trọng số được cập nhật theo
+\[
+w_o\leftarrow(1-\rho)w_o+\rho\frac{\pi_o}{n_o},
+\]
+Nếu $n_o=0$, trọng số $w_o$ được giữ nguyên. Sau mỗi lần cập nhật, $\pi_o$ và $n_o$ được đặt lại bằng $0$ cho phân đoạn tiếp theo. Trong đó $\pi_o$ là tổng điểm của toán tử $o$, $n_o$ là số lần toán tử được dùng và $\rho\in[0,1]$ là hệ số phản ứng. Quy tắc này là cơ chế thích ứng cốt lõi của \acrshort{alns} \cite{ropkeAdaptiveLargeNeighborhood2006}.
+
+Để tránh bị kẹt ở cực trị địa phương, đề tài sử dụng tiêu chí \acrshort{sa}. Với $\theta>0$ là nhiệt độ hiện tại, nghiệm ứng viên khả thi $S'$ luôn được chấp nhận nếu $C(S')\leq C(S)$. Nếu $C(S')>C(S)$, xác suất chấp nhận là
+\[
+\Pr(\text{chấp nhận }S')=e^{-\frac{C(S')-C(S)}{\theta}}.
+\]
+Nhiệt độ giảm từ giá trị đầu $\theta_0$ xuống giá trị cuối $\theta_{\mathrm{end}}\le\theta_0$ theo tiến độ $\zeta\in[0,1]$ của ngân sách chạy:
+\[
+\theta=\theta_0\left(\frac{\theta_{\mathrm{end}}}{\theta_0}\right)^{\zeta},
+\]
+trong đó $\zeta$ là giá trị lớn hơn giữa tỷ lệ số vòng lặp đã chạy và tỷ lệ thời gian đã dùng so với giới hạn tương ứng; giới hạn không được đặt thì không tính. Do đó lịch giảm nhiệt luôn kết thúc cùng lúc với thuật toán. Khi chỉ có giới hạn số vòng lặp, công thức trở thành giảm theo cấp số nhân qua từng vòng lặp.
+Vì nhiệt độ giảm dần theo tiến độ chạy, ở giai đoạn đầu thuật toán vẫn có thể chấp nhận nghiệm tạm thời kém hơn để đi tới vùng tìm kiếm mới; về cuối, thuật toán ngày càng ưu tiên khai thác các nghiệm có chất lượng cao. Các giá trị $q_{\min}$, $r_{\max}$, $\nu$, $n_{\mathrm{seg}}$, $\rho$, các điểm thưởng, $\theta_0$ và $\theta_{\mathrm{end}}$ sẽ được hiệu chỉnh bằng thí nghiệm trên bộ dữ liệu hiệu chỉnh, tách biệt với bộ dữ liệu kiểm thử dùng cho đánh giá cuối.

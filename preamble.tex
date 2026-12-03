@@ -8,9 +8,9 @@
     bottom=2cm,
     left=3cm,
     right=2cm,
-    headheight=28pt,
-    headsep=15pt,
-    includefoot
+    headheight=30pt,
+    headsep=10pt,
+    footskip=26pt
 }
 \usepackage{setspace}
 \setstretch{1.25}
@@ -71,8 +71,11 @@
 \setlength{\intextsep}{10pt plus 2pt minus 2pt}
 
 % --- ALGORITHMS & CODE LISTINGS ---
-\usepackage[ruled,vlined]{algorithm2e}
-\SetAlgorithmName{Thuật toán}{thuật toán}{Danh sách thuật toán}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\floatname{algorithm}{Thuật toán}
+\renewcommand{\algorithmicrequire}{\textbf{Đầu vào:}}
+\renewcommand{\algorithmicensure}{\textbf{Đầu ra:}}
 \usepackage{listings}
 \usepackage{upquote}
 \usepackage{fancyvrb, alltt}
@@ -152,18 +155,12 @@
 \makeatother
 
 % --- REFERENCES ---
-\usepackage{csquotes}
 \usepackage[backend=biber,style=ieee]{biblatex}
 \addbibresource{references/references.bib}
 
 % --- GLOSSARIES & HYPERLINKS ---
 \usepackage{subfiles}
 \usepackage{import}
-\usepackage[acronym]{glossaries}
-\renewcommand{\acronymname}{Danh mục từ viết tắt}
-\makeglossaries
-\input{Bibliocosas/glossary.tex}
-
 \usepackage[
     unicode,
     pdfstartview=Fit,
@@ -175,4 +172,9 @@
     citecolor=blue,
     anchorcolor=black
 ]{hyperref}
+
+\usepackage[acronym]{glossaries}
+\renewcommand{\acronymname}{Danh mục từ viết tắt}
+\makeglossaries
+\input{Bibliocosas/glossary.tex}
 \sloppy

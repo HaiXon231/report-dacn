@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+	\centering
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\caption{Đặc trưng của các bộ instance (khoảng min--max trong từng cỡ)}
+	\label{tab:ch6:instances}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X l r r r r r r}
+		\toprule
+		\textbf{Bộ} & \textbf{Cỡ} & \shortstack{\textbf{Số}\\\textbf{instance}} & \shortstack{\textbf{Số}\\\textbf{ngày}} & \shortstack{\textbf{Điểm}\\\textbf{tham quan}} & \shortstack{\textbf{Quán}\\\textbf{ăn}} & \textbf{$N_{\max}$} & \shortstack{\textbf{Áp}\\\textbf{lực}} \\
+		\midrule
+		Hiệu chỉnh & S & 12 & 1 & 6--26 & 3 & 5--28 & 0.81--2.59 \\
+		 & M & 12 & 3 & 37--94 & 6 & 17--96 & 1.51--3.51 \\
+		 & L & 12 & 5 & 34--110 & 9 & 25--110 & 0.80--2.54 \\
+		\midrule
+		Kiểm thử & S & 20 & 1 & 8--29 & 3 & 6--31 & 0.84--2.70 \\
+		 & M & 20 & 3 & 18--64 & 6 & 16--65 & 0.80--2.55 \\
+		 & L & 20 & 5 & 31--110 & 9 & 26--115 & 0.80--2.53 \\
+		 & XL & 6 & 7 & 51--160 & 12 & 37--63 & 0.81--2.51 \\
+		\bottomrule
+	\end{tabularx}
+	\par\vspace{2pt}
+	{\footnotesize\justifying\noindent Áp lực: tổng thời gian tham quan của các điểm chia cho tổng thời gian khả dụng của chuyến đi. Cỡ M của bộ hiệu chỉnh dùng các mức áp lực trung bình, chặt và rất chặt; các nhóm còn lại dùng mức lỏng, trung bình và chặt.\par}
+\end{table}
