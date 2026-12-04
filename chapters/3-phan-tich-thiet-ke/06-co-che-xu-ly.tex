@@ -1,17 +1,157 @@
 \section{Thiết kế các cơ chế xử lý quan trọng}
-% TODO: Bổ sung nội dung.
 
 \subsection{Cơ chế phân quyền và quản lý trạng thái}
-% TODO: Bổ sung nội dung.
+
+Do TravelTrip hỗ trợ nhiều thành viên cùng tham gia xây dựng và quản lý kế hoạch, hệ thống cần xác định rõ phạm vi quyền hạn của từng thành viên nhằm bảo đảm tính nhất quán của các quyết định và hạn chế những thay đổi không phù hợp đối với kế hoạch chung.
+
+Hệ thống áp dụng cơ chế kiểm soát truy cập dựa trên vai trò (Role-Based Access Control -- RBAC) trong phạm vi từng chuyến đi. Quyền hạn của người dùng được xác định thông qua vai trò mà người dùng đảm nhận trong chuyến đi tương ứng, thay vì được gán cố định ở cấp tài khoản. Cách tổ chức này cho phép một người dùng có thể quản lý chuyến đi do mình tạo nhưng chỉ tham gia đóng góp ý kiến trong những chuyến đi khác.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.61\textwidth-8\tabcolsep-5\arrayrulewidth\relax}|>{\centering\arraybackslash}p{0.13\textwidth}|>{\centering\arraybackslash}p{0.13\textwidth}|>{\centering\arraybackslash}p{0.13\textwidth}|}
+\caption{Ma trận phân quyền trong phạm vi chuyến đi}\label{tab:ma-tran-phan-quyen}\\
+\hline
+\textbf{Chức năng} & \textbf{Owner} & \textbf{Editor} & \textbf{Member} \\ \hline
+\endfirsthead
+\caption[]{Ma trận phân quyền trong phạm vi chuyến đi (tiếp theo)}\\
+\hline
+\textbf{Chức năng} & \textbf{Owner} & \textbf{Editor} & \textbf{Member} \\ \hline
+\endhead
+Xem thông tin chuyến đi và lịch trình & $\checkmark$ & $\checkmark$ & $\checkmark$ \\ \hline
+Đề xuất địa điểm, bình luận và biểu quyết & $\checkmark$ & $\checkmark$ & $\checkmark$ \\ \hline
+Cập nhật thông tin và cấu hình chuyến đi & $\checkmark$ & $\checkmark$ & --- \\ \hline
+Quyết định lựa chọn địa điểm & $\checkmark$ & $\checkmark$ & --- \\ \hline
+Xây dựng và điều chỉnh lịch trình & $\checkmark$ & $\checkmark$ & --- \\ \hline
+Quản lý thành viên và phân quyền & $\checkmark$ & --- & --- \\ \hline
+Chuyển giao quyền sở hữu & $\checkmark$ & --- & --- \\ \hline
+Cập nhật kết quả thực hiện hoạt động (*) & $\checkmark$ & $\checkmark$ & --- \\ \hline
+Xác nhận bắt đầu và kết thúc chuyến đi (*) & $\checkmark$ & --- & --- \\ \hline
+\end{longtable}
+
+(*) Chức năng thuộc phạm vi thiết kế thực hiện hành trình.
+
+Ma trận phân quyền thể hiện sự phân chia trách nhiệm giữa các thành viên, trong đó mọi thành viên đều có thể tham gia đóng góp ý kiến, còn quyền điều phối và thay đổi kế hoạch chung thuộc về Owner và Editor. Owner chịu trách nhiệm quản lý thành viên và thực hiện những quyết định quan trọng đối với vòng đời chuyến đi.
+
+Bên cạnh vai trò của thành viên, khả năng thực hiện một nghiệp vụ còn phụ thuộc vào trạng thái hiện tại của chuyến đi. Hệ thống sử dụng mô hình trạng thái để quản lý vòng đời của Trip, từ khi được khởi tạo đến khi hoàn thành và lưu trữ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.5\textheight,keepaspectratio]{images/chap3/TravelTrip_Trip_State_Machine.png}
+\vspace{3mm}
+\caption{Sơ đồ trạng thái của chuyến đi}
+\label{fig:trang-thai-chuyen-di}
+\end{figure}
+
+Vòng đời chuyến đi được tổ chức theo các trạng thái chính sau:
+
+\begin{itemize}
+\item \textbf{DRAFT:} Chuyến đi mới được khởi tạo, người dùng có thể thiết lập thông tin và bắt đầu chuẩn bị kế hoạch.
+
+\item \textbf{PLANNING:} Chuyến đi chuyển sang quá trình lập kế hoạch khi phát sinh hoạt động mời thành viên hoặc đề xuất địa điểm. Các nghiệp vụ cộng tác và xây dựng lịch trình được thực hiện trong giai đoạn này.
+
+\item \textbf{ACTIVE:} Chuyến đi được Owner xác nhận bắt đầu. Trọng tâm chuyển từ xây dựng kế hoạch sang theo dõi và ghi nhận kết quả thực hiện hành trình.
+
+\item \textbf{COMPLETED:} Chuyến đi đã kết thúc, thông tin kế hoạch và kết quả thực hiện được bảo toàn để các thành viên xem lại.
+
+\item \textbf{ARCHIVED:} Chuyến đi được lưu trữ sau khi hoàn thành, phục vụ nhu cầu tra cứu lịch sử.
+
+\end{itemize}
+
+Việc kiểm soát quyền hạn được kết hợp với trạng thái nghiệp vụ để xác định tính hợp lệ của từng thao tác. Chẳng hạn, Owner và Editor có quyền chỉnh sửa lịch trình nhưng chỉ được thực hiện trong giai đoạn chuẩn bị và lập kế hoạch. Đối với các chuyến đi đã hoàn thành hoặc được lưu trữ, những nghiệp vụ thay đổi kế hoạch và quản lý thành viên không còn được cho phép.
+
+Các điều kiện truy cập và thay đổi dữ liệu được kiểm tra tại phía Backend, bảo đảm rằng người dùng không thể thực hiện các thao tác vượt quá quyền hạn hoặc không phù hợp với trạng thái chuyến đi. Sự kết hợp giữa RBAC và mô hình trạng thái giúp hệ thống duy trì tính nhất quán của nghiệp vụ trong suốt vòng đời chuyến đi.
 
 \subsection{Cơ chế tìm kiếm và quản lý dữ liệu địa điểm}
-% TODO: Bổ sung nội dung.
+
+Dữ liệu địa điểm là nền tảng cho các nghiệp vụ khám phá, lựa chọn địa điểm và xây dựng lịch trình trong TravelTrip. Để vừa tận dụng nguồn dữ liệu được xây dựng riêng, vừa đáp ứng nhu cầu tìm kiếm đa dạng của người dùng, hệ thống kết hợp danh mục địa điểm nội bộ (Place Catalog) với nguồn dữ liệu bên ngoài từ Google Places API.
+
+Hệ thống hỗ trợ ba phương thức tìm kiếm địa điểm, tương ứng với những nhu cầu khám phá khác nhau của người dùng.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.28\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|p{\dimexpr0.72\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|}
+\caption{Các phương thức tìm kiếm địa điểm}\label{tab:phuong-thuc-tim-kiem-dia-diem}\\
+\hline
+\textbf{Phương thức} & \textbf{Mục đích} \\ \hline
+\endfirsthead
+\caption[]{Các phương thức tìm kiếm địa điểm (tiếp theo)}\\
+\hline
+\textbf{Phương thức} & \textbf{Mục đích} \\ \hline
+\endhead
+Autocomplete & Cung cấp danh sách địa điểm gợi ý trong quá trình nhập liệu. \\ \hline
+Text Search & Tìm kiếm địa điểm dựa trên tên hoặc từ khóa do người dùng cung cấp. \\ \hline
+Nearby Search & Khám phá các địa điểm trong phạm vi xung quanh một vị trí xác định. \\ \hline
+\end{longtable}
+
+Đối với Autocomplete và Text Search, hệ thống áp dụng chiến lược Local-first, trong đó yêu cầu tìm kiếm được xử lý trước trên nguồn dữ liệu nội bộ. Khi thực hiện tìm kiếm trong phạm vi một chuyến đi, các địa điểm thuộc khu vực điểm đến được ưu tiên trong kết quả trả về. Nếu không tìm thấy kết quả trong danh mục nội bộ, hệ thống chuyển sang sử dụng Google Places API. Riêng đối với Nearby Search, yêu cầu tìm kiếm được thực hiện trực tiếp thông qua Google Places API dựa trên tọa độ và bán kính tìm kiếm.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{images/chap3/TravelTrip_Place_Discovery_Resolve.png}
+\vspace{3mm}
+\caption{Quy trình tìm kiếm và tiếp nhận dữ liệu địa điểm}
+\label{fig:tim-kiem-tiep-nhan-dia-diem}
+\end{figure}
+
+Kết quả tìm kiếm từ nguồn bên ngoài không được tự động lưu toàn bộ vào cơ sở dữ liệu. Khi người dùng lựa chọn một địa điểm từ Google Places, hệ thống thực hiện quá trình tiếp nhận và chuẩn hóa định danh địa điểm (Place Resolve), bao gồm truy xuất thông tin chi tiết, kiểm tra dữ liệu và tạo mới hoặc sử dụng lại bản ghi tương ứng trong danh mục nội bộ.
+
+Thông qua việc quản lý mối liên hệ giữa định danh địa điểm của nhà cung cấp và định danh nội bộ, hệ thống hạn chế việc lưu trữ trùng lặp dữ liệu, đồng thời bảo đảm các nghiệp vụ đề xuất địa điểm và xây dựng lịch trình có thể sử dụng một cơ chế tham chiếu thống nhất, không phụ thuộc vào nguồn tìm kiếm ban đầu.
+
+Cách tiếp cận này cho phép TravelTrip khai thác hiệu quả nguồn dữ liệu nội bộ, hạn chế các yêu cầu không cần thiết đến dịch vụ bên ngoài và mở rộng danh mục địa điểm theo nhu cầu sử dụng thực tế của người dùng.
 
 \subsection{Cơ chế cộng tác lựa chọn địa điểm}
-% TODO: Bổ sung nội dung.
 
-\subsection{Cơ chế quản lý lịch trình}
-% TODO: Bổ sung nội dung.
+Để hỗ trợ quá trình ra quyết định trong du lịch theo nhóm, TravelTrip tổ chức các địa điểm được thành viên đề xuất dưới dạng Candidate. Mỗi Candidate đại diện cho một địa điểm đang được xem xét trong phạm vi chuyến đi, đóng vai trò trung gian giữa dữ liệu địa điểm và lịch trình. Một địa điểm chỉ được đề xuất một lần trong cùng chuyến đi nhằm tập trung ý kiến của các thành viên và tránh trùng lặp dữ liệu.
+
+Các thành viên có thể tham gia thảo luận thông qua bình luận và thể hiện ý kiến đối với từng đề xuất bằng biểu quyết. Kết quả biểu quyết cung cấp thông tin hỗ trợ quá trình lựa chọn, trong khi quyền chấp nhận hoặc từ chối đề xuất thuộc về Owner và Editor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{images/chap3/TravelTrip_Candidate_State_Machine.png}
+\vspace{3mm}
+\caption{Sơ đồ trạng thái của địa điểm được đề xuất}
+\label{fig:trang-thai-dia-diem-de-xuat}
+\end{figure}
+
+Hệ thống quản lý vòng đời của Candidate thông qua bốn trạng thái:
+
+\begin{itemize}
+\item \textbf{PROPOSED:} Địa điểm được đề xuất và đang trong quá trình xem xét, cho phép các thành viên tham gia biểu quyết.
+
+\item \textbf{ACCEPTED:} Địa điểm được chấp nhận và có thể đưa vào lịch trình.
+
+\item \textbf{REJECTED:} Địa điểm bị từ chối và chưa được lựa chọn cho chuyến đi.
+
+\item \textbf{SCHEDULED:} Địa điểm đã được tổ chức thành một hoạt động trong lịch trình.
+
+\end{itemize}
+
+Những đề xuất đã được chấp nhận hoặc từ chối có thể được mở lại để tiếp tục xem xét khi nhu cầu của nhóm thay đổi. Khi một hoạt động được gỡ khỏi lịch trình, Candidate tương ứng trở về trạng thái ACCEPTED, đồng thời bảo toàn các thông tin biểu quyết và thảo luận trước đó.
+
+Cơ chế quản lý trạng thái giúp phân biệt rõ quá trình xem xét, lựa chọn và sử dụng địa điểm trong lịch trình. Qua đó, hệ thống duy trì tính nhất quán giữa các quyết định của nhóm và kế hoạch chung, đồng thời cho phép người dùng linh hoạt điều chỉnh những lựa chọn trong suốt giai đoạn lập kế hoạch.
 
 \subsection{Cơ chế đồng bộ và bảo đảm tính nhất quán dữ liệu}
-% TODO: Bổ sung nội dung.
+
+Trong quá trình lập kế hoạch theo nhóm, nhiều thành viên có thể đồng thời đề xuất địa điểm, đóng góp ý kiến và điều chỉnh lịch trình. Điều này đặt ra yêu cầu bảo đảm tính nhất quán khi thay đổi dữ liệu, đồng thời giúp các thành viên nhận biết những cập nhật phát sinh trong không gian làm việc chung.
+
+Tại Backend, các thao tác thay đổi dữ liệu có liên quan được thực hiện trong transaction, kết hợp với cơ chế khóa bản ghi chuyến đi nhằm kiểm soát các thao tác ghi đồng thời. Đối với lịch trình, hệ thống sử dụng phiên bản của lịch trình (Itinerary Revision) và phiên bản của từng hoạt động (Activity Version) để theo dõi sự thay đổi và phát hiện các yêu cầu chỉnh sửa dựa trên dữ liệu đã lỗi thời. Việc quản lý phiên bản ở cấp hoạt động giúp hạn chế xung đột không cần thiết khi nhiều thành viên chỉnh sửa những hoạt động khác nhau.
+
+Để đồng bộ dữ liệu giữa các phiên làm việc, TravelTrip sử dụng Server-Sent Events (SSE). Sau khi một thay đổi được ghi nhận thành công tại cơ sở dữ liệu, hệ thống gửi tín hiệu đến các phiên làm việc có liên quan. Tín hiệu cho biết dữ liệu đã thay đổi, thay vì truyền toàn bộ nội dung dữ liệu. Tùy theo nghiệp vụ, ứng dụng có thể truy xuất dữ liệu mới thông qua REST API hoặc thông báo cho người dùng rằng kế hoạch hiện tại đã có thay đổi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{images/chap3/TravelTrip_SSE_Sequence.png}
+\vspace{3mm}
+\caption{Sơ đồ tuần tự đồng bộ dữ liệu bằng SSE}
+\label{fig:dong-bo-sse}
+\end{figure}
+
+Đối với quá trình cộng tác chỉnh sửa lịch trình, hệ thống sử dụng WebSocket để hỗ trợ trao đổi thông tin hai chiều theo thời gian thực. Khi một thành viên bắt đầu chỉnh sửa hoạt động, hệ thống cấp khóa tương tác cho hoạt động tương ứng và thông báo trạng thái chỉnh sửa đến các thành viên khác. Những thay đổi tạm thời trong quá trình kéo thả hoặc điều chỉnh thời lượng có thể được truyền đến các phiên đang tham gia cộng tác mà chưa làm thay đổi dữ liệu lưu trữ.
+
+Khi người dùng hoàn tất thao tác, yêu cầu cập nhật chính thức được gửi thông qua REST API. Backend kiểm tra quyền hạn, trạng thái khóa và phiên bản hoạt động trước khi ghi nhận thay đổi. Sau khi transaction hoàn tất thành công, khóa được giải phóng và tín hiệu cập nhật được gửi đến các phiên liên quan.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{images/chap3/TravelTrip_Timeline_Collaboration_Sequence.png}
+\vspace{3mm}
+\caption{Sơ đồ tuần tự cộng tác chỉnh sửa lịch trình bằng WebSocket}
+\label{fig:cong-tac-lich-trinh-websocket}
+\end{figure}
+
+Sự kết hợp giữa SSE và WebSocket cho phép hệ thống phân biệt quá trình đồng bộ dữ liệu nghiệp vụ với các tương tác tạm thời trong quá trình chỉnh sửa. Cơ sở dữ liệu vẫn là nguồn dữ liệu chính thức, trong khi các cơ chế khóa và kiểm soát phiên bản giúp hạn chế xung đột, bảo đảm tính nhất quán của kế hoạch chung và hỗ trợ trải nghiệm cộng tác theo thời gian thực.
