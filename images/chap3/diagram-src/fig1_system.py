@@ -1,0 +1,36 @@
+from dg import *
+c = Canvas(11, 7.5)
+c.cluster(0.2, 5.35, 7.9, 2.0, "Thiết bị / trình duyệt người dùng")
+c.box(0.45, 5.6, 2.4, 1.15, "Ứng dụng TravelTrip\n(React Native, Expo)\nmobile và web")
+c.box(3.1, 5.6, 2.45, 1.15, "Lưu cục bộ trên thiết bị\n(phiên đăng nhập, ngôn ngữ,\nphương tiện di chuyển)", fill=WHITE, size=11)
+c.box(5.8, 5.6, 2.05, 1.15, "Bản đồ tuyến đường\n(chỉ giao diện web)", fill=WHITE, size=11)
+c.arrow((2.85, 6.18), (3.1, 6.18), dashed=True, both=True)
+c.box(8.6, 5.6, 2.2, 1.15, "Google Maps\nJavaScript API", fill=GREY, dashed=True)
+c.arrow((7.85, 6.18), (8.6, 6.18))
+c.label(9.7, 5.3, "gọi trực tiếp từ trình duyệt;\nkhóa giới hạn referrer", bg=False)
+c.cluster(0.2, 1.95, 7.9, 2.9, "Backend")
+c.box(0.45, 3.5, 3.2, 0.9, "REST API\n(controller, kiểm tra đầu vào)")
+c.box(4.9, 3.5, 2.95, 0.9, "Kênh realtime\nSSE · WebSocket")
+c.box(0.45, 2.25, 3.2, 0.9, "Module nghiệp vụ\nauth · profile · place · trip")
+c.box(4.55, 2.25, 3.3, 0.9, "Lớp infrastructure\n(giao diện trung lập + adapter)")
+c.arrow((1.8, 5.6), (1.8, 4.4)); c.label(2.9, 5.0, "HTTPS / REST (JSON)")
+c.arrow((6.4, 4.4), (6.4, 5.35), color=ACCENT)
+c.label(6.5, 4.95, "SSE: tín hiệu thay đổi\nWebSocket: khóa chỉnh sửa", color=ACCENT, ha="left")
+c.arrow((2.05, 3.5), (2.05, 3.15))
+c.arrow((3.65, 2.7), (4.55, 2.7))
+c.arrow((3.65, 3.1), (4.9, 3.62), dashed=True); c.label(4.3, 3.9, "phát tín hiệu\nsau khi lưu", bg=False)
+c.cluster(0.2, 0.15, 3.0, 1.5, "Lưu trữ dữ liệu", bottom=True)
+c.box(0.35, 0.6, 1.45, 0.95, "PostgreSQL\n(dữ liệu nguồn,\nFlyway V1–V17)", fill=BLUE2, size=10)
+c.box(1.9, 0.6, 1.2, 0.95, "Redis\n(đệm\nrefresh token)", fill=BLUE2, size=10)
+c.cluster(3.4, 0.15, 7.4, 1.5, "Dịch vụ bên ngoài", dashed=True, fill=WHITE, bottom=True)
+names = ["Google\nOAuth2/OIDC", "Google\nPlaces API", "Google\nRoutes API", "Resend\n(email)", "Cloudflare R2\n(ảnh)"]
+for i, n in enumerate(names):
+    x = 3.55 + i * 1.45
+    c.box(x, 0.6, 1.3, 0.95, n, fill=GREY, size=10)
+    if i == 0:
+        c.arrow((3.2, 2.25), (x + 0.65, 1.55))   # auth module -> Google OAuth2 (Spring Security)
+    else:
+        c.arrow((6.2, 2.25), (x + 0.65, 1.55))
+c.arrow((1.0, 2.25), (1.05, 1.55)); c.label(0.7, 1.8, "JDBC", bg=False)
+c.arrow((4.8, 2.25), (2.5, 1.55))
+c.save("../Fig_3_4_system_architecture.png")

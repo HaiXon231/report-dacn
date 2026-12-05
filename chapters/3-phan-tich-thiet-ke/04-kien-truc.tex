@@ -1,2 +1,104 @@
 \section{Kiến trúc tổng thể hệ thống}
-% TODO: Bổ sung nội dung.
+
+TravelTrip được xây dựng theo mô hình khách--chủ: ứng dụng (trên thiết bị di động và trên web) gọi REST API của backend, backend lưu dữ liệu nguồn trong PostgreSQL và làm việc với các dịch vụ bên ngoài thông qua những lớp trung gian. Kiến trúc này cân nhắc ba yêu cầu. Thứ nhất là tính nhất quán dữ liệu khi nhiều thành viên cùng chỉnh sửa một chuyến đi. Thứ hai là khả năng thay nhà cung cấp dịch vụ bên ngoài mà không làm thay đổi nghiệp vụ. Thứ ba là quy mô phù hợp với đồ án, nên backend được triển khai thành một tiến trình duy nhất thay vì nhiều dịch vụ độc lập. Các thành phần chính được tóm tắt trong Bảng~\ref{tab:thanh-phan-he-thong}.
+
+\begin{table}[H]
+\centering
+\caption{Các thành phần chính của hệ thống TravelTrip}\label{tab:thanh-phan-he-thong}
+\begin{tabular}{|p{0.20\textwidth}|p{0.30\textwidth}|p{0.42\textwidth}|}
+\hline
+\textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Trách nhiệm chính} \\ \hline
+Ứng dụng người dùng & React Native, Expo SDK 57, Expo Router, React 19 & Hiển thị giao diện, thu thập thao tác, xem trước thay đổi và lưu một số tùy chọn trên thiết bị \\ \hline
+Backend API & Java 21, Spring Boot 4 & Xác thực, phân quyền theo chuyến đi, xử lý nghiệp vụ, kiểm tra trạng thái và xung đột, phát sự kiện \\ \hline
+Cơ sở dữ liệu & PostgreSQL, Flyway & Lưu dữ liệu nguồn của hệ thống; cấu trúc dữ liệu được quản lý bằng các migration từ V1 đến V17 \\ \hline
+Bộ nhớ đệm & Redis, qua lớp cache trừu tượng & Tăng tốc truy xuất; hiện dùng cho bộ nhớ đệm refresh token của module xác thực, không phải nguồn dữ liệu nghiệp vụ \\ \hline
+Kênh realtime & SSE và WebSocket & SSE báo có thay đổi sau khi giao dịch hoàn tất; WebSocket phục vụ khóa chỉnh sửa, trạng thái đang chỉnh sửa và bản xem trước tạm thời khi kéo thả hoạt động \\ \hline
+Đóng gói và chạy & Docker đa tầng (Java 21), Docker Compose & Đóng gói và chạy backend; PostgreSQL và Redis chạy tách riêng, backend kết nối qua cấu hình \\ \hline
+\end{tabular}
+\end{table}
+
+Quan hệ giữa các thành phần được minh họa ở Hình~\ref{fig:kien-truc-tong-the}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio]{images/chap3/Fig_3_4_system_architecture.png}
+\vspace{3mm}
+\caption{Kiến trúc tổng thể của hệ thống TravelTrip}\label{fig:kien-truc-tong-the}
+\end{figure}
+
+\subsection{Frontend}
+
+Mã nguồn frontend được tổ chức theo tính năng nghiệp vụ. Thư mục \texttt{app} chỉ định nghĩa các màn hình theo cơ chế định tuyến của Expo Router. Logic nghiệp vụ nằm trong thư mục \texttt{features}, mỗi tính năng chứa màn hình và, khi cần, phần truy cập API, hook và thành phần giao diện của riêng nó, ví dụ cộng tác chuyến đi (\texttt{trip-core}) hay tìm kiếm địa điểm (\texttt{place-search}). Các thành phần giao diện và token thiết kế dùng chung được đặt ở thư mục riêng.
+
+Cấu trúc các lớp của frontend được thể hiện ở Hình~\ref{fig:fe-cau-truc} và tổ chức thư mục ở Hình~\ref{fig:fe-thu-muc}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{images/chap3/Fig_3_4_frontend_structure.png}
+\vspace{3mm}
+\caption{Cấu trúc các lớp của frontend}\label{fig:fe-cau-truc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{images/chap3/Fig_3_4_frontend_folders.png}
+\vspace{3mm}
+\caption{Cấu trúc thư mục frontend}\label{fig:fe-thu-muc}
+\end{figure}
+
+Mọi lời gọi API đi qua một lớp truyền tải thống nhất, gắn phiên đăng nhập và chuẩn hóa phản hồi. Giao diện nhận tín hiệu thay đổi của thành viên khác qua SSE nhưng luôn tải lại dữ liệu từ REST, vì REST và cơ sở dữ liệu là nguồn đúng. Riêng các màn hình lịch trình dùng chung một kết nối WebSocket cho mỗi chuyến đi để nhận khóa chỉnh sửa, trạng thái đang chỉnh sửa và bản xem trước tạm thời của hoạt động. Hai phần chỉ thuộc về giao diện: tùy chọn phương tiện di chuyển của từng chặng, lưu trên thiết bị theo từng chuyến đi và không đưa vào cơ sở dữ liệu; và bản đồ tuyến đường, chỉ hiển thị trên giao diện web qua Google Maps JavaScript API bằng một khóa riêng có giới hạn theo nguồn gọi.
+
+\subsection{Backend}
+
+Mã nguồn backend chia thành ba vùng. Vùng \texttt{common} chứa các quy ước dùng chung như cấu trúc phản hồi, mô hình lỗi, đa ngôn ngữ và tài liệu OpenAPI. Vùng \texttt{infrastructure} chứa các năng lực kỹ thuật dùng chung như bảo mật, cache, mail, lưu trữ, địa điểm, tuyến đường và kênh SSE. Những năng lực gắn với một nhà cung cấp được khai báo bằng giao diện trung lập và có adapter riêng: Redis cho cache, Resend cho mail, Cloudflare R2 cho lưu trữ, Google Places cho địa điểm và Google Routes cho tuyến đường. Vùng \texttt{module} chứa các nghiệp vụ \texttt{auth}, \texttt{profile}, \texttt{place}, \texttt{trip} và module \texttt{demo} dùng để nạp dữ liệu minh họa.
+
+Các module và lớp hạ tầng của backend được thể hiện ở Hình~\ref{fig:be-module} và tổ chức thư mục ở Hình~\ref{fig:be-thu-muc}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{images/chap3/Fig_3_4_backend_modules.png}
+\vspace{3mm}
+\caption{Các module nghiệp vụ và lớp hạ tầng của backend}\label{fig:be-module}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{images/chap3/Fig_3_4_backend_folders.png}
+\vspace{3mm}
+\caption{Cấu trúc thư mục backend}\label{fig:be-thu-muc}
+\end{figure}
+
+Mỗi yêu cầu đi qua chuỗi controller, service cấp cao của module, service cấp thực thể hoặc repository, rồi đến cơ sở dữ liệu hoặc adapter bên ngoài. Controller kiểm tra đầu vào và khai báo tài liệu API, còn nghiệp vụ nằm ở service. Theo quy ước kiến trúc, một module gọi module khác qua service cấp cao và các DTO nội bộ. Ví dụ, module \texttt{trip} lấy tọa độ địa điểm cho việc ước tính di chuyển thông qua service do module \texttt{place} cung cấp. Ngoại lệ hiện có là liên kết dữ liệu: chuyến đi (nơi lưu trú), đề xuất và hoạt động tham chiếu trực tiếp đến thực thể địa điểm bằng khóa ngoại, và thao tác tạo hoặc cập nhật chuyến đi đọc nơi lưu trú qua repository của module \texttt{place}.
+
+Các thay đổi trong một chuyến đi (thông tin, thành viên, đề xuất, lịch trình) dùng chung một cơ chế khóa cấp chuyến đi và kiểm tra quyền tập trung tại một dịch vụ chính sách. Sự kiện nghiệp vụ và thông báo được ghi trong cùng giao dịch với thay đổi, còn tín hiệu realtime chỉ gửi sau khi giao dịch hoàn tất và không chứa dữ liệu nghiệp vụ. Kênh SSE thuộc lớp \texttt{infrastructure}, còn kênh WebSocket phục vụ khóa chỉnh sửa lịch trình nằm trong module \texttt{trip} vì gắn với nghiệp vụ lịch trình. Cả hai đều lưu trạng thái kết nối trong bộ nhớ của một tiến trình, phù hợp với việc triển khai một bản chạy. Cơ chế đồng bộ và bảo đảm nhất quán được trình bày chi tiết ở mục~3.6.
+
+Việc ước tính tuyến đường được tách khỏi giao dịch. Backend đọc các hoạt động cần thiết trong một giao dịch ngắn, sau đó mới gọi nhà cung cấp tuyến đường. Chặng nào không ước tính được (thiếu giờ kết thúc, thiếu tọa độ, không có tuyến, hoặc nhà cung cấp lỗi hay chưa được bật) được trả về kèm trạng thái tương ứng thay vì làm hỏng cả yêu cầu; nếu lỗi thuộc loại không thể tự khắc phục như cấu hình hay hạn mức, backend dừng gọi nhà cung cấp cho các chặng còn lại. Việc lập lịch không bị chặn trong mọi trường hợp.
+
+\subsection{Cơ sở dữ liệu}
+
+PostgreSQL là nơi lưu dữ liệu nguồn của toàn hệ thống; cấu trúc dữ liệu được quản lý bằng các migration từ V1 đến V17. Hệ thống không có bảng riêng cho ngày của chuyến đi: hoạt động trong lịch trình tham chiếu trực tiếp đến địa điểm, và ngày, giờ, thời lượng là thuộc tính của hoạt động. Thiết kế chi tiết các thực thể và ràng buộc được trình bày ở mục~3.5.
+
+\subsection{Dịch vụ bên ngoài và cách tích hợp}
+
+Các dịch vụ bên ngoài được liệt kê trong Bảng~\ref{tab:dich-vu-ngoai}. Google Places, Google Routes, Resend và Cloudflare R2 được đặt sau giao diện trung lập và có cờ bật tắt trong cấu hình, nên thay nhà cung cấp chỉ cần thêm một adapter mà không đổi nghiệp vụ. Google OAuth2 được cấu hình qua Spring Security trong module \texttt{auth}, còn Google Maps JavaScript API được gọi trực tiếp từ giao diện web.
+
+\begin{table}[H]
+\centering
+\caption{Các dịch vụ bên ngoài và cách tích hợp}\label{tab:dich-vu-ngoai}
+\begin{tabular}{|p{0.24\textwidth}|p{0.34\textwidth}|p{0.34\textwidth}|}
+\hline
+\textbf{Dịch vụ} & \textbf{Vai trò trong TravelTrip} & \textbf{Cách tích hợp} \\ \hline
+Google OAuth2/OIDC & Đăng nhập và liên kết tài khoản & Cấu hình qua Spring Security, xử lý trong module \texttt{auth} \\ \hline
+Google Places API (New) & Tìm kiếm bổ sung, lân cận và chi tiết địa điểm & Sau lớp địa điểm; chỉ gọi khi kết quả cục bộ trống hoặc người dùng yêu cầu; tắt theo mặc định \\ \hline
+Google Routes API & Khoảng cách và thời gian di chuyển giữa các hoạt động & Sau lớp tuyến đường; tắt theo mặc định; kết quả không được lưu \\ \hline
+Google Maps JavaScript API & Vẽ tuyến đường trên giao diện web & Gọi trực tiếp từ giao diện web bằng khóa riêng giới hạn theo nguồn gọi \\ \hline
+Resend & Gửi email xác thực và khôi phục mật khẩu & Sau lớp mail; bật bằng cấu hình \\ \hline
+Cloudflare R2 & Lưu ảnh đại diện và ảnh địa điểm & Sau lớp lưu trữ; bật bằng cấu hình; trả về đường dẫn công khai \\ \hline
+\end{tabular}
+\end{table}
+
+Dịch vụ xác định vị trí của thiết bị là tác nhân hỗ trợ theo thiết kế tổng thể; mức độ hiện thực của dịch vụ này được đánh giá ở Chương~\ref{chap:5}.
+
+\subsection{Phân định trách nhiệm giữa giao diện và backend}
+
+Các quyết định về quyền truy cập và dữ liệu thuộc về backend: tư cách thành viên, vai trò, trạng thái chuyến đi, khóa chỉnh sửa, phiên bản và xung đột. Giao diện chịu trách nhiệm trải nghiệm: xem trước thay đổi, hiển thị cảnh báo và gợi ý giờ phù hợp. Cảnh báo về thời gian di chuyển là tư vấn do giao diện đưa ra, còn backend không từ chối các hoạt động chồng lấn. Cách phân định này giữ quyền quyết định cuối cùng cho người dùng và bảo đảm dữ liệu được ghi nhận đúng ở một nơi duy nhất.
