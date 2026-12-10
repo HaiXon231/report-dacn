@@ -1,2 +1,65 @@
 \section{Hiện thực lập lịch trình thủ công}
-% TODO: Bổ sung nội dung.
+
+Mục này trình bày cách người dùng phân bổ các địa điểm đã chọn vào từng ngày của chuyến đi. Thiết kế dữ liệu và quy tắc chồng lấn đã được nêu ở Chương~\ref{chap:3}; mục này tập trung vào thao tác của người dùng và cách hệ thống phản hồi.
+
+\subsection{Phân bổ hoạt động theo ngày}
+
+Chỉ Candidate ở trạng thái ACCEPTED và chưa nằm trong lịch trình mới được đưa vào lịch trình, dưới dạng một hoạt động (Activity) của một ngày cụ thể. Màn lịch trình hiển thị từng ngày theo trục thời gian, có bộ chọn ngày ở phía trên. Hoạt động được thêm mà chưa có giờ nằm trong khay "Chưa xếp giờ" của ngày đó, chưa đặt trên trục thời gian (Hình~\ref{fig:ch5-khay-chua-xep-gio}). Hoạt động được đặt lên trục thời gian mà chưa có thời lượng sẽ nhận thời lượng mặc định 60 phút.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-khay-chua-xep-gio.png}
+\vspace{3mm}
+\caption{Khay "Chưa xếp giờ" chứa các hoạt động chờ đặt lên trục thời gian}
+\label{fig:ch5-khay-chua-xep-gio}
+\end{figure}
+
+Việc gỡ một hoạt động khỏi lịch trình không xóa địa điểm khỏi chuyến đi. Candidate tương ứng trở về trạng thái ACCEPTED và toàn bộ lịch sử biểu quyết, bình luận được giữ lại để nhóm có thể đưa địa điểm vào lại sau này.
+
+\subsection{Kéo thả và điều chỉnh thời gian}
+
+Owner và Editor kéo một hoạt động từ khay "Chưa xếp giờ" lên trục thời gian, hoặc chạm "Xếp giờ" rồi chọn khung giờ. Trên trục thời gian, họ kéo hoạt động để đổi giờ bắt đầu và kéo mép để đổi thời lượng. Trong lúc kéo, giao diện chỉ hiển thị vị trí tạm thời; thay đổi chỉ được ghi nhận khi người dùng thả tay. Ngoài kéo thả, menu của hoạt động có các nút dời sớm hơn, muộn hơn hoặc đổi thời lượng theo bước 15 phút, và có thể đưa hoạt động về khay "Chưa xếp giờ" (Hình~\ref{fig:ch5-keo-tha}). Thao tác kéo diễn ra trong phạm vi một ngày; muốn chuyển hoạt động sang ngày khác, người dùng dùng biểu mẫu chỉnh sửa hoạt động. Một hoạt động phải kết thúc trước 24:00 cùng ngày.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-keo-tha.png}
+\vspace{3mm}
+\caption{Menu thao tác của một hoạt động: dời giờ, đổi thời lượng, bỏ giờ hoặc bỏ khỏi lịch trình}
+\label{fig:ch5-keo-tha}
+\end{figure}
+
+Để tránh ghi đè lên thay đổi mới hơn của thành viên khác, mỗi lần cập nhật hoạt động đều kèm phiên bản của hoạt động và của lịch trình mà người dùng đang thấy. Nếu một trong hai đã thay đổi kể từ đó, hệ thống từ chối cập nhật, giao diện tải lại dữ liệu và nhắc người dùng kiểm tra trước khi lưu lại. Khi một thành viên khác đang chỉnh sửa cùng hoạt động, thao tác bị từ chối với thông báo hoạt động đang được người khác chỉnh sửa; cơ chế khóa này được trình bày ở Mục~5.4. Cơ chế này cho phép nhiều người cùng chỉnh sửa các hoạt động khác nhau mà không gây xung đột không cần thiết.
+
+\subsection{Hiển thị chồng lấn}
+
+Hệ thống cho phép hai hoạt động chồng lấn về thời gian và không tự động dời lịch của hoạt động khác. Các hoạt động chồng lấn được xếp cạnh nhau thành nhiều cột trên trục thời gian để người dùng nhìn thấy rõ và tự quyết định cách xử lý (Hình~\ref{fig:ch5-lich-trinh-chong-lap}). Mỗi hoạt động bị trùng giờ có một dấu cảnh báo nhỏ, và biểu mẫu hoạt động nhắc rằng khung giờ đang trùng nhưng vẫn cho lưu. Lý do là một nhóm có thể cố ý sắp xếp các hoạt động song song, hoặc đang tạm giữ một phương án trong khi chờ ý kiến; việc tự động dời lịch có thể làm mất sắp xếp mà người dùng đã chủ động tạo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-lich-trinh-chong-lap.png}
+\vspace{3mm}
+\caption{Màn lịch trình một ngày có hoạt động chồng lấn}
+\label{fig:ch5-lich-trinh-chong-lap}
+\end{figure}
+
+\subsection{Cảnh báo thời gian di chuyển}
+
+Thời gian di chuyển giữa hai hoạt động liên tiếp được backend ước tính theo phương tiện người dùng chọn; xe máy là mặc định, ngoài ra có ô tô, đi bộ và phương tiện công cộng. Lựa chọn phương tiện được lưu trên thiết bị theo từng chuyến đi. Màn "Di chuyển trong ngày" hiển thị tuyến đường trên bản đồ cùng thời gian, quãng đường, giờ rời đi và giờ đến của từng chặng (Hình~\ref{fig:ch5-di-chuyen-ban-do}). Ước tính không được lưu, nên hệ thống tính lại mỗi khi người dùng đổi giờ hoặc phương tiện. Khi dịch vụ tuyến đường chưa được bật hoặc không trả về kết quả, chặng liên quan hiển thị trạng thái chưa kiểm tra được thời gian di chuyển thay vì chặn việc lập lịch.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-di-chuyen-ban-do.png}
+\vspace{3mm}
+\caption{Màn Di chuyển trong ngày với tuyến đường và thời gian từng chặng}
+\label{fig:ch5-di-chuyen-ban-do}
+\end{figure}
+
+Khi giờ bắt đầu của một hoạt động không đủ thời gian di chuyển từ hoạt động trước, giao diện hiển thị cảnh báo kèm giờ bắt đầu sớm nhất phù hợp; người dùng có thể đặt giờ gợi ý, giữ giờ đã chọn hoặc hủy thao tác (Hình~\ref{fig:ch5-canh-bao-di-chuyen}). Cảnh báo xuất hiện ở biểu mẫu hoạt động, khi kéo thả và khi dùng các nút đổi giờ. Cảnh báo chỉ mang tính tư vấn: người dùng vẫn có thể giữ giờ đã chọn, và backend không từ chối lưu hoạt động chỉ vì giờ không kịp di chuyển.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-canh-bao-di-chuyen.png}
+\vspace{3mm}
+\caption{Hộp cảnh báo khi giờ bắt đầu không đủ thời gian di chuyển}
+\label{fig:ch5-canh-bao-di-chuyen}
+\end{figure}

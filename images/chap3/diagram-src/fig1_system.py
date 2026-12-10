@@ -20,7 +20,7 @@ c.arrow((2.05, 3.5), (2.05, 3.15))
 c.arrow((3.65, 2.7), (4.55, 2.7))
 c.arrow((3.65, 3.1), (4.9, 3.62), dashed=True); c.label(4.3, 3.9, "phát tín hiệu\nsau khi lưu", bg=False)
 c.cluster(0.2, 0.15, 3.0, 1.5, "Lưu trữ dữ liệu", bottom=True)
-c.box(0.35, 0.6, 1.45, 0.95, "PostgreSQL\n(dữ liệu nguồn,\nFlyway V1–V17)", fill=BLUE2, size=10)
+c.box(0.35, 0.6, 1.45, 0.95, "PostgreSQL\n(dữ liệu nguồn,\nFlyway V1–V19)", fill=BLUE2, size=10)
 c.box(1.9, 0.6, 1.2, 0.95, "Redis\n(đệm\nrefresh token)", fill=BLUE2, size=10)
 c.cluster(3.4, 0.15, 7.4, 1.5, "Dịch vụ bên ngoài", dashed=True, fill=WHITE, bottom=True)
 names = ["Google\nOAuth2/OIDC", "Google\nPlaces API", "Google\nRoutes API", "Resend\n(email)", "Cloudflare R2\n(ảnh)"]

@@ -10,7 +10,7 @@ TravelTrip được xây dựng theo mô hình khách--chủ: ứng dụng (trê
 \textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Trách nhiệm chính} \\ \hline
 Ứng dụng người dùng & React Native, Expo SDK 57, Expo Router, React 19 & Hiển thị giao diện, thu thập thao tác, xem trước thay đổi và lưu một số tùy chọn trên thiết bị \\ \hline
 Backend API & Java 21, Spring Boot 4 & Xác thực, phân quyền theo chuyến đi, xử lý nghiệp vụ, kiểm tra trạng thái và xung đột, phát sự kiện \\ \hline
-Cơ sở dữ liệu & PostgreSQL, Flyway & Lưu dữ liệu nguồn của hệ thống; cấu trúc dữ liệu được quản lý bằng các migration từ V1 đến V17 \\ \hline
+Cơ sở dữ liệu & PostgreSQL, Flyway & Lưu dữ liệu nguồn của hệ thống; cấu trúc dữ liệu được quản lý bằng các migration từ V1 đến V19 \\ \hline
 Bộ nhớ đệm & Redis, qua lớp cache trừu tượng & Tăng tốc truy xuất; hiện dùng cho bộ nhớ đệm refresh token của module xác thực, không phải nguồn dữ liệu nghiệp vụ \\ \hline
 Kênh realtime & SSE và WebSocket & SSE báo có thay đổi sau khi giao dịch hoàn tất; WebSocket phục vụ khóa chỉnh sửa, trạng thái đang chỉnh sửa và bản xem trước tạm thời khi kéo thả hoạt động \\ \hline
 Đóng gói và chạy & Docker đa tầng (Java 21), Docker Compose & Đóng gói và chạy backend; PostgreSQL và Redis chạy tách riêng, backend kết nối qua cấu hình \\ \hline
@@ -76,7 +76,7 @@ Việc ước tính tuyến đường được tách khỏi giao dịch. Backend
 
 \subsection{Cơ sở dữ liệu}
 
-PostgreSQL là nơi lưu dữ liệu nguồn của toàn hệ thống; cấu trúc dữ liệu được quản lý bằng các migration từ V1 đến V17. Hệ thống không có bảng riêng cho ngày của chuyến đi: hoạt động trong lịch trình tham chiếu trực tiếp đến địa điểm, và ngày, giờ, thời lượng là thuộc tính của hoạt động. Thiết kế chi tiết các thực thể và ràng buộc được trình bày ở mục~3.5.
+PostgreSQL là nơi lưu dữ liệu nguồn của toàn hệ thống; cấu trúc dữ liệu được quản lý bằng các migration từ V1 đến V19. Hệ thống không có bảng riêng cho ngày của chuyến đi: hoạt động trong lịch trình tham chiếu trực tiếp đến địa điểm, và ngày, giờ, thời lượng là thuộc tính của hoạt động. Thiết kế chi tiết các thực thể và ràng buộc được trình bày ở mục~3.5.
 
 \subsection{Dịch vụ bên ngoài và cách tích hợp}
 

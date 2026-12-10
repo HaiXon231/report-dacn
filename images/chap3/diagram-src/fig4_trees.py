@@ -36,5 +36,5 @@ be = [(0, "src/main/java/.../project/", ""),
  (2, "auth/ profile/ place/", "mỗi module: controller, dto,"),
  (2, "trip/ demo/", "entity, repository, service, …"),
  (3, "trip/collab/", "WebSocket khóa chỉnh sửa lịch trình"),
- (0, "src/main/resources/", "cấu hình và Flyway migration V1–V17")]
+ (0, "src/main/resources/", "cấu hình và Flyway migration V1–V19")]
 tree("../Fig_3_4_backend_folders.png", "Cấu trúc thư mục Backend", be, 9, 5.55)

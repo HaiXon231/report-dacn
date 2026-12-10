@@ -1,2 +1,62 @@
 \section{Hiện thực tìm kiếm và cộng tác lập kế hoạch}
-% TODO: Bổ sung nội dung.
+
+Mục này trình bày các chức năng người dùng sử dụng để tìm địa điểm và thống nhất lựa chọn trước khi xây dựng lịch trình. Quản lý chuyến đi, thành viên và lời mời chỉ được giới thiệu ngắn để làm rõ luồng chính. Phần đồng bộ thời gian thực và thông báo được trình bày ở Mục~5.4.
+
+\subsection{Tạo chuyến đi và không gian làm việc chung}
+
+Người dùng tạo chuyến đi bằng cách chọn điểm đến từ danh mục điểm đến tại Việt Nam, nhập thời gian và điền khảo sát sở thích của mình ngay trên cùng một màn hình (Hình~\ref{fig:ch5-tao-chuyen-di}). Điểm đến được lấy từ danh mục đã chuẩn hóa, không nhận chữ nhập tự do, nên mọi chuyến đi đều có mã điểm đến thống nhất. Ngày bắt đầu trong quá khứ bị từ chối và một chuyến đi kéo dài tối đa 30 ngày. Chuyến đi mới ở trạng thái nháp và chuyển sang trạng thái đang lập kế hoạch khi có đề xuất địa điểm đầu tiên. Danh sách chuyến đi được sắp xếp theo thời gian tạo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-tao-chuyen-di.png}
+\vspace{3mm}
+\caption{Màn tạo chuyến đi: tên, điểm đến, thời gian và khảo sát sở thích}
+\label{fig:ch5-tao-chuyen-di}
+\end{figure}
+
+Phía backend đã hỗ trợ ảnh bìa cho chuyến đi: ảnh được tải trực tiếp lên kho lưu trữ đối tượng qua đường dẫn ký sẵn nên tệp ảnh không đi qua máy chủ API, chỉ Owner và Editor được đổi ảnh bìa và chỉ khi chuyến đi còn ở giai đoạn lập kế hoạch. Ở phiên bản hiện tại, ứng dụng di động chưa có màn chọn ảnh bìa nên thẻ chuyến đi dùng ảnh minh họa mặc định.
+
+\subsection{Mời thành viên và khảo sát}
+
+Owner mời thành viên bằng địa chỉ email của một tài khoản đã đăng ký. Hệ thống từ chối email chưa đăng ký, lời mời cho chính người mời và lời mời cho người đã là thành viên. Người được mời có thể chấp nhận hoặc từ chối, còn lời mời chưa được phản hồi có thể bị thu hồi. Trong giai đoạn lập kế hoạch, mỗi thành viên cần hoàn thành khảo sát về địa điểm và sở thích của mình cho điểm đến hiện tại của chuyến đi; khảo sát là điều kiện để đề xuất, biểu quyết, bình luận và chỉnh sửa lịch trình. Khi điểm đến của chuyến đi thay đổi, khảo sát đã làm không còn giá trị cho điểm đến mới và thành viên cần xác nhận lại. Vai trò OWNER, EDITOR và MEMBER quyết định những thao tác nào được phép; chi tiết phân quyền được trình bày ở Chương~\ref{chap:3}.
+
+\subsection{Khám phá địa điểm}
+
+Việc khám phá địa điểm có ba cách tiếp cận. Gợi ý xuất hiện khi người dùng nhập tên địa điểm, tìm kiếm theo từ khóa cho kết quả đầy đủ hơn, và màn Khám phá cho phép duyệt địa điểm theo phạm vi toàn quốc hoặc gần vị trí hiện tại, kèm bộ lọc theo loại địa điểm (Hình~\ref{fig:ch5-kham-pha}). Khi đề xuất địa điểm từ bên trong một chuyến đi, màn đề xuất chỉ gợi ý và tìm trong phạm vi điểm đến của chuyến đi đó. Backend xếp hạng kết quả theo độ liên quan ở cả ba phạm vi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-kham-pha.png}
+\vspace{3mm}
+\caption{Màn Khám phá với gợi ý toàn quốc, tab Gần tôi và bộ lọc loại địa điểm}
+\label{fig:ch5-kham-pha}
+\end{figure}
+
+Với gợi ý và tìm kiếm, hệ thống tra cứu danh mục nội bộ trước và xếp hạng kết quả theo độ liên quan, ưu tiên các địa điểm thuộc khu vực điểm đến của chuyến đi. Google Places chỉ được gọi khi danh mục nội bộ không có kết quả đủ liên quan; những kết quả khớp yếu không được phép che mất kết quả từ Google. Với phạm vi gần vị trí hiện tại, nếu danh mục có ít kết quả, hệ thống bổ sung thêm từ Google. Cách làm này giảm số lần gọi dịch vụ bên ngoài, đồng thời vẫn cho phép người dùng tìm được những địa điểm chưa có trong danh mục.
+
+Khi người dùng chọn một địa điểm từ Google, hệ thống tiếp nhận địa điểm đó: dùng lại bản ghi tương ứng nếu địa điểm đã có trong danh mục nội bộ, hoặc lấy thông tin chi tiết từ Google để tạo bản ghi mới, rồi trả về một mã địa điểm thống nhất. Kết quả tìm kiếm chỉ để xem không được lưu toàn bộ vào cơ sở dữ liệu, nhờ đó dữ liệu địa điểm không bị trùng lặp và các nghiệp vụ phía sau luôn dùng chung một cách tham chiếu.
+
+\subsection{Đề xuất, biểu quyết và thống nhất lựa chọn}
+
+Thành viên mở màn chi tiết của một địa điểm trong kết quả khám phá, xem ảnh, đánh giá, giờ hoạt động rồi chọn "Đề xuất địa điểm này" (Hình~\ref{fig:ch5-chi-tiet-dia-diem}). Mỗi địa điểm chỉ được đề xuất một lần trong cùng một chuyến đi, nên ý kiến của cả nhóm tập trung vào một Candidate duy nhất. Candidate đi qua bốn trạng thái: PROPOSED khi vừa được đề xuất, ACCEPTED khi được chấp nhận, REJECTED khi bị từ chối và SCHEDULED khi đã được đưa vào lịch trình. Owner và Editor là người chấp nhận hoặc từ chối đề xuất. Một đề xuất đã được chấp nhận hoặc từ chối vẫn có thể được mở lại để trở về trạng thái PROPOSED khi nhu cầu của nhóm thay đổi.
+
+Thành viên thể hiện ý kiến bằng cách bỏ phiếu đồng ý hoặc không đồng ý và bình luận ngay trên từng Candidate (Hình~\ref{fig:ch5-de-xuat-bieu-quyet}). Mỗi thành viên có một phiếu, có thể đổi hoặc rút lại khi đề xuất còn ở trạng thái PROPOSED. Số phiếu đồng ý và không đồng ý hiển thị cho toàn nhóm, kèm danh sách ai đã chọn gì, và là căn cứ để Owner và Editor ra quyết định. Khi đề xuất đã được chấp nhận hoặc từ chối, biểu quyết bị khóa nhưng nhóm vẫn bình luận được. Hệ thống không tự động chấp nhận hay từ chối một địa điểm dựa trên số phiếu.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-chi-tiet-dia-diem.png}
+\vspace{3mm}
+\caption{Màn chi tiết địa điểm với nút đề xuất}
+\label{fig:ch5-chi-tiet-dia-diem}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-de-xuat-bieu-quyet.png}
+\vspace{3mm}
+\caption{Màn đề xuất với biểu quyết và bình luận}
+\label{fig:ch5-de-xuat-bieu-quyet}
+\end{minipage}
+\end{figure}
+
