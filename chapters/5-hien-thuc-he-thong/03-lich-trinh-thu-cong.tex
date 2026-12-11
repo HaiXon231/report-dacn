@@ -1,6 +1,6 @@
 \section{Hiện thực lập lịch trình thủ công}
 
-Mục này trình bày cách người dùng phân bổ các địa điểm đã chọn vào từng ngày của chuyến đi. Thiết kế dữ liệu và quy tắc chồng lấn đã được nêu ở Chương~\ref{chap:3}; mục này tập trung vào thao tác của người dùng và cách hệ thống phản hồi.
+Mục này trình bày cách người dùng phân bổ các địa điểm đã chọn vào từng ngày của chuyến đi. Thiết kế dữ liệu lịch trình và cơ chế ước tính thời gian di chuyển đã được nêu ở Chương~\ref{chap:3}; mục này tập trung vào thao tác của người dùng và cách hệ thống phản hồi.
 
 \subsection{Phân bổ hoạt động theo ngày}
 
@@ -16,33 +16,31 @@ Chỉ Candidate ở trạng thái ACCEPTED và chưa nằm trong lịch trình m
 
 Việc gỡ một hoạt động khỏi lịch trình không xóa địa điểm khỏi chuyến đi. Candidate tương ứng trở về trạng thái ACCEPTED và toàn bộ lịch sử biểu quyết, bình luận được giữ lại để nhóm có thể đưa địa điểm vào lại sau này.
 
-\subsection{Kéo thả và điều chỉnh thời gian}
+\subsection{Điều chỉnh giờ và thời lượng hoạt động}
 
-Owner và Editor kéo một hoạt động từ khay "Chưa xếp giờ" lên trục thời gian, hoặc chạm "Xếp giờ" rồi chọn khung giờ. Trên trục thời gian, họ kéo hoạt động để đổi giờ bắt đầu và kéo mép để đổi thời lượng. Trong lúc kéo, giao diện chỉ hiển thị vị trí tạm thời; thay đổi chỉ được ghi nhận khi người dùng thả tay. Ngoài kéo thả, menu của hoạt động có các nút dời sớm hơn, muộn hơn hoặc đổi thời lượng theo bước 15 phút, và có thể đưa hoạt động về khay "Chưa xếp giờ" (Hình~\ref{fig:ch5-keo-tha}). Thao tác kéo diễn ra trong phạm vi một ngày; muốn chuyển hoạt động sang ngày khác, người dùng dùng biểu mẫu chỉnh sửa hoạt động. Một hoạt động phải kết thúc trước 24:00 cùng ngày.
+Owner và Editor điều chỉnh một hoạt động đã có trong lịch trình qua menu thao tác của hoạt động (Hình~\ref{fig:ch5-keo-tha}). Menu cho phép dời hoạt động sớm hơn hoặc muộn hơn, làm dài hơn hoặc ngắn hơn theo bước 15 phút; mở biểu mẫu "Sửa giờ, thời lượng hoặc ngày" để nhập giá trị cụ thể hoặc chuyển hoạt động sang ngày khác; "Bỏ giờ" để đưa hoạt động về khay "Chưa xếp giờ"; và "Bỏ khỏi lịch trình" để gỡ hoạt động khỏi lịch trình.
 
 \begin{figure}[H]
 \centering
 \includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-keo-tha.png}
 \vspace{3mm}
-\caption{Menu thao tác của một hoạt động: dời giờ, đổi thời lượng, bỏ giờ hoặc bỏ khỏi lịch trình}
+\caption{Menu thao tác của một hoạt động trong lịch trình}
 \label{fig:ch5-keo-tha}
 \end{figure}
 
-Để tránh ghi đè lên thay đổi mới hơn của thành viên khác, mỗi lần cập nhật hoạt động đều kèm phiên bản của hoạt động và của lịch trình mà người dùng đang thấy. Nếu một trong hai đã thay đổi kể từ đó, hệ thống từ chối cập nhật, giao diện tải lại dữ liệu và nhắc người dùng kiểm tra trước khi lưu lại. Khi một thành viên khác đang chỉnh sửa cùng hoạt động, thao tác bị từ chối với thông báo hoạt động đang được người khác chỉnh sửa; cơ chế khóa này được trình bày ở Mục~5.4. Cơ chế này cho phép nhiều người cùng chỉnh sửa các hoạt động khác nhau mà không gây xung đột không cần thiết.
-
-\subsection{Hiển thị chồng lấn}
-
-Hệ thống cho phép hai hoạt động chồng lấn về thời gian và không tự động dời lịch của hoạt động khác. Các hoạt động chồng lấn được xếp cạnh nhau thành nhiều cột trên trục thời gian để người dùng nhìn thấy rõ và tự quyết định cách xử lý (Hình~\ref{fig:ch5-lich-trinh-chong-lap}). Mỗi hoạt động bị trùng giờ có một dấu cảnh báo nhỏ, và biểu mẫu hoạt động nhắc rằng khung giờ đang trùng nhưng vẫn cho lưu. Lý do là một nhóm có thể cố ý sắp xếp các hoạt động song song, hoặc đang tạm giữ một phương án trong khi chờ ý kiến; việc tự động dời lịch có thể làm mất sắp xếp mà người dùng đã chủ động tạo.
+Ngoài menu, người dùng có thể kéo thả trực tiếp trên trục thời gian: kéo một hoạt động từ khay "Chưa xếp giờ" lên trục (hoặc chạm "Xếp giờ" rồi chọn khung giờ), kéo hoạt động để đổi giờ bắt đầu và kéo mép để đổi thời lượng. Trong lúc kéo, hoạt động được nâng lên và giao diện chỉ hiển thị vị trí cùng khung giờ tạm thời (Hình~\ref{fig:ch5-keo-tha-dang-keo}); thay đổi chỉ được ghi nhận khi người dùng thả tay. Thao tác kéo diễn ra trong phạm vi một ngày, và một hoạt động phải kết thúc trước 24:00 cùng ngày.
 
 \begin{figure}[H]
 \centering
-\includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-lich-trinh-chong-lap.png}
+\includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-keo-tha-dang-keo.png}
 \vspace{3mm}
-\caption{Màn lịch trình một ngày có hoạt động chồng lấn}
-\label{fig:ch5-lich-trinh-chong-lap}
+\caption{Kéo một hoạt động trên trục thời gian: hoạt động được nâng lên và hiển thị khung giờ tạm thời}
+\label{fig:ch5-keo-tha-dang-keo}
 \end{figure}
 
-\subsection{Cảnh báo thời gian di chuyển}
+Mỗi lần cập nhật hoạt động đều kèm phiên bản của hoạt động và của lịch trình mà người dùng đang thấy. Nếu dữ liệu đã thay đổi hoặc hoạt động đang được thành viên khác chỉnh sửa, hệ thống từ chối cập nhật và giao diện tải lại dữ liệu để người dùng kiểm tra trước khi lưu lại. Cơ chế này được trình bày ở Mục~3.6.
+
+\subsection{Thời gian di chuyển giữa các hoạt động}
 
 Thời gian di chuyển giữa hai hoạt động liên tiếp được backend ước tính theo phương tiện người dùng chọn; xe máy là mặc định, ngoài ra có ô tô, đi bộ và phương tiện công cộng. Lựa chọn phương tiện được lưu trên thiết bị theo từng chuyến đi. Màn "Di chuyển trong ngày" hiển thị tuyến đường trên bản đồ cùng thời gian, quãng đường, giờ rời đi và giờ đến của từng chặng (Hình~\ref{fig:ch5-di-chuyen-ban-do}). Ước tính không được lưu, nên hệ thống tính lại mỗi khi người dùng đổi giờ hoặc phương tiện. Khi dịch vụ tuyến đường chưa được bật hoặc không trả về kết quả, chặng liên quan hiển thị trạng thái chưa kiểm tra được thời gian di chuyển thay vì chặn việc lập lịch.
 
