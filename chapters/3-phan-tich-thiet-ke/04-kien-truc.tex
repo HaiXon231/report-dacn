@@ -1,6 +1,6 @@
 \section{Kiến trúc tổng thể hệ thống}
 
-TravelTrip được xây dựng theo mô hình khách--chủ: ứng dụng (trên thiết bị di động và trên web) gọi REST API của backend, backend lưu dữ liệu nguồn trong PostgreSQL và làm việc với phần lớn các dịch vụ bên ngoài thông qua những lớp trung gian (adapter). Kiến trúc này cân nhắc ba yêu cầu. Thứ nhất là tính nhất quán dữ liệu khi nhiều thành viên cùng chỉnh sửa một chuyến đi. Thứ hai là khả năng thay nhà cung cấp dịch vụ bên ngoài mà không làm thay đổi nghiệp vụ. Thứ ba là quy mô phù hợp với đồ án, nên backend được triển khai thành một tiến trình duy nhất thay vì nhiều dịch vụ độc lập. Các thành phần chính được tóm tắt trong Bảng~\ref{tab:thanh-phan-he-thong}.
+TravelTrip được xây dựng theo mô hình client-server: ứng dụng (trên thiết bị di động và trên web) gọi REST API của backend, backend lưu dữ liệu nguồn trong PostgreSQL và làm việc với phần lớn các dịch vụ bên ngoài thông qua những lớp trung gian (adapter). Kiến trúc này cân nhắc ba yêu cầu. Thứ nhất là tính nhất quán dữ liệu khi nhiều thành viên cùng chỉnh sửa một chuyến đi. Thứ hai là khả năng thay nhà cung cấp dịch vụ bên ngoài mà không làm thay đổi nghiệp vụ. Thứ ba là quy mô phù hợp với đồ án, nên backend được triển khai thành một tiến trình duy nhất thay vì nhiều dịch vụ độc lập. Các thành phần chính được tóm tắt trong Bảng~\ref{tab:thanh-phan-he-thong}.
 
 \begin{table}[H]
 \centering

@@ -1,4 +1,11 @@
 \phantomsection
 \pdfbookmark[0]{TÓM TẮT}{abstract}
 \chapter*{Tóm tắt}
-% TODO: Bổ sung tóm tắt.
+
+Lập kế hoạch cho một chuyến du lịch theo nhóm đòi hỏi các thành viên tìm kiếm thông tin địa điểm, trao đổi ý kiến và thống nhất một lịch trình chung, trong khi sở thích của mỗi người khác nhau và lịch trình còn chịu ràng buộc về giờ mở cửa, thời gian tham quan và thời gian di chuyển. Đồ án xây dựng TravelTrip, hệ thống hỗ trợ nhóm du khách cộng tác lập kế hoạch chuyến đi, đồng thời nghiên cứu bài toán gợi ý địa điểm và tối ưu lịch trình du lịch cho nhóm.
+
+Về hệ thống, TravelTrip tổ chức mỗi chuyến đi thành một không gian làm việc chung, nơi các thành viên tham gia với vai trò và quyền hạn khác nhau. Từ việc khám phá địa điểm, nhóm đề xuất, bình luận, biểu quyết để chọn ra những nơi muốn đến, sau đó sắp xếp thành lịch trình theo từng ngày với sự hỗ trợ của thông tin thời gian di chuyển. Mọi thay đổi được đồng bộ giữa các thành viên, giúp cả nhóm cùng theo dõi một kế hoạch thống nhất. Hệ thống được xây dựng theo mô hình client-server, gồm ứng dụng React Native và Backend Spring Boot sử dụng cơ sở dữ liệu PostgreSQL.
+
+Về nghiên cứu, đồ án đề xuất cách tính điểm hữu dụng của địa điểm dựa trên sở thích và mức độ am hiểu điểm đến của các thành viên, mô hình hóa việc xây dựng lịch trình nhiều ngày thành một biến thể mở rộng của bài toán định hướng theo nhóm có khung thời gian (\acrshort{toptw}), và giải bằng phương pháp tìm kiếm lân cận lớn thích ứng (\acrshort{alns}). Trên bộ kiểm thử gồm 66 bài toán được sinh mô phỏng, \acrshort{alns} đạt độ lệch trung bình 0{,}279\% so với nghiệm tốt nhất đã biết, so với 1{,}349\% của phương pháp đối chứng \acrshort{grasp}, và mọi lịch trình thu được đều khả thi.
+
+Trong phạm vi đồ án chuyên ngành, thuật toán được đánh giá độc lập và chưa được tích hợp vào ứng dụng. Việc tích hợp thuật toán, hỗ trợ thực hiện và xem lại chuyến đi, cùng điều chỉnh lịch trình khi phát sinh thay đổi là định hướng cho giai đoạn đồ án tốt nghiệp.
