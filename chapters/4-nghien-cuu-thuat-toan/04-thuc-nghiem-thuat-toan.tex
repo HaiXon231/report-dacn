@@ -41,7 +41,7 @@ Chất lượng nghiệm được đo bằng độ lệch (\textit{gap}) so vớ
 \end{equation}
 trong đó $F$ là giá trị hàm mục tiêu~\eqref{eq:ch4:obj} của nghiệm tìm được và $F^{\mathrm{bk}}$ là giá trị tốt nhất đã biết của instance. Với những instance mà Gurobi chứng minh được nghiệm tối ưu cho mô hình quy hoạch tuyến tính nguyên hỗn hợp ở Mục~\ref{sec:ch4:model}, $F^{\mathrm{bk}}$ là giá trị tối ưu. Với các instance còn lại, $F^{\mathrm{bk}}$ là giá trị lớn nhất trong các nghiệm khả thi đã tìm được, gồm nghiệm tốt nhất của Gurobi, kết quả các lần chạy dài của chính thuật toán (10 seed, ngân sách gấp 10 lần) và nghiệm tìm được trong các lần chạy của thuật toán ở các thí nghiệm. Gurobi chứng minh được nghiệm tối ưu cho 11/12 instance cỡ S, 3/12 cỡ M và 3/12 cỡ L của bộ hiệu chỉnh, và cho 18/20 instance cỡ S và 7/20 instance cỡ M của bộ kiểm thử. Gurobi không được chạy trên cỡ L và XL của bộ kiểm thử, nên hai cỡ này dùng nghiệm tốt nhất đã biết theo cách nêu trên. Gap càng nhỏ càng tốt.
 
-Mỗi cấu hình được chạy 10 seed trên mỗi instance, 10 lần chạy song song trên cùng một máy. Do ngân sách tính theo thời gian thực nên số vòng lặp mỗi lần chạy phụ thuộc vào tải của máy và kết quả giữa các lần chạy lặp lại có nhiễu. Chạy lặp lại bốn lần cùng một cấu hình (cùng 10 seed) trên bộ hiệu chỉnh cho gap trung bình từ $0.314$ đến $0.339$, tức nhiễu cỡ $0.03$ điểm phần trăm.
+Mỗi cấu hình được chạy 10 seed trên mỗi instance, 10 lần chạy song song trên cùng một máy. Do ngân sách tính theo thời gian thực nên số vòng lặp mỗi lần chạy phụ thuộc vào tải của máy và kết quả giữa các lần chạy lặp lại có nhiễu. Chạy lặp lại bốn lần cùng một cấu hình (cùng 10 seed) trên bộ hiệu chỉnh cho gap trung bình từ $0.314$ đến $0.339$.
 
 \subsubsection{Kiểm định thống kê}
 
@@ -79,7 +79,7 @@ Bỏ tìm kiếm cục bộ làm gap tăng từ $0.339$ lên $1.068$, và bỏ t
 
 Việc bỏ từng toán tử phá hủy làm gap thay đổi từ $-0.007$ đến $+0.022$, và các chênh lệch này không có ý nghĩa thống kê. Tương tự, chọn toán tử ngẫu nhiên thay cho cơ chế trọng số thích ứng cho gap $0.363$ ($+0.024$, $p_{\mathrm{Holm}}=0.145$). Với toán tử sửa chữa, Random-order đứng một mình gần bằng thuật toán đầy đủ ($0.357$), còn Regret-position đứng một mình cho gap $0.663$ nhưng chênh lệch này tập trung ở cỡ S (gap $0.918$, trong khi ở cỡ M và L là $0.622$ và $0.447$). Vì chỉ một số instance chịu ảnh hưởng nên kiểm định theo cặp không cho kết quả có ý nghĩa ($p_{\mathrm{Holm}}=0.272$).
 
-Các thành phần này có thể đóng góp khác nhau, nhưng với mức nhiễu khoảng $0.03$ điểm phần trăm, thực nghiệm hiện tại chưa đủ độ nhạy để phân biệt chúng.
+Các thành phần này có thể đóng góp khác nhau, nhưng ở cỡ mẫu và mức biến động hiện tại, kiểm định không đủ để chỉ ra sự khác nhau giữa chúng.
 
 \subsection{Kết quả trên bộ kiểm thử}
 \label{sec:ch6:test-results}
@@ -94,7 +94,7 @@ Sau khi các tham số và thiết kế đã được chốt trên bộ hiệu c
 
 Các kết luận ở trên có một số hạn chế:
 \begin{itemize}
-    \item Nhiễu giữa các lần chạy khoảng $0.03$ điểm phần trăm nên các chênh lệch nhỏ hơn mức đó không thể kết luận. Vì vậy các kết luận đáng tin cậy chỉ là về những thành phần có tác động lớn (tìm kiếm cục bộ, tiêu chí \acrshort{sa}, khung phá hủy và sửa chữa so với \acrshort{grasp});
+    \item Kết quả không tái lập chính xác giữa các lần chạy do ngân sách tính theo thời gian thực, nên chỉ nên kết luận ở những chênh lệch có ý nghĩa thống kê và có độ lớn đáng kể. Vì vậy các kết luận đáng tin cậy chỉ là về những thành phần có tác động lớn (tìm kiếm cục bộ, tiêu chí \acrshort{sa}, khung phá hủy và sửa chữa so với \acrshort{grasp});
     \item bộ tham số được hiệu chỉnh cho thuật toán đầy đủ trên chính bộ hiệu chỉnh dùng để phân tích thành phần, nên thuật toán đầy đủ có lợi thế nhất định so với các biến thể. Riêng hệ số $\rho$ được chọn sau bước hiệu chỉnh trên cùng bộ dữ liệu này nên có thể có lợi thế tương tự, dù bộ kiểm thử không bị ảnh hưởng;
     \item ngân sách thời gian ngắn có thể làm các lựa chọn tối ưu thiên về thay đổi nhỏ mỗi vòng lặp (số \acrshort{poi} bị xóa nhỏ), điều này chưa được kiểm chứng với ngân sách dài hơn;
     \item các giá trị $p_{\mathrm{Holm}}$ phụ thuộc vào cách chia nhóm cấu hình để hiệu chỉnh, được chọn sau khi đã có kết quả;
