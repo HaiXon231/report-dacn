@@ -28,7 +28,3 @@ Người dùng và xác thực & \texttt{users}: tài khoản; \texttt{user\_pro
 Chuyến đi và thành viên & \texttt{trips}: chuyến đi; \texttt{trip\_members}: thành viên và vai trò; \texttt{trip\_invitations}: lời mời tham gia; \texttt{trip\_member\_surveys}: khảo sát sở thích của từng thành viên; \texttt{trip\_member\_survey\_tags}: các sở thích được chọn trong khảo sát; \texttt{trip\_events}: nhật ký sự kiện \\ \hline
 Cộng tác và lịch trình & \texttt{trip\_candidates}: đề xuất địa điểm; \texttt{votes}: biểu quyết; \texttt{comments}: bình luận; \texttt{activity\_plans}: hoạt động trong lịch trình; \texttt{activity\_executions}: kết quả thực hiện hoạt động \\ \hline
 \end{longtable}
-
-\subsection{Các quyết định thiết kế chính}
-
-Cơ sở dữ liệu được thiết kế theo một số nguyên tắc chung. Thứ nhất, các bảng nghiệp vụ chính dùng xóa mềm và có thông tin kiểm toán, nên dữ liệu bị xóa vẫn được giữ lại để truy vết. Thứ hai, định danh của địa điểm được tách khỏi nội dung chi tiết, nên đề xuất và lịch trình không phụ thuộc vào nguồn dữ liệu địa điểm. Thứ ba, đề xuất của nhóm được tách khỏi hoạt động trong lịch trình, nhờ đó việc biểu quyết và việc xếp lịch có thể thay đổi độc lập với nhau. Thứ tư, vai trò được gắn với từng chuyến đi thay vì với người dùng, nên một người có thể giữ vai trò khác nhau ở các chuyến đi khác nhau. Cuối cùng, điểm đến được lấy từ danh mục chuẩn và dữ liệu có số phiên bản cùng nhật ký sự kiện để phục vụ đồng bộ giữa nhiều thành viên.
