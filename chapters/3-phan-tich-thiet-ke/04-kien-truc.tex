@@ -1,23 +1,27 @@
 \section{Kiến trúc tổng thể hệ thống}
 
-Triplify được xây dựng theo mô hình client-server: ứng dụng (trên thiết bị di động và trên web) gọi REST API của backend, backend lưu dữ liệu nguồn trong PostgreSQL và làm việc với phần lớn các dịch vụ bên ngoài thông qua những lớp trung gian (adapter). Kiến trúc này cân nhắc ba yêu cầu. Thứ nhất là tính nhất quán dữ liệu khi nhiều thành viên cùng chỉnh sửa một chuyến đi. Thứ hai là khả năng thay nhà cung cấp dịch vụ bên ngoài mà không làm thay đổi nghiệp vụ. Thứ ba là quy mô phù hợp với đồ án, nên backend được triển khai thành một tiến trình duy nhất thay vì nhiều dịch vụ độc lập. Các thành phần chính được tóm tắt trong Bảng~\ref{tab:thanh-phan-he-thong}.
+Kiến trúc tổng thể mô tả cách các thành phần của Triplify được tổ chức và phối hợp với nhau để hỗ trợ việc lập kế hoạch chuyến đi theo nhóm, từ khám phá địa điểm, cộng tác lựa chọn đến xây dựng lịch trình.
+
+Triplify được xây dựng theo mô hình client-server. Ứng dụng người dùng, chạy trên thiết bị di động và trên web, giao tiếp với Backend thông qua REST API. Backend chịu trách nhiệm xử lý nghiệp vụ, lưu trữ dữ liệu trong cơ sở dữ liệu PostgreSQL và làm việc với các dịch vụ bên ngoài.
+
+Kiến trúc được thiết kế nhằm đáp ứng ba yêu cầu. Thứ nhất, bảo đảm tính nhất quán của dữ liệu khi nhiều thành viên cùng chỉnh sửa một chuyến đi. Thứ hai, cho phép thay đổi nhà cung cấp dịch vụ bên ngoài mà không ảnh hưởng đến nghiệp vụ của hệ thống. Thứ ba, giữ quy mô phù hợp với phạm vi đồ án, do đó Backend được triển khai thành một ứng dụng duy nhất thay vì chia thành nhiều dịch vụ độc lập. Các thành phần chính của hệ thống được tóm tắt trong Bảng~\ref{tab:thanh-phan-he-thong}.
 
 \begin{table}[H]
 \centering
 \caption{Các thành phần chính của hệ thống Triplify}\label{tab:thanh-phan-he-thong}
-\begin{tabular}{|p{0.20\textwidth}|p{0.30\textwidth}|p{0.42\textwidth}|}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.26\textwidth}|>{\raggedright\arraybackslash}p{0.44\textwidth}|}
 \hline
 \textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Trách nhiệm chính} \\ \hline
-Ứng dụng người dùng & React Native, Expo SDK 57, Expo Router, React 19 & Hiển thị giao diện, thu thập thao tác, xem trước thay đổi và lưu một số tùy chọn trên thiết bị \\ \hline
-Backend API & Java 21, Spring Boot 4 & Xác thực, phân quyền theo chuyến đi, xử lý nghiệp vụ, kiểm tra trạng thái và xung đột, phát sự kiện \\ \hline
-Cơ sở dữ liệu & PostgreSQL, Flyway & Lưu dữ liệu nguồn của hệ thống; cấu trúc dữ liệu được quản lý bằng các migration từ V1 đến V19 \\ \hline
-Bộ nhớ đệm & Redis, qua lớp cache trừu tượng & Tăng tốc truy xuất; hiện dùng cho bộ nhớ đệm refresh token của module xác thực, không phải nguồn dữ liệu nghiệp vụ \\ \hline
-Kênh realtime & SSE và WebSocket & SSE báo có thay đổi sau khi giao dịch hoàn tất; WebSocket phục vụ khóa chỉnh sửa, trạng thái đang chỉnh sửa và bản xem trước tạm thời khi kéo thả hoạt động \\ \hline
-Đóng gói và chạy & Docker đa tầng (Java 21), Docker Compose & Đóng gói và chạy backend; PostgreSQL và Redis chạy tách riêng, backend kết nối qua cấu hình \\ \hline
+Ứng dụng người dùng & React Native (Expo) & Hiển thị giao diện, tiếp nhận thao tác của người dùng và lưu một số tùy chọn trên thiết bị \\ \hline
+Backend & Java, Spring Boot & Xác thực, phân quyền theo chuyến đi, xử lý nghiệp vụ, kiểm tra trạng thái và xung đột dữ liệu, phát thông báo thay đổi \\ \hline
+Cơ sở dữ liệu & PostgreSQL & Lưu trữ dữ liệu nguồn của hệ thống \\ \hline
+Bộ nhớ đệm & Redis & Tăng tốc truy xuất dữ liệu phụ trợ, hiện dùng cho phiên đăng nhập \\ \hline
+Kênh thời gian thực & SSE, WebSocket & Thông báo thay đổi giữa các thành viên và phối hợp chỉnh sửa lịch trình \\ \hline
+Đóng gói và vận hành & Docker & Đóng gói và chạy Backend \\ \hline
 \end{tabular}
 \end{table}
 
-Quan hệ giữa các thành phần được minh họa ở Hình~\ref{fig:kien-truc-tong-the}. Ứng dụng giao tiếp với backend chủ yếu qua REST; SSE và WebSocket dùng để báo thay đổi và phối hợp chỉnh sửa theo thời gian thực. Cách tích hợp từng dịch vụ bên ngoài được trình bày ở mục~3.4.4.
+Hình~\ref{fig:kien-truc-tong-the} minh họa quan hệ giữa các thành phần. Ứng dụng giao tiếp với Backend chủ yếu qua REST, đồng thời nhận tín hiệu thời gian thực qua SSE và WebSocket. Backend truy cập cơ sở dữ liệu và các dịch vụ bên ngoài được trình bày ở Mục~3.4.4.
 
 \begin{figure}[H]
 \centering
@@ -28,51 +32,53 @@ Quan hệ giữa các thành phần được minh họa ở Hình~\ref{fig:kien-
 
 \subsection{Frontend}
 
-Frontend là ứng dụng đa nền tảng xây dựng bằng Expo React Native, được tổ chức theo tính năng nghiệp vụ. Các màn hình của Expo Router chỉ lắp ráp giao diện; mỗi module tính năng (xác thực, tìm kiếm địa điểm, cộng tác chuyến đi, tín hiệu thời gian thực) tự chứa màn hình, trạng thái và phần gọi API của nó, còn truyền tải HTTP và các thành phần giao diện được dùng chung. Kiến trúc và các kênh giao tiếp với backend được thể hiện ở Hình~\ref{fig:fe-cau-truc}.
+Frontend là thành phần trực tiếp tương tác với người dùng, được xây dựng đa nền tảng bằng React Native để chạy trên cả thiết bị di động và trình duyệt web. Ứng dụng được thiết kế theo hướng module hóa: mỗi nhóm tính năng chính, chẳng hạn xác thực, địa điểm hay chuyến đi, tự quản lý giao diện, trạng thái và việc gọi Backend của mình, còn các thành phần dùng chung như giao diện chung và lớp truyền tải dữ liệu được tách riêng để tái sử dụng. Kiến trúc của Frontend và các kênh giao tiếp với Backend được thể hiện ở Hình~\ref{fig:fe-cau-truc}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{images/chap3/Fig_3_4_frontend_structure.png}
 \vspace{3mm}
-\caption{Kiến trúc của frontend và các kênh giao tiếp với backend}\label{fig:fe-cau-truc}
+\caption{Kiến trúc của Frontend và các kênh giao tiếp với Backend}\label{fig:fe-cau-truc}
 \end{figure}
 
-Frontend giao tiếp với backend qua ba kênh (Hình~\ref{fig:fe-cau-truc}). REST là kênh chính, đi qua một lớp truyền tải thống nhất gắn phiên đăng nhập và chuẩn hóa phản hồi; REST và cơ sở dữ liệu là nguồn dữ liệu đúng. SSE chỉ báo có thay đổi từ thành viên khác, sau đó giao diện tải lại dữ liệu qua REST. WebSocket phục vụ cộng tác chỉnh sửa lịch trình theo thời gian thực, được trình bày ở mục~3.6. Hai phần chỉ thuộc về giao diện là tùy chọn phương tiện di chuyển, lưu trên thiết bị theo từng chuyến đi, và bản đồ tuyến đường, chỉ có trên bản web.
+Như Hình~\ref{fig:fe-cau-truc}, Frontend giao tiếp với Backend qua ba kênh. REST là kênh chính để đọc và ghi dữ liệu, và dữ liệu trả về từ Backend luôn là nguồn dữ liệu đúng của hệ thống. SSE được dùng để báo cho ứng dụng biết có thay đổi từ thành viên khác, sau đó ứng dụng tải lại dữ liệu qua REST. WebSocket phục vụ việc phối hợp chỉnh sửa lịch trình theo thời gian thực. Hai cơ chế này được trình bày ở Mục~3.6.
 
 \subsection{Backend}
 
-Backend chia thành ba vùng. Vùng \texttt{common} chứa các quy ước dùng chung như cấu trúc phản hồi và mô hình lỗi. Vùng \texttt{infrastructure} chứa lớp xử lý request (bộ lọc ghi log và request ID, CORS, xác thực JWT) cùng các năng lực kỹ thuật dùng chung như cache, mail, lưu trữ, địa điểm, tuyến đường và kênh SSE; những năng lực gắn với nhà cung cấp bên ngoài được khai báo bằng giao diện trung lập và có adapter riêng. Vùng \texttt{module} chứa các nghiệp vụ \texttt{auth}, \texttt{profile}, \texttt{place}, \texttt{trip} và module \texttt{demo} nạp dữ liệu minh họa; kênh WebSocket phục vụ khóa chỉnh sửa lịch trình nằm trong module \texttt{trip} vì gắn với nghiệp vụ lịch trình. Hình~\ref{fig:be-module} thể hiện các vùng này theo hướng phụ thuộc: request đi qua lớp bộ lọc và bảo mật rồi đến các module nghiệp vụ; module dùng hạ tầng qua giao diện trung lập và lưu dữ liệu vào PostgreSQL, còn \texttt{common} được dùng chung mà không phụ thuộc ngược vào các vùng khác.
+Backend là thành phần trung tâm của Triplify, tiếp nhận yêu cầu từ ứng dụng, thực hiện các quy tắc nghiệp vụ và bảo đảm dữ liệu của chuyến đi luôn nhất quán khi nhiều thành viên cùng thao tác.
+
+Backend được thiết kế theo hướng module hóa. Mỗi nghiệp vụ chính, chẳng hạn xác thực, địa điểm hay chuyến đi, được tách thành một module riêng với trách nhiệm rõ ràng, còn những phần mang tính kỹ thuật như bảo mật, tích hợp dịch vụ bên ngoài và truyền tín hiệu thời gian thực được đặt ở lớp hạ tầng dùng chung. Các module chủ yếu phối hợp với nhau thông qua service của nhau thay vì truy cập trực tiếp vào dữ liệu của nhau. Hình~\ref{fig:be-module} thể hiện các thành phần của Backend và hướng phụ thuộc giữa chúng.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{images/chap3/Fig_3_4_backend_modules.png}
 \vspace{3mm}
-\caption{Kiến trúc phân lớp của backend và hướng phụ thuộc giữa các thành phần}\label{fig:be-module}
+\caption{Kiến trúc phân lớp của Backend và hướng phụ thuộc giữa các thành phần}\label{fig:be-module}
 \end{figure}
 
-Mỗi yêu cầu đi qua lớp xử lý request, đến controller kiểm tra đầu vào, rồi service thực hiện nghiệp vụ, lưu dữ liệu qua repository vào PostgreSQL hoặc gọi dịch vụ bên ngoài qua giao diện trung lập. Theo quy ước, một module gọi module khác qua service cấp cao và DTO nội bộ, hoặc phản ứng với sự kiện (ví dụ module \texttt{trip} lấy thông tin địa điểm từ \texttt{place} và nhận sự kiện khi một tài khoản bị xóa). Ngoại lệ hiện có là liên kết dữ liệu: \texttt{trip} tham chiếu trực tiếp thực thể địa điểm bằng khóa ngoại và đọc nó qua repository của \texttt{place}. Cơ chế phân quyền, đồng bộ, bảo đảm nhất quán và ước tính thời gian di chuyển được trình bày ở mục~3.6.
+Mỗi yêu cầu từ ứng dụng được kiểm tra danh tính ở lớp bảo mật, sau đó đến lớp tiếp nhận để kiểm tra dữ liệu đầu vào, lớp xử lý nghiệp vụ để kiểm tra quyền hạn và quy tắc, và cuối cùng là lớp truy cập dữ liệu để đọc hoặc ghi vào cơ sở dữ liệu. Các dịch vụ bên ngoài được truy cập qua những giao diện trung lập, nên nghiệp vụ không phụ thuộc trực tiếp vào nhà cung cấp cụ thể. Các cơ chế phân quyền, đồng bộ, bảo đảm nhất quán và ước tính thời gian di chuyển được trình bày ở Mục~3.6.
 
 \subsection{Cơ sở dữ liệu}
 
-PostgreSQL là nơi lưu dữ liệu nguồn của toàn hệ thống; cấu trúc dữ liệu được quản lý bằng các migration từ V1 đến V19. Các nơi lưu khác chỉ giữ vai trò phụ: Redis đệm refresh token của module xác thực, ảnh đại diện và ảnh địa điểm được lưu trên Cloudflare R2, còn thiết bị người dùng lưu phiên đăng nhập, ngôn ngữ và tùy chọn phương tiện di chuyển. Thiết kế chi tiết các thực thể và ràng buộc được trình bày ở mục~3.5.
+PostgreSQL là nơi lưu trữ dữ liệu nguồn của toàn hệ thống, gồm thông tin người dùng, chuyến đi, địa điểm và lịch trình. Một số nơi lưu trữ khác chỉ đóng vai trò hỗ trợ: Redis lưu tạm phiên đăng nhập, dịch vụ lưu trữ đám mây chứa ảnh đại diện và ảnh địa điểm, còn thiết bị người dùng lưu thông tin đăng nhập và một số tùy chọn cá nhân. Thiết kế chi tiết cơ sở dữ liệu được trình bày ở Mục~3.5.
 
-\subsection{Dịch vụ bên ngoài và cách tích hợp}
+\subsection{Dịch vụ bên ngoài}
 
-Các dịch vụ bên ngoài được liệt kê trong Bảng~\ref{tab:dich-vu-ngoai}. Google Places, Google Routes, Resend và Cloudflare R2 được đặt sau giao diện trung lập và có cờ bật tắt trong cấu hình, nên thay nhà cung cấp chỉ cần thêm một adapter mà không đổi nghiệp vụ. Google OAuth2 được cấu hình qua Spring Security trong module \texttt{auth}, còn Google Maps JavaScript API được gọi trực tiếp từ giao diện web.
+Bên cạnh các thành phần tự xây dựng, Triplify sử dụng một số dịch vụ bên ngoài để đảm nhiệm những chức năng chuyên biệt như đăng nhập, dữ liệu bản đồ, gửi email và lưu trữ ảnh. Vai trò của từng dịch vụ được tóm tắt trong Bảng~\ref{tab:dich-vu-ngoai}.
 
 \begin{table}[H]
 \centering
-\caption{Các dịch vụ bên ngoài và cách tích hợp}\label{tab:dich-vu-ngoai}
-\begin{tabular}{|p{0.24\textwidth}|p{0.34\textwidth}|p{0.34\textwidth}|}
+\caption{Các dịch vụ bên ngoài và vai trò trong hệ thống}\label{tab:dich-vu-ngoai}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\raggedright\arraybackslash}p{0.65\textwidth}|}
 \hline
-\textbf{Dịch vụ} & \textbf{Vai trò trong Triplify} & \textbf{Cách tích hợp} \\ \hline
-Google OAuth2/OIDC & Đăng nhập và liên kết tài khoản & Cấu hình qua Spring Security, xử lý trong module \texttt{auth} \\ \hline
-Google Places API (New) & Tìm kiếm bổ sung, lân cận và chi tiết địa điểm & Sau lớp địa điểm; chỉ gọi khi kết quả cục bộ trống hoặc người dùng yêu cầu; tắt theo mặc định \\ \hline
-Google Routes API & Khoảng cách và thời gian di chuyển giữa các hoạt động & Sau lớp tuyến đường; tắt theo mặc định; kết quả không được lưu \\ \hline
-Google Maps JavaScript API & Vẽ tuyến đường trên giao diện web & Gọi trực tiếp từ giao diện web bằng khóa riêng giới hạn theo nguồn gọi \\ \hline
-Resend & Gửi email xác thực và khôi phục mật khẩu & Sau lớp mail; bật bằng cấu hình \\ \hline
-Cloudflare R2 & Lưu ảnh đại diện và ảnh địa điểm & Sau lớp lưu trữ; bật bằng cấu hình; trả về đường dẫn công khai \\ \hline
+\textbf{Dịch vụ} & \textbf{Vai trò trong Triplify} \\ \hline
+Google OAuth2 & Xác thực danh tính, cho phép người dùng đăng nhập hoặc đăng ký nhanh bằng tài khoản Google mà không cần tạo mật khẩu riêng \\ \hline
+Google Places API & Cung cấp dữ liệu địa điểm: tìm kiếm địa điểm theo từ khóa, gợi ý địa điểm lân cận và thông tin chi tiết như địa chỉ, giờ mở cửa, đánh giá \\ \hline
+Google Routes API & Tính khoảng cách và thời gian di chuyển giữa hai địa điểm, làm cơ sở để ước tính thời gian di chuyển giữa các hoạt động trong lịch trình \\ \hline
+Google Maps JavaScript API & Hiển thị bản đồ và vẽ tuyến đường giữa các hoạt động của một ngày trên giao diện web \\ \hline
+Resend & Gửi email giao dịch của hệ thống, gồm email xác thực tài khoản và email khôi phục mật khẩu \\ \hline
+Cloudflare R2 & Lưu trữ tệp ảnh do người dùng tải lên, gồm ảnh đại diện và ảnh địa điểm; cơ sở dữ liệu chỉ lưu đường dẫn đến ảnh \\ \hline
 \end{tabular}
 \end{table}
 
-Ngoài các dịch vụ trên, tính năng gợi ý địa điểm gần người dùng dùng vị trí của thiết bị do hệ điều hành hoặc trình duyệt cung cấp. Vị trí chỉ được lấy khi người dùng yêu cầu và cho phép, được làm tròn và không được lưu.
+Ngoài ra, tính năng gợi ý địa điểm gần người dùng sử dụng vị trí của thiết bị. Vị trí chỉ được lấy khi người dùng yêu cầu và cho phép, và không được lưu lại.

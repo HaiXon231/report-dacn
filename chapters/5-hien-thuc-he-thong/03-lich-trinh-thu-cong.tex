@@ -1,10 +1,10 @@
 \section{Hiện thực lập lịch trình thủ công}
 
-Mục này trình bày cách người dùng phân bổ các địa điểm đã chọn vào từng ngày của chuyến đi. Thiết kế dữ liệu lịch trình và cơ chế ước tính thời gian di chuyển đã được nêu ở Chương~\ref{chap:3}; mục này tập trung vào thao tác của người dùng và cách hệ thống phản hồi.
+Mục này trình bày cách người dùng sắp xếp các địa điểm đã chọn vào từng ngày của chuyến đi và cách hệ thống phản hồi các thao tác đó. 
 
 \subsection{Phân bổ hoạt động theo ngày}
 
-Chỉ Candidate ở trạng thái ACCEPTED và chưa nằm trong lịch trình mới được đưa vào lịch trình, dưới dạng một hoạt động (Activity) của một ngày cụ thể. Màn lịch trình hiển thị từng ngày theo trục thời gian, có bộ chọn ngày ở phía trên. Hoạt động được thêm mà chưa có giờ nằm trong khay "Chưa xếp giờ" của ngày đó, chưa đặt trên trục thời gian (Hình~\ref{fig:ch5-khay-chua-xep-gio}). Hoạt động được đặt lên trục thời gian mà chưa có thời lượng sẽ nhận thời lượng mặc định 60 phút.
+Chỉ những Candidate đã được chấp nhận và chưa nằm trong lịch trình mới được đưa vào lịch trình, dưới dạng một hoạt động (Activity) thuộc một ngày cụ thể. Màn hình lịch trình hiển thị từng ngày theo trục thời gian, với bộ chọn ngày ở phía trên. Hoạt động vừa được thêm mà chưa có giờ nằm trong khay "Chưa xếp giờ" của ngày đó (Hình~\ref{fig:ch5-khay-chua-xep-gio}). Khi người dùng đặt hoạt động lên trục thời gian mà chưa nhập thời lượng, hệ thống dùng thời lượng mặc định là 60 phút.
 
 \begin{figure}[H]
 \centering
@@ -14,21 +14,11 @@ Chỉ Candidate ở trạng thái ACCEPTED và chưa nằm trong lịch trình m
 \label{fig:ch5-khay-chua-xep-gio}
 \end{figure}
 
-Việc gỡ một hoạt động khỏi lịch trình không xóa địa điểm khỏi chuyến đi. Candidate tương ứng trở về trạng thái ACCEPTED và toàn bộ lịch sử biểu quyết, bình luận được giữ lại để nhóm có thể đưa địa điểm vào lại sau này.
+Gỡ một hoạt động khỏi lịch trình không làm mất địa điểm khỏi chuyến đi. Candidate tương ứng quay về trạng thái đã chấp nhận, và toàn bộ biểu quyết, bình luận được giữ lại để nhóm có thể đưa địa điểm vào lịch trình lại sau này.
 
 \subsection{Điều chỉnh giờ và thời lượng hoạt động}
 
-Owner và Editor điều chỉnh một hoạt động đã có trong lịch trình qua menu thao tác của hoạt động (Hình~\ref{fig:ch5-keo-tha}). Menu cho phép dời hoạt động sớm hơn hoặc muộn hơn, làm dài hơn hoặc ngắn hơn theo bước 15 phút; mở biểu mẫu "Sửa giờ, thời lượng hoặc ngày" để nhập giá trị cụ thể hoặc chuyển hoạt động sang ngày khác; "Bỏ giờ" để đưa hoạt động về khay "Chưa xếp giờ"; và "Bỏ khỏi lịch trình" để gỡ hoạt động khỏi lịch trình.
-
-\begin{figure}[H]
-\centering
-\includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-keo-tha.png}
-\vspace{3mm}
-\caption{Menu thao tác của một hoạt động trong lịch trình}
-\label{fig:ch5-keo-tha}
-\end{figure}
-
-Ngoài menu, người dùng có thể kéo thả trực tiếp trên trục thời gian: kéo một hoạt động từ khay "Chưa xếp giờ" lên trục (hoặc chạm "Xếp giờ" rồi chọn khung giờ), kéo hoạt động để đổi giờ bắt đầu và kéo mép để đổi thời lượng. Trong lúc kéo, hoạt động được nâng lên và giao diện chỉ hiển thị vị trí cùng khung giờ tạm thời (Hình~\ref{fig:ch5-keo-tha-dang-keo}); thay đổi chỉ được ghi nhận khi người dùng thả tay. Thao tác kéo diễn ra trong phạm vi một ngày, và một hoạt động phải kết thúc trước 24:00 cùng ngày.
+Owner và Editor điều chỉnh hoạt động đã có trong lịch trình bằng cách kéo thả trực tiếp trên trục thời gian: kéo hoạt động từ khay "Chưa xếp giờ" lên trục (hoặc chạm "Xếp giờ" rồi chọn khung giờ), kéo hoạt động để đổi giờ bắt đầu, và kéo mép để đổi thời lượng. Trong lúc kéo, hoạt động được nâng lên và giao diện hiển thị vị trí cùng khung giờ tạm thời (Hình~\ref{fig:ch5-keo-tha-dang-keo}); thay đổi chỉ được ghi nhận khi người dùng thả tay. Thao tác kéo chỉ diễn ra trong phạm vi một ngày, và mỗi hoạt động phải kết thúc trước 24:00 của ngày đó.
 
 \begin{figure}[H]
 \centering
@@ -38,11 +28,21 @@ Ngoài menu, người dùng có thể kéo thả trực tiếp trên trục th�
 \label{fig:ch5-keo-tha-dang-keo}
 \end{figure}
 
-Mỗi lần cập nhật hoạt động đều kèm phiên bản của hoạt động và của lịch trình mà người dùng đang thấy. Nếu dữ liệu đã thay đổi hoặc hoạt động đang được thành viên khác chỉnh sửa, hệ thống từ chối cập nhật và giao diện tải lại dữ liệu để người dùng kiểm tra trước khi lưu lại. Cơ chế này được trình bày ở Mục~3.6.
+Lịch trình là dữ liệu dùng chung nên nhiều thành viên có thể chỉnh sửa cùng lúc. Khi một thành viên bắt đầu kéo một hoạt động, Backend cấp khóa cho hoạt động đó và thông báo qua WebSocket đến các thành viên khác. Trên màn hình của họ, hoạt động này có viền nổi bật và nhãn tên người đang chỉnh sửa (Hình~\ref{fig:ch5-dong-bo-chinh-sua}); các hoạt động còn lại vẫn chỉnh sửa bình thường. Trong lúc kéo, vị trí tạm thời chỉ được truyền đến các phiên đang mở và chưa ghi vào cơ sở dữ liệu.
+
+Khi người dùng thả tay, ứng dụng gửi yêu cầu cập nhật kèm phiên bản của hoạt động và của lịch trình mà người dùng đang xem. Nếu dữ liệu đã thay đổi hoặc hoạt động đang bị người khác giữ khóa, Backend từ chối yêu cầu và giao diện tải lại dữ liệu mới để người dùng kiểm tra trước khi lưu lại. Nếu yêu cầu hợp lệ, Backend ghi thay đổi, giải phóng khóa và gửi tín hiệu qua Server-Sent Events để ứng dụng của các thành viên tự tải lại lịch trình. Cơ chế này được trình bày ở Mục~3.6.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{images/chap5/ch5-dong-bo-chinh-sua.png}
+\vspace{3mm}
+\caption{Hai thành viên cùng mở lịch trình: bên phải, một thành viên đang kéo hoạt động; bên trái, thành viên khác thấy nhãn người đang chỉnh sửa trên hoạt động đó}
+\label{fig:ch5-dong-bo-chinh-sua}
+\end{figure}
 
 \subsection{Thời gian di chuyển giữa các hoạt động}
 
-Thời gian di chuyển giữa hai hoạt động liên tiếp được backend ước tính theo phương tiện người dùng chọn; xe máy là mặc định, ngoài ra có ô tô, đi bộ và phương tiện công cộng. Lựa chọn phương tiện được lưu trên thiết bị theo từng chuyến đi. Màn "Di chuyển trong ngày" hiển thị tuyến đường trên bản đồ cùng thời gian, quãng đường, giờ rời đi và giờ đến của từng chặng (Hình~\ref{fig:ch5-di-chuyen-ban-do}). Ước tính không được lưu, nên hệ thống tính lại mỗi khi người dùng đổi giờ hoặc phương tiện. Khi dịch vụ tuyến đường chưa được bật hoặc không trả về kết quả, chặng liên quan hiển thị trạng thái chưa kiểm tra được thời gian di chuyển thay vì chặn việc lập lịch.
+Hệ thống hỗ trợ ước tính thời gian di chuyển giữa hai hoạt động liên tiếp theo phương tiện mà người dùng chọn. Xe máy là phương tiện mặc định; ngoài ra có ô tô, đi bộ và phương tiện công cộng. Lựa chọn phương tiện được lưu trên thiết bị theo từng chuyến đi. Màn hình "Di chuyển trong ngày" hiển thị tuyến đường trên bản đồ, cùng thời gian, quãng đường, giờ rời đi và giờ đến của từng chặng (Hình~\ref{fig:ch5-di-chuyen-ban-do}). Kết quả ước tính không được lưu mà được tính lại mỗi khi người dùng đổi giờ hoặc phương tiện. Nếu dịch vụ tuyến đường chưa được bật hoặc không trả về kết quả, chặng đó hiển thị trạng thái chưa kiểm tra được thời gian di chuyển và việc lập lịch vẫn tiếp tục bình thường.
 
 \begin{figure}[H]
 \centering
@@ -52,12 +52,12 @@ Thời gian di chuyển giữa hai hoạt động liên tiếp được backend 
 \label{fig:ch5-di-chuyen-ban-do}
 \end{figure}
 
-Khi giờ bắt đầu của một hoạt động không đủ thời gian di chuyển từ hoạt động trước, giao diện hiển thị cảnh báo kèm giờ bắt đầu sớm nhất phù hợp; người dùng có thể đặt giờ gợi ý, giữ giờ đã chọn hoặc hủy thao tác (Hình~\ref{fig:ch5-canh-bao-di-chuyen}). Cảnh báo xuất hiện ở biểu mẫu hoạt động, khi kéo thả và khi dùng các nút đổi giờ. Cảnh báo chỉ mang tính tư vấn: người dùng vẫn có thể giữ giờ đã chọn, và backend không từ chối lưu hoạt động chỉ vì giờ không kịp di chuyển.
+Khi giờ bắt đầu của một hoạt động không đủ thời gian để di chuyển từ hoạt động trước, giao diện hiển thị cảnh báo kèm giờ bắt đầu sớm nhất phù hợp. Người dùng có thể đặt theo giờ gợi ý hoặc giữ giờ đã chọn (Hình~\ref{fig:ch5-canh-bao-di-chuyen}). Cảnh báo xuất hiện trong biểu mẫu hoạt động, khi kéo thả và khi dùng các nút đổi giờ. Đây chỉ là cảnh báo mang tính tư vấn: người dùng vẫn có thể giữ giờ đã chọn, và Backend không từ chối lưu hoạt động chỉ vì giờ không kịp di chuyển.
 
 \begin{figure}[H]
 \centering
 \includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-canh-bao-di-chuyen.png}
 \vspace{3mm}
-\caption{Hộp cảnh báo khi giờ bắt đầu không đủ thời gian di chuyển}
+\caption{Cảnh báo khi giờ bắt đầu không đủ thời gian di chuyển từ hoạt động trước}
 \label{fig:ch5-canh-bao-di-chuyen}
 \end{figure}

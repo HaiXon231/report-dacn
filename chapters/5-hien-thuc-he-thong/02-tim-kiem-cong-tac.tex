@@ -1,24 +1,22 @@
 \section{Hiện thực tìm kiếm và cộng tác lập kế hoạch}
 
-Mục này trình bày các chức năng người dùng sử dụng để tìm địa điểm và thống nhất lựa chọn trước khi xây dựng lịch trình. Quản lý chuyến đi, thành viên và lời mời chỉ được giới thiệu ngắn để làm rõ luồng chính.
+Mục này trình bày cách người dùng tìm địa điểm và cùng nhóm thống nhất lựa chọn trước khi xây dựng lịch trình. Các chức năng quản lý chuyến đi, thành viên và lời mời chỉ được nêu ngắn gọn để làm rõ luồng sử dụng chính.
 
 \subsection{Tạo chuyến đi và không gian làm việc chung}
 
-Người dùng tạo chuyến đi bằng cách chọn điểm đến từ danh mục điểm đến tại Việt Nam, nhập thời gian và điền khảo sát sở thích của mình ngay trên cùng một màn hình (Hình~\ref{fig:ch5-tao-chuyen-di}). Điểm đến được lấy từ danh mục đã chuẩn hóa, không nhận chữ nhập tự do, nên mọi chuyến đi đều có mã điểm đến thống nhất. Ngày bắt đầu trong quá khứ bị từ chối và một chuyến đi kéo dài tối đa 30 ngày. Chuyến đi mới ở trạng thái nháp và chuyển sang trạng thái đang lập kế hoạch khi có đề xuất địa điểm đầu tiên.
+Để tạo chuyến đi, người dùng nhập tên, chọn điểm đến, chọn thời gian và điền khảo sát sở thích của mình ngay trên cùng một màn hình (Hình~\ref{fig:ch5-tao-chuyen-di}). Điểm đến được chọn từ danh mục điểm đến tại Việt Nam thay vì nhập tự do, nhờ đó mọi chuyến đi đều có mã điểm đến thống nhất. Hệ thống không chấp nhận ngày bắt đầu trong quá khứ và giới hạn mỗi chuyến đi tối đa 30 ngày. Chuyến đi mới ở trạng thái nháp, và chuyển sang trạng thái đang lập kế hoạch khi có địa điểm đầu tiên được đề xuất.
 
 \begin{figure}[H]
 \centering
 \includegraphics[height=0.35\textheight,keepaspectratio]{images/chap5/ch5-tao-chuyen-di.png}
 \vspace{3mm}
-\caption{Màn tạo chuyến đi: tên, điểm đến, thời gian và khảo sát sở thích}
+\caption{Màn tạo chuyến đi: điểm đến, thời gian và khảo sát sở thích}
 \label{fig:ch5-tao-chuyen-di}
 \end{figure}
 
-Backend đã hỗ trợ ảnh bìa cho chuyến đi, nhưng ứng dụng hiện chưa có màn chọn ảnh bìa nên thẻ chuyến đi dùng ảnh minh họa mặc định.
-
 \subsection{Mời thành viên và khảo sát}
 
-Owner mời thành viên bằng email của một tài khoản đã đăng ký, chọn vai trò Editor hoặc Member (Hình~\ref{fig:ch5-moi-thanh-vien}). Lời mời có hiệu lực trong 7 ngày và hiển thị trong danh sách lời mời đang chờ; khi chưa được phản hồi, Owner có thể thu hồi (Hình~\ref{fig:ch5-loi-moi-dang-cho}).
+Chủ chuyến đi (Owner) mời thành viên bằng email của một tài khoản đã đăng ký và chọn vai trò cho người được mời là Editor hoặc Member (Hình~\ref{fig:ch5-moi-thanh-vien}). Lời mời có hiệu lực trong 7 ngày và được liệt kê trong danh sách lời mời đang chờ. Nếu người được mời chưa phản hồi, Owner có thể thu hồi lời mời (Hình~\ref{fig:ch5-loi-moi-dang-cho}).
 
 \begin{figure}[H]
 \centering
@@ -38,7 +36,7 @@ Owner mời thành viên bằng email của một tài khoản đã đăng ký, 
 \end{minipage}
 \end{figure}
 
-Phía người được mời, lời mời xuất hiện ở đầu danh sách chuyến đi cùng thông tin người mời, tên chuyến đi và vai trò; người dùng có thể chấp nhận hoặc từ chối (Hình~\ref{fig:ch5-nhan-loi-moi}). Sau khi chấp nhận, trong giai đoạn lập kế hoạch, mỗi thành viên cần hoàn thành khảo sát sở thích cho điểm đến hiện tại của chuyến đi (mức độ am hiểu điểm đến và các loại địa điểm quan tâm) trước khi đề xuất, biểu quyết, bình luận hoặc chỉnh sửa lịch trình (Hình~\ref{fig:ch5-khao-sat}). Khi điểm đến thay đổi, thành viên cần xác nhận lại khảo sát. Vai trò OWNER, EDITOR và MEMBER quyết định những thao tác nào được phép, chi tiết ở Mục~3.6.
+Về phía người được mời, lời mời hiển thị ở đầu danh sách chuyến đi, kèm tên người mời, tên chuyến đi và vai trò; người dùng có thể chấp nhận hoặc từ chối (Hình~\ref{fig:ch5-nhan-loi-moi}). Sau khi chấp nhận, mỗi thành viên cần hoàn thành khảo sát sở thích cho điểm đến của chuyến đi, gồm mức độ am hiểu điểm đến và các loại địa điểm quan tâm (Hình~\ref{fig:ch5-khao-sat}). Khảo sát này là điều kiện để thành viên đề xuất, biểu quyết, bình luận hoặc chỉnh sửa lịch trình trong giai đoạn lập kế hoạch, và cần được xác nhận lại khi điểm đến của chuyến đi thay đổi. Các thao tác mà từng vai trò Owner, Editor và Member được phép thực hiện được trình bày ở Mục~3.6.
 
 \begin{figure}[H]
 \centering
@@ -60,7 +58,7 @@ Phía người được mời, lời mời xuất hiện ở đầu danh sách c
 
 \subsection{Khám phá địa điểm}
 
-Người dùng khám phá địa điểm bằng ba cách: gợi ý khi nhập tên địa điểm, tìm kiếm theo từ khóa cho kết quả đầy đủ hơn, và màn Khám phá để duyệt theo loại địa điểm (Hình~\ref{fig:ch5-kham-pha}). Màn Khám phá có hai phạm vi là toàn quốc và gần vị trí hiện tại. Khi đề xuất địa điểm từ bên trong một chuyến đi, màn đề xuất chỉ gợi ý và tìm trong phạm vi điểm đến của chuyến đi đó. Backend xếp hạng kết quả theo độ liên quan ở mọi phạm vi.
+Ứng dụng cung cấp ba cách để tìm địa điểm: gợi ý khi đang nhập tên, tìm theo từ khóa để có kết quả đầy đủ hơn, và màn Khám phá để duyệt theo loại địa điểm (Hình~\ref{fig:ch5-kham-pha}). Màn Khám phá có hai phạm vi là toàn quốc và gần vị trí hiện tại. Khi đề xuất địa điểm từ bên trong một chuyến đi, việc gợi ý và tìm kiếm chỉ diễn ra trong phạm vi điểm đến của chuyến đi đó. Ở mọi phạm vi, Backend sắp xếp kết quả theo độ liên quan.
 
 \begin{figure}[H]
 \centering
@@ -70,13 +68,13 @@ Người dùng khám phá địa điểm bằng ba cách: gợi ý khi nhập t�
 \label{fig:ch5-kham-pha}
 \end{figure}
 
-Với người dùng, kết quả từ danh mục nội bộ và từ Google Places được hiển thị thống nhất, và địa điểm được chọn luôn được tiếp nhận thành một mã địa điểm duy nhất trước khi đề xuất. Cách hệ thống kết hợp hai nguồn dữ liệu này được trình bày ở Mục~3.6.
+Đối với người dùng, kết quả từ danh mục nội bộ và từ Google Places được hiển thị thống nhất. Địa điểm được chọn luôn được quy về một mã địa điểm duy nhất trước khi đề xuất. Cách hệ thống kết hợp hai nguồn dữ liệu này được trình bày ở Mục~3.6.
 
 \subsection{Đề xuất, biểu quyết và thống nhất lựa chọn}
 
-Thành viên mở màn chi tiết của một địa điểm trong kết quả khám phá, xem ảnh, đánh giá, giờ hoạt động rồi chọn "Đề xuất địa điểm này" (Hình~\ref{fig:ch5-chi-tiet-dia-diem}). Mỗi địa điểm chỉ được đề xuất một lần trong cùng một chuyến đi, nên ý kiến của cả nhóm tập trung vào một Candidate duy nhất. Candidate có các trạng thái PROPOSED, ACCEPTED, REJECTED và SCHEDULED (Mục~3.6); Owner và Editor chấp nhận hoặc từ chối đề xuất, và có thể mở lại khi nhu cầu của nhóm thay đổi.
+Thành viên mở màn hình chi tiết của một địa điểm để xem ảnh, đánh giá và giờ hoạt động, sau đó chọn "Đề xuất địa điểm này" (Hình~\ref{fig:ch5-chi-tiet-dia-diem}). Mỗi địa điểm chỉ được đề xuất một lần trong cùng chuyến đi, nên mọi ý kiến của nhóm đều tập trung vào một đề xuất duy nhất, gọi là Candidate. Một Candidate có bốn trạng thái: đang đề xuất (PROPOSED), đã chấp nhận (ACCEPTED), đã từ chối (REJECTED) và đã đưa vào lịch trình (SCHEDULED), được mô tả ở Mục~3.6. Owner và Editor quyết định chấp nhận hoặc từ chối, và có thể mở lại đề xuất khi nhu cầu của nhóm thay đổi.
 
-Thành viên thể hiện ý kiến bằng cách bỏ phiếu đồng ý hoặc không đồng ý và bình luận ngay trên từng Candidate (Hình~\ref{fig:ch5-de-xuat-bieu-quyet}). Mỗi thành viên có một phiếu, có thể đổi hoặc rút lại khi đề xuất còn ở trạng thái PROPOSED. Số phiếu đồng ý và không đồng ý hiển thị cho toàn nhóm, kèm danh sách ai đã chọn gì, và là căn cứ để Owner và Editor ra quyết định. Khi đề xuất đã được chấp nhận hoặc từ chối, biểu quyết bị khóa nhưng nhóm vẫn bình luận được. Hệ thống không tự động chấp nhận hay từ chối một địa điểm dựa trên số phiếu.
+Thành viên bày tỏ ý kiến bằng cách bỏ phiếu đồng ý hoặc không đồng ý và bình luận ngay trên từng Candidate (Hình~\ref{fig:ch5-de-xuat-bieu-quyet}). Mỗi thành viên có một phiếu và được đổi hoặc rút phiếu khi đề xuất còn ở trạng thái đang đề xuất. Số phiếu và danh sách người đã bỏ phiếu hiển thị cho cả nhóm, làm căn cứ để Owner và Editor ra quyết định. Khi đề xuất đã được chấp nhận hoặc từ chối, việc biểu quyết bị khóa nhưng nhóm vẫn có thể bình luận. Hệ thống không tự động chấp nhận hoặc từ chối đề xuất dựa trên số phiếu.
 
 \begin{figure}[H]
 \centering
@@ -95,4 +93,3 @@ Thành viên thể hiện ý kiến bằng cách bỏ phiếu đồng ý hoặc 
 \label{fig:ch5-de-xuat-bieu-quyet}
 \end{minipage}
 \end{figure}
-
