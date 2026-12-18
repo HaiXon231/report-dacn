@@ -204,7 +204,7 @@ Hai toán tử $o^-\in\Omega^-$ và $o^+\in\Omega^+$ được chọn theo trọn
 
 Sau pha sửa chữa, \textsc{LocalSearch} cải thiện lịch trình bằng các phép biến đổi lân cận làm giảm chi phí $C$ và vẫn thỏa các ràng buộc cứng, trước khi nghiệm được xét chấp nhận. Khoản phạt vượt hạn mức gamma được tính khi đánh giá mỗi phép biến đổi.
 
-Hàm \textsc{AcceptBySA} sử dụng tiêu chí tôi luyện mô phỏng (\textit{Simulated Annealing}, \acrshort{sa}) trên chi phí $C$: nghiệm có chi phí không lớn hơn nghiệm hiện tại luôn được chấp nhận; nghiệm có chi phí lớn hơn được chấp nhận với xác suất $e^{-\frac{C(S')-C(S)}{\theta}}$. Bước \textsc{UpdateParameters} ghi nhận điểm thưởng, cập nhật trọng số khi kết thúc phân đoạn và hạ nhiệt độ theo tiến độ sử dụng ngân sách chạy. Điểm thưởng được xác định từ kết quả so với nghiệm hiện tại và nghiệm tốt nhất trước khi cập nhật; kết quả chấp nhận được lưu lại để không lấy mẫu \acrshort{sa} lần thứ hai cho cùng một nghiệm.
+Hàm \textsc{AcceptBySA} sử dụng tiêu chí tôi luyện mô phỏng (\textit{Simulated Annealing}, \acrshort{sa}) trên chi phí $C$: nghiệm có chi phí không lớn hơn nghiệm hiện tại luôn được chấp nhận; nghiệm có chi phí lớn hơn được chấp nhận với xác suất $e^{-\frac{C(S')-C(S)}{\theta}}$. Bước \textsc{UpdateParameters} ghi nhận điểm thưởng, cập nhật trọng số khi kết thúc phân đoạn và hạ nhiệt độ theo tiến độ sử dụng ngân sách chạy. Điểm thưởng được xác định từ kết quả so với nghiệm hiện tại và nghiệm tốt nhất trước khi cập nhật.
 
 Thuật toán dừng khi đạt giới hạn thời gian chạy, số vòng lặp tối đa hoặc số vòng lặp liên tiếp không cải thiện nghiệm tốt nhất. Nghiệm khởi tạo được xây dựng bằng thủ tục trình bày ở phần tiếp theo; nếu khởi tạo thất bại, vòng lặp \acrshort{alns} chưa được thực hiện.
 
