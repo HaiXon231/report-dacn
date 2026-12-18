@@ -248,7 +248,7 @@ Hàm \textsc{BestFeasibleInsertion} xét các \acrshort{poi} tham quan ứng vi�
 
 Các toán tử phá hủy chỉ xóa \acrshort{poi} tham quan; nhà hàng và khách sạn được giữ nguyên. Gọi $\mathcal P_{\mathrm{rem}}(S)$ là tập \acrshort{poi} tham quan đang có trong $S$. Số \acrshort{poi} dự kiến xóa được lấy ngẫu nhiên đều trong $[q_{\min},q_{\max}]$ và giới hạn bởi $|\mathcal P_{\mathrm{rem}}(S)|$. Cận dưới $q_{\min}$ là một số nguyên cố định, không phụ thuộc kích thước lịch trình; cận trên là $q_{\max}=\max\{q_{\min},\lceil r_{\max}\,|\mathcal P_{\mathrm{rem}}(S)|\rceil\}$ với $r_{\max}\in(0,1]$ là tỷ lệ xóa tối đa. Sau mỗi lần xóa, thuật toán nối lại tuyến và tính lại lịch thời gian. Phép xóa chỉ được thực hiện nếu lịch trình còn lại thỏa các ràng buộc cứng; nếu không còn phép xóa hợp lệ, pha phá hủy kết thúc sớm. Khi cập nhật thời gian, nhóm được phép chờ để giữ giờ ăn trưa hoặc giờ mở cửa của các điểm còn lại.
 
-Bốn toán tử được thiết kế như sau. Các quy tắc chọn và cập nhật được mô tả trực tiếp để tránh lặp lại cùng một khung mã giả.
+Bốn toán tử được thiết kế như sau.
 \begin{itemize}[label=--]
 \item \textit{Random Removal}: tại mỗi bước, chọn đều ngẫu nhiên một \acrshort{poi} có thể xóa hợp lệ. Toán tử này tạo sự đa dạng mà không phụ thuộc điểm số hay vị trí của \acrshort{poi}.
 
@@ -375,7 +375,7 @@ trong đó $\Omega$ là tập toán tử cùng loại. Ban đầu các trọng s
 \[
 w_o\leftarrow(1-\rho)w_o+\rho\frac{\pi_o}{n_o},
 \]
-Nếu $n_o=0$, trọng số $w_o$ được giữ nguyên. Sau mỗi lần cập nhật, $\pi_o$ và $n_o$ được đặt lại bằng $0$ cho phân đoạn tiếp theo. Trong đó $\pi_o$ là tổng điểm của toán tử $o$, $n_o$ là số lần toán tử được dùng và $\rho\in[0,1]$ là hệ số phản ứng. Quy tắc này là cơ chế thích ứng cốt lõi của \acrshort{alns} \cite{ropkeAdaptiveLargeNeighborhood2006}.
+trong đó $\pi_o$ là tổng điểm của toán tử $o$, $n_o$ là số lần toán tử được dùng và $\rho\in[0,1]$ là hệ số phản ứng. Nếu $n_o=0$, trọng số $w_o$ được giữ nguyên. Sau mỗi lần cập nhật, $\pi_o$ và $n_o$ được đặt lại bằng $0$ cho phân đoạn tiếp theo. Quy tắc này là cơ chế thích ứng cốt lõi của \acrshort{alns} \cite{ropkeAdaptiveLargeNeighborhood2006}.
 
 Để tránh bị kẹt ở cực trị địa phương, đề tài sử dụng tiêu chí \acrshort{sa}. Với $\theta>0$ là nhiệt độ hiện tại, nghiệm ứng viên khả thi $S'$ luôn được chấp nhận nếu $C(S')\leq C(S)$. Nếu $C(S')>C(S)$, xác suất chấp nhận là
 \[
@@ -386,4 +386,4 @@ Nhiệt độ giảm từ giá trị đầu $\theta_0$ xuống giá trị cuối
 \theta=\theta_0\left(\frac{\theta_{\mathrm{end}}}{\theta_0}\right)^{\zeta},
 \]
 trong đó $\zeta$ là giá trị lớn hơn giữa tỷ lệ số vòng lặp đã chạy và tỷ lệ thời gian đã dùng so với giới hạn tương ứng; giới hạn không được đặt thì không tính. Do đó lịch giảm nhiệt luôn kết thúc cùng lúc với thuật toán. Khi chỉ có giới hạn số vòng lặp, công thức trở thành giảm theo cấp số nhân qua từng vòng lặp.
-Vì nhiệt độ giảm dần theo tiến độ chạy, ở giai đoạn đầu thuật toán vẫn có thể chấp nhận nghiệm tạm thời kém hơn để đi tới vùng tìm kiếm mới; về cuối, thuật toán ngày càng ưu tiên khai thác các nghiệm có chất lượng cao. Các giá trị $q_{\min}$, $r_{\max}$, $\nu$, $n_{\mathrm{seg}}$, $\rho$, các điểm thưởng, $\theta_0$ và $\theta_{\mathrm{end}}$ sẽ được hiệu chỉnh bằng thí nghiệm trên bộ dữ liệu hiệu chỉnh, tách biệt với bộ dữ liệu kiểm thử dùng cho đánh giá cuối.
+Vì nhiệt độ giảm dần theo tiến độ chạy, ở giai đoạn đầu thuật toán vẫn có thể chấp nhận nghiệm tạm thời kém hơn để đi tới vùng tìm kiếm mới; về cuối, thuật toán ngày càng ưu tiên khai thác các nghiệm có chất lượng cao. Các giá trị $q_{\min}$, $r_{\max}$, $\nu$, $n_{\mathrm{seg}}$, $\rho$, các điểm thưởng, $\theta_0$ và $\theta_{\mathrm{end}}$ được hiệu chỉnh bằng thực nghiệm ở Mục~\ref{sec:ch6:algorithm-evaluation}, trên bộ hiệu chỉnh tách biệt với bộ kiểm thử dùng cho đánh giá cuối.
