@@ -2,15 +2,15 @@
 
 \subsection{Xác định tác nhân}
 
-TravelTrip hướng đến đối tượng sử dụng là các nhóm du khách tự tổ chức chuyến đi. Bên cạnh sự tương tác của người dùng, hệ thống còn cần trao đổi dữ liệu với các dịch vụ bên ngoài để hỗ trợ những nghiệp vụ liên quan đến xác thực, khám phá địa điểm, lưu trữ hình ảnh và khai thác thông tin vị trí.
+Triplify hướng đến đối tượng sử dụng là các nhóm du khách tự tổ chức chuyến đi. Bên cạnh sự tương tác của người dùng, hệ thống còn cần trao đổi dữ liệu với các dịch vụ bên ngoài để hỗ trợ những nghiệp vụ liên quan đến xác thực, khám phá địa điểm, lưu trữ hình ảnh và khai thác thông tin vị trí.
 
-Ranh giới hệ thống bao gồm ứng dụng phía người dùng, Backend và các thành phần quản lý dữ liệu nội bộ. Những cá nhân, thiết bị hoặc hệ thống nằm ngoài ranh giới và có tương tác với các chức năng của TravelTrip được xác định là tác nhân.
+Ranh giới hệ thống bao gồm ứng dụng phía người dùng, Backend và các thành phần quản lý dữ liệu nội bộ. Những cá nhân, thiết bị hoặc hệ thống nằm ngoài ranh giới và có tương tác với các chức năng của Triplify được xác định là tác nhân.
 
 Trong phạm vi phân tích, các tác nhân được phân thành hai nhóm: tác nhân chính (Primary Actor), đại diện cho những người sử dụng hệ thống để thực hiện các mục tiêu nghiệp vụ; và tác nhân hỗ trợ (Supporting Actor), cung cấp dữ liệu hoặc dịch vụ cần thiết cho quá trình thực hiện các chức năng của hệ thống.
 
 \textbf{a. Tác nhân chính (Primary Actors)}
 
-Quyền hạn của người dùng trong TravelTrip được xác định theo phạm vi từng chuyến đi. Một người dùng có thể giữ vai trò chủ sở hữu trong chuyến đi này nhưng là người điều phối hoặc thành viên trong chuyến đi khác.
+Quyền hạn của người dùng trong Triplify được xác định theo phạm vi từng chuyến đi. Một người dùng có thể giữ vai trò chủ sở hữu trong chuyến đi này nhưng là người điều phối hoặc thành viên trong chuyến đi khác.
 
 Khi tạo một chuyến đi, người dùng trở thành chủ sở hữu của chuyến đi đó. Những người dùng khác có thể tham gia thông qua lời mời và được gán vai trò phù hợp.
 
@@ -36,7 +36,7 @@ Việc phân chia vai trò nhằm bảo đảm các thành viên có thể tham 
 
 \textbf{b. Tác nhân hỗ trợ (Supporting Actors)}
 
-Để đáp ứng các yêu cầu nghiệp vụ, TravelTrip sử dụng các hệ thống và dịch vụ bên ngoài nhằm bổ sung những khả năng không được thực hiện trực tiếp bởi hệ thống.
+Để đáp ứng các yêu cầu nghiệp vụ, Triplify sử dụng các hệ thống và dịch vụ bên ngoài nhằm bổ sung những khả năng không được thực hiện trực tiếp bởi hệ thống.
 
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.28\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|p{\dimexpr0.72\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|}
 \caption{Các tác nhân hỗ trợ của hệ thống}\label{tab:tac-nhan-ho-tro}\\
@@ -59,14 +59,14 @@ Trong đó, Device Location Service và Map and Route Provider được xác đ�
 
 \subsection{Use Case tổng quan}
 
-Dựa trên các yêu cầu chức năng và tác nhân đã xác định, sơ đồ Use Case tổng quan được xây dựng nhằm mô tả phạm vi chức năng của TravelTrip và các tương tác giữa hệ thống với những tác nhân bên ngoài.
+Dựa trên các yêu cầu chức năng và tác nhân đã xác định, sơ đồ Use Case tổng quan được xây dựng nhằm mô tả phạm vi chức năng của Triplify và các tương tác giữa hệ thống với những tác nhân bên ngoài.
 
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{images/chap3/TravelTrip_UseCase.png}
 \vspace{3mm}
-\caption{Sơ đồ Use Case tổng quan của hệ thống TravelTrip}
+\caption{Sơ đồ Use Case tổng quan của hệ thống Triplify}
 \label{fig:use-case-tong-quan}
 \end{figure}
 
@@ -78,7 +78,7 @@ Owner chịu trách nhiệm quản lý thành viên, phân quyền và thực hi
 
 Các tác nhân hỗ trợ tương tác với những Use Case tương ứng để cung cấp dữ liệu hoặc dịch vụ cần thiết cho hệ thống.
 
-Để làm rõ những tương tác nghiệp vụ đặc trưng của TravelTrip, các kịch bản sử dụng tiêu biểu được trình bày tại mục tiếp theo.
+Để làm rõ những tương tác nghiệp vụ đặc trưng của Triplify, các kịch bản sử dụng tiêu biểu được trình bày tại mục tiếp theo.
 
 \subsection{Kịch bản các Use Case chính}
 

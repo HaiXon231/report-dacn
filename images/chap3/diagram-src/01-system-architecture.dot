@@ -10,14 +10,14 @@ digraph SystemArchitecture {
   subgraph cluster_client {
     label=<<b>Thiết bị / trình duyệt người dùng</b>>; labeljust=l; fontsize=17; fontname="DejaVu Sans";
     style="rounded,filled"; fillcolor="#EAF3F9"; color="#2C4A5C"; penwidth=1.6;
-    app   [label="Ứng dụng TravelTrip\n(React Native, Expo)\nmobile và web"];
+    app   [label="Ứng dụng Triplify\n(React Native, Expo)\nmobile và web"];
     local [label="Lưu cục bộ trên thiết bị\n(phiên đăng nhập, ngôn ngữ,\nphương tiện di chuyển)", fillcolor="#FFFFFF"];
     mapui [label="Bản đồ tuyến đường\n(chỉ giao diện web)", fillcolor="#FFFFFF"];
   }
   gmaps [label="Google Maps\nJavaScript API", fillcolor="#F3F3F3", style="rounded,dashed,filled"];
 
   subgraph cluster_backend {
-    label=<<b>Backend TravelTrip (Spring Boot, một tiến trình)</b>>; labeljust=l; fontsize=17; fontname="DejaVu Sans";
+    label=<<b>Backend Triplify (Spring Boot, một tiến trình)</b>>; labeljust=l; fontsize=17; fontname="DejaVu Sans";
     style="rounded,filled"; fillcolor="#EAF3F9"; color="#2C4A5C"; penwidth=1.6;
     api   [label="REST API\n(controller, kiểm tra đầu vào)"];
     rt    [label="Kênh realtime\nSSE · WebSocket"];

@@ -1,10 +1,10 @@
 \section{Kiến trúc tổng thể hệ thống}
 
-TravelTrip được xây dựng theo mô hình client-server: ứng dụng (trên thiết bị di động và trên web) gọi REST API của backend, backend lưu dữ liệu nguồn trong PostgreSQL và làm việc với phần lớn các dịch vụ bên ngoài thông qua những lớp trung gian (adapter). Kiến trúc này cân nhắc ba yêu cầu. Thứ nhất là tính nhất quán dữ liệu khi nhiều thành viên cùng chỉnh sửa một chuyến đi. Thứ hai là khả năng thay nhà cung cấp dịch vụ bên ngoài mà không làm thay đổi nghiệp vụ. Thứ ba là quy mô phù hợp với đồ án, nên backend được triển khai thành một tiến trình duy nhất thay vì nhiều dịch vụ độc lập. Các thành phần chính được tóm tắt trong Bảng~\ref{tab:thanh-phan-he-thong}.
+Triplify được xây dựng theo mô hình client-server: ứng dụng (trên thiết bị di động và trên web) gọi REST API của backend, backend lưu dữ liệu nguồn trong PostgreSQL và làm việc với phần lớn các dịch vụ bên ngoài thông qua những lớp trung gian (adapter). Kiến trúc này cân nhắc ba yêu cầu. Thứ nhất là tính nhất quán dữ liệu khi nhiều thành viên cùng chỉnh sửa một chuyến đi. Thứ hai là khả năng thay nhà cung cấp dịch vụ bên ngoài mà không làm thay đổi nghiệp vụ. Thứ ba là quy mô phù hợp với đồ án, nên backend được triển khai thành một tiến trình duy nhất thay vì nhiều dịch vụ độc lập. Các thành phần chính được tóm tắt trong Bảng~\ref{tab:thanh-phan-he-thong}.
 
 \begin{table}[H]
 \centering
-\caption{Các thành phần chính của hệ thống TravelTrip}\label{tab:thanh-phan-he-thong}
+\caption{Các thành phần chính của hệ thống Triplify}\label{tab:thanh-phan-he-thong}
 \begin{tabular}{|p{0.20\textwidth}|p{0.30\textwidth}|p{0.42\textwidth}|}
 \hline
 \textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Trách nhiệm chính} \\ \hline
@@ -23,7 +23,7 @@ Quan hệ giữa các thành phần được minh họa ở Hình~\ref{fig:kien-
 \centering
 \includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio]{images/chap3/Fig_3_4_system_architecture.png}
 \vspace{3mm}
-\caption{Kiến trúc tổng thể của hệ thống TravelTrip}\label{fig:kien-truc-tong-the}
+\caption{Kiến trúc tổng thể của hệ thống Triplify}\label{fig:kien-truc-tong-the}
 \end{figure}
 
 \subsection{Frontend}
@@ -65,7 +65,7 @@ Các dịch vụ bên ngoài được liệt kê trong Bảng~\ref{tab:dich-vu-n
 \caption{Các dịch vụ bên ngoài và cách tích hợp}\label{tab:dich-vu-ngoai}
 \begin{tabular}{|p{0.24\textwidth}|p{0.34\textwidth}|p{0.34\textwidth}|}
 \hline
-\textbf{Dịch vụ} & \textbf{Vai trò trong TravelTrip} & \textbf{Cách tích hợp} \\ \hline
+\textbf{Dịch vụ} & \textbf{Vai trò trong Triplify} & \textbf{Cách tích hợp} \\ \hline
 Google OAuth2/OIDC & Đăng nhập và liên kết tài khoản & Cấu hình qua Spring Security, xử lý trong module \texttt{auth} \\ \hline
 Google Places API (New) & Tìm kiếm bổ sung, lân cận và chi tiết địa điểm & Sau lớp địa điểm; chỉ gọi khi kết quả cục bộ trống hoặc người dùng yêu cầu; tắt theo mặc định \\ \hline
 Google Routes API & Khoảng cách và thời gian di chuyển giữa các hoạt động & Sau lớp tuyến đường; tắt theo mặc định; kết quả không được lưu \\ \hline

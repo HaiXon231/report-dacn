@@ -1,7 +1,7 @@
 from dg import *
 c = Canvas(11, 7.5)
 c.cluster(0.2, 5.35, 7.9, 2.0, "Thiết bị / trình duyệt người dùng")
-c.box(0.45, 5.6, 2.4, 1.15, "Ứng dụng TravelTrip\n(React Native, Expo)\nmobile và web")
+c.box(0.45, 5.6, 2.4, 1.15, "Ứng dụng Triplify\n(React Native, Expo)\nmobile và web")
 c.box(3.1, 5.6, 2.45, 1.15, "Lưu cục bộ trên thiết bị\n(phiên đăng nhập, ngôn ngữ,\nphương tiện di chuyển)", fill=WHITE, size=11)
 c.box(5.8, 5.6, 2.05, 1.15, "Bản đồ tuyến đường\n(chỉ giao diện web)", fill=WHITE, size=11)
 c.arrow((2.85, 6.18), (3.1, 6.18), dashed=True, both=True)

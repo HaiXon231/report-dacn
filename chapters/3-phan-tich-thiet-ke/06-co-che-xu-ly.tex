@@ -2,7 +2,7 @@
 
 \subsection{Cơ chế phân quyền và quản lý trạng thái}
 
-Do TravelTrip hỗ trợ nhiều thành viên cùng tham gia xây dựng và quản lý kế hoạch, hệ thống cần xác định rõ phạm vi quyền hạn của từng thành viên nhằm bảo đảm tính nhất quán của các quyết định và hạn chế những thay đổi không phù hợp đối với kế hoạch chung.
+Do Triplify hỗ trợ nhiều thành viên cùng tham gia xây dựng và quản lý kế hoạch, hệ thống cần xác định rõ phạm vi quyền hạn của từng thành viên nhằm bảo đảm tính nhất quán của các quyết định và hạn chế những thay đổi không phù hợp đối với kế hoạch chung.
 
 Hệ thống áp dụng cơ chế kiểm soát truy cập dựa trên vai trò (Role-Based Access Control -- RBAC) trong phạm vi từng chuyến đi. Quyền hạn của người dùng được xác định thông qua vai trò mà người dùng đảm nhận trong chuyến đi tương ứng, thay vì được gán cố định ở cấp tài khoản. Cách tổ chức này cho phép một người dùng có thể quản lý chuyến đi do mình tạo nhưng chỉ tham gia đóng góp ý kiến trong những chuyến đi khác.
 
@@ -61,7 +61,7 @@ Các điều kiện truy cập và thay đổi dữ liệu được kiểm tra t
 
 \subsection{Cơ chế tìm kiếm và quản lý dữ liệu địa điểm}
 
-Dữ liệu địa điểm là nền tảng cho các nghiệp vụ khám phá, lựa chọn địa điểm và xây dựng lịch trình trong TravelTrip. Để vừa tận dụng nguồn dữ liệu được xây dựng riêng, vừa đáp ứng nhu cầu tìm kiếm đa dạng của người dùng, hệ thống kết hợp danh mục địa điểm nội bộ (Place Catalog) với nguồn dữ liệu bên ngoài từ Google Places API.
+Dữ liệu địa điểm là nền tảng cho các nghiệp vụ khám phá, lựa chọn địa điểm và xây dựng lịch trình trong Triplify. Để vừa tận dụng nguồn dữ liệu được xây dựng riêng, vừa đáp ứng nhu cầu tìm kiếm đa dạng của người dùng, hệ thống kết hợp danh mục địa điểm nội bộ (Place Catalog) với nguồn dữ liệu bên ngoài từ Google Places API.
 
 Hệ thống hỗ trợ ba phương thức tìm kiếm địa điểm, tương ứng với những nhu cầu khám phá khác nhau của người dùng.
 
@@ -93,11 +93,11 @@ Kết quả tìm kiếm từ nguồn bên ngoài không được tự động l�
 
 Thông qua việc quản lý mối liên hệ giữa định danh địa điểm của nhà cung cấp và định danh nội bộ, hệ thống hạn chế việc lưu trữ trùng lặp dữ liệu, đồng thời bảo đảm các nghiệp vụ đề xuất địa điểm và xây dựng lịch trình có thể sử dụng một cơ chế tham chiếu thống nhất, không phụ thuộc vào nguồn tìm kiếm ban đầu.
 
-Cách tiếp cận này cho phép TravelTrip khai thác hiệu quả nguồn dữ liệu nội bộ, hạn chế các yêu cầu không cần thiết đến dịch vụ bên ngoài và mở rộng danh mục địa điểm theo nhu cầu sử dụng thực tế của người dùng.
+Cách tiếp cận này cho phép Triplify khai thác hiệu quả nguồn dữ liệu nội bộ, hạn chế các yêu cầu không cần thiết đến dịch vụ bên ngoài và mở rộng danh mục địa điểm theo nhu cầu sử dụng thực tế của người dùng.
 
 \subsection{Cơ chế cộng tác lựa chọn địa điểm}
 
-Để hỗ trợ quá trình ra quyết định trong du lịch theo nhóm, TravelTrip tổ chức các địa điểm được thành viên đề xuất dưới dạng Candidate. Mỗi Candidate đại diện cho một địa điểm đang được xem xét trong phạm vi chuyến đi, đóng vai trò trung gian giữa dữ liệu địa điểm và lịch trình. Một địa điểm chỉ được đề xuất một lần trong cùng chuyến đi nhằm tập trung ý kiến của các thành viên và tránh trùng lặp dữ liệu.
+Để hỗ trợ quá trình ra quyết định trong du lịch theo nhóm, Triplify tổ chức các địa điểm được thành viên đề xuất dưới dạng Candidate. Mỗi Candidate đại diện cho một địa điểm đang được xem xét trong phạm vi chuyến đi, đóng vai trò trung gian giữa dữ liệu địa điểm và lịch trình. Một địa điểm chỉ được đề xuất một lần trong cùng chuyến đi nhằm tập trung ý kiến của các thành viên và tránh trùng lặp dữ liệu.
 
 Các thành viên có thể tham gia thảo luận thông qua bình luận và thể hiện ý kiến đối với từng đề xuất bằng biểu quyết. Kết quả biểu quyết cung cấp thông tin hỗ trợ quá trình lựa chọn, trong khi quyền chấp nhận hoặc từ chối đề xuất thuộc về Owner và Editor.
 
@@ -132,7 +132,7 @@ Trong quá trình lập kế hoạch theo nhóm, nhiều thành viên có thể 
 
 Tại Backend, các thao tác thay đổi dữ liệu có liên quan được thực hiện trong transaction, kết hợp với cơ chế khóa bản ghi chuyến đi nhằm kiểm soát các thao tác ghi đồng thời. Đối với lịch trình, hệ thống sử dụng phiên bản của lịch trình (Itinerary Revision) và phiên bản của từng hoạt động (Activity Version) để theo dõi sự thay đổi và phát hiện các yêu cầu chỉnh sửa dựa trên dữ liệu đã lỗi thời. Việc quản lý phiên bản ở cấp hoạt động giúp hạn chế xung đột không cần thiết khi nhiều thành viên chỉnh sửa những hoạt động khác nhau.
 
-Để đồng bộ dữ liệu giữa các phiên làm việc, TravelTrip sử dụng Server-Sent Events (SSE). Sau khi một thay đổi được ghi nhận thành công tại cơ sở dữ liệu, hệ thống gửi tín hiệu đến các phiên làm việc có liên quan. Tín hiệu cho biết dữ liệu đã thay đổi, thay vì truyền toàn bộ nội dung dữ liệu. Tùy theo nghiệp vụ, ứng dụng có thể truy xuất dữ liệu mới thông qua REST API hoặc thông báo cho người dùng rằng kế hoạch hiện tại đã có thay đổi.
+Để đồng bộ dữ liệu giữa các phiên làm việc, Triplify sử dụng Server-Sent Events (SSE). Sau khi một thay đổi được ghi nhận thành công tại cơ sở dữ liệu, hệ thống gửi tín hiệu đến các phiên làm việc có liên quan. Tín hiệu cho biết dữ liệu đã thay đổi, thay vì truyền toàn bộ nội dung dữ liệu. Tùy theo nghiệp vụ, ứng dụng có thể truy xuất dữ liệu mới thông qua REST API hoặc thông báo cho người dùng rằng kế hoạch hiện tại đã có thay đổi.
 
 \begin{figure}[H]
 \centering
