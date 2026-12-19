@@ -158,7 +158,7 @@ Sự kết hợp giữa SSE và WebSocket cho phép hệ thống phân biệt qu
 
 \subsection{Cơ chế ước tính thời gian di chuyển}
 
-Khi lập lịch, nhóm cần biết các hoạt động liên tiếp trong ngày có đủ thời gian để di chuyển hay không. Backend ước tính thời gian và quãng đường cho từng cặp hoạt động liên tiếp có giờ của một ngày, tạo thành một ma trận các chặng di chuyển. Mỗi chặng được tính từ giờ kết thúc của hoạt động trước đến vị trí của hoạt động sau, theo phương tiện người dùng chọn (mặc định là xe máy). Giờ đến sớm nhất được so với giờ bắt đầu của hoạt động sau để xác định chặng có kịp hay không. Ngoài ra, hệ thống cho phép ước tính riêng một cặp hoạt động để kiểm tra giờ bắt đầu trước khi lưu. Luồng xử lý được thể hiện ở Hình~\ref{fig:uoc-tinh-di-chuyen}.
+Khi lập lịch, nhóm cần biết các hoạt động liên tiếp trong ngày có đủ thời gian để di chuyển hay không. Hệ thống ước tính thời gian và quãng đường cho từng cặp hoạt động liên tiếp có giờ của một ngày, tạo thành một ma trận các chặng di chuyển. Mỗi chặng được tính từ vị trí của hoạt động trước đến vị trí của hoạt động sau, theo phương tiện người dùng chọn (mặc định là xe máy). Giờ đến sớm nhất được so với giờ bắt đầu của hoạt động sau để xác định chặng có kịp hay không. Ngoài ra, hệ thống cho phép ước tính riêng một cặp hoạt động để kiểm tra giờ bắt đầu trước khi lưu. Luồng xử lý được thể hiện ở Hình~\ref{fig:uoc-tinh-di-chuyen}.
 
 \begin{figure}[H]
 \centering
@@ -168,6 +168,6 @@ Khi lập lịch, nhóm cần biết các hoạt động liên tiếp trong ngà
 \label{fig:uoc-tinh-di-chuyen}
 \end{figure}
 
-Việc ước tính phụ thuộc nhà cung cấp tuyến đường bên ngoài nên được tách khỏi giao dịch: backend đọc các hoạt động cần thiết trong một giao dịch ngắn rồi mới gọi nhà cung cấp, và mỗi yêu cầu chỉ tính một số chặng giới hạn để kiểm soát chi phí và độ trễ. Chặng không ước tính được (hoạt động trước chưa có giờ kết thúc, thiếu tọa độ, không có tuyến, hoặc nhà cung cấp lỗi hay chưa được bật) được trả về kèm trạng thái tương ứng thay vì làm hỏng cả yêu cầu; nếu lỗi thuộc loại không thể tự khắc phục như cấu hình hay hạn mức, backend dừng gọi nhà cung cấp cho các chặng còn lại.
+Việc ước tính phụ thuộc nhà cung cấp tuyến đường bên ngoài nên được tách khỏi giao dịch: Hệ thống đọc các hoạt động cần thiết trong một giao dịch ngắn rồi mới gọi nhà cung cấp, và mỗi yêu cầu chỉ tính một số chặng giới hạn để kiểm soát chi phí và độ trễ. Chặng không ước tính được (khi hoạt động trước chưa có giờ kết thúc, thiếu tọa độ, không có tuyến, hoặc nhà cung cấp lỗi hay chưa được bật) được trả về kèm trạng thái tương ứng thay vì làm hỏng cả yêu cầu.
 
-Kết quả ước tính chỉ mang tính tư vấn và không được lưu. Giao diện dùng kết quả để cảnh báo và gợi ý giờ phù hợp, còn backend không từ chối hoạt động chỉ vì không kịp di chuyển hay chồng lấn, nhờ đó việc lập lịch không bị chặn và quyền quyết định cuối cùng thuộc về người dùng.
+Kết quả ước tính chỉ mang tính tư vấn và không được lưu. Giao diện dùng kết quả để cảnh báo và gợi ý giờ phù hợp, còn hệ thống không từ chối hoạt động chỉ vì không kịp di chuyển hay chồng lấn, nhờ đó việc lập lịch không bị chặn và quyền quyết định cuối cùng thuộc về người dùng.
