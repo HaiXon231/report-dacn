@@ -1,2 +1,106 @@
 \section{Hướng phát triển}
-% TODO: Bổ sung nội dung.
+
+Trên cơ sở những kết quả và hạn chế đã xác định, nhóm định hướng tiếp tục nghiên cứu và hoàn thiện hệ thống Triplify trong giai đoạn đồ án tốt nghiệp. Trọng tâm phát triển bao gồm việc tích hợp kết quả nghiên cứu vào ứng dụng, hoàn thiện các nghiệp vụ quản lý hành trình, mở rộng khả năng hỗ trợ người dùng và đánh giá hệ thống trong điều kiện sử dụng thực tế.
+
+\subsection{Định hướng phát triển hệ thống}
+
+\textbf{Hoàn thiện chiến lược quản lý dữ liệu địa điểm}
+
+Nhóm sẽ xây dựng chiến lược mở rộng cơ sở dữ liệu địa điểm dựa trên nhu cầu tìm kiếm và khám phá của người dùng. Khi địa điểm chưa có trong cơ sở dữ liệu nội bộ, hệ thống sẽ khai thác thông tin từ Google Places API, thực hiện đối chiếu, chuẩn hóa và bổ sung dữ liệu thông qua quy trình tiếp nhận phù hợp.
+
+Đồng thời, nhóm sẽ phát triển các cơ chế phát hiện dữ liệu trùng lặp, cập nhật thông tin và tối ưu số lượng yêu cầu đến dịch vụ bên ngoài, nhằm nâng cao độ bao phủ và hiệu quả khai thác dữ liệu địa điểm của hệ thống.
+
+\textbf{Tích hợp và đánh giá phương pháp gợi ý địa điểm, tối ưu lịch trình}
+
+Tiếp nối kết quả nghiên cứu trong giai đoạn đồ án chuyên ngành, nhóm sẽ tích hợp phương pháp gợi ý địa điểm cho nhóm và thuật toán tối ưu lịch trình ALNS vào quy trình lập kế hoạch của hệ thống.
+
+Quá trình tích hợp bao gồm việc chuẩn bị dữ liệu đầu vào, xử lý các ràng buộc của chuyến đi, thực thi thuật toán và xây dựng giao diện cho phép người dùng xem xét, điều chỉnh hoặc áp dụng lịch trình được đề xuất.
+
+Bên cạnh đó, nhóm sẽ mở rộng phạm vi thực nghiệm trên dữ liệu địa điểm thực tế nhằm đánh giá chất lượng nghiệm, tính khả thi, thời gian xử lý và khả năng đáp ứng các nhu cầu lập kế hoạch khác nhau. Kết quả đánh giá là cơ sở để tiếp tục hiệu chỉnh phương pháp giải và nghiên cứu khả năng tái tối ưu lịch trình khi điều kiện chuyến đi thay đổi.
+
+\textbf{Hoàn thiện quy trình quản lý hành trình du lịch}
+
+Hệ thống sẽ được tiếp tục phát triển theo hướng hỗ trợ người dùng xuyên suốt toàn bộ vòng đời của chuyến đi, bao gồm ba giai đoạn:
+
+\begin{itemize}
+\item \textbf{Trước chuyến đi:} Hoàn thiện quy trình khám phá địa điểm, cộng tác lựa chọn và xây dựng lịch trình, kết hợp giữa phương pháp lập lịch tự động và thủ công.
+\item \textbf{Trong chuyến đi:} Hỗ trợ theo dõi lịch trình, tra cứu thông tin di chuyển, cập nhật trạng thái thực hiện các hoạt động và điều chỉnh kế hoạch khi phát sinh thay đổi.
+\item \textbf{Sau chuyến đi:} Hỗ trợ tổng hợp kết quả hành trình, lưu trữ lịch sử và xem lại các địa điểm, hoạt động đã thực hiện.
+\end{itemize}
+
+Việc hoàn thiện các nghiệp vụ trên nhằm mở rộng vai trò của Triplify từ một công cụ hỗ trợ lập kế hoạch thành nền tảng hỗ trợ khám phá và quản lý hành trình du lịch.
+
+\textbf{Mở rộng khả năng cộng tác giữa các thành viên}
+
+Nhằm nâng cao hiệu quả trao đổi thông tin trong quá trình tổ chức chuyến đi, nhóm sẽ xây dựng chức năng trò chuyện trực tiếp trong không gian làm việc chung của từng chuyến đi.
+
+Chức năng này cho phép các thành viên trao đổi theo thời gian thực, chia sẻ thông tin địa điểm và lịch trình, đồng thời theo dõi lịch sử trao đổi. Các cơ chế quản lý quyền truy cập, đồng bộ tin nhắn và thông báo sẽ được tích hợp với những cơ chế cộng tác hiện có của hệ thống.
+
+\textbf{Tích hợp trí tuệ nhân tạo trong hỗ trợ người dùng}
+
+Nhóm định hướng khai thác các mô hình ngôn ngữ lớn (Large Language Model – LLM) nhằm nâng cao khả năng tương tác giữa người dùng và hệ thống, tập trung vào hai nội dung chính:
+
+\begin{itemize}
+\item \textbf{Tìm kiếm địa điểm bằng ngôn ngữ tự nhiên:} Cho phép người dùng diễn đạt nhu cầu tìm kiếm thông qua ngôn ngữ tự nhiên thay vì chỉ sử dụng từ khóa hoặc các bộ lọc có sẵn. Hệ thống sẽ phân tích yêu cầu, xác định các thông tin như điểm đến, sở thích, loại địa điểm và các điều kiện liên quan, từ đó chuyển đổi thành truy vấn phù hợp với cơ chế tìm kiếm hiện có.
+\item \textbf{Trợ lý AI:} Xây dựng trợ lý tương tác dưới dạng hội thoại, hỗ trợ người dùng tra cứu thông tin, khám phá địa điểm và thực hiện một số thao tác trong quá trình lập kế hoạch và quản lý chuyến đi.
+\end{itemize}
+
+Để bảo đảm khả năng kiểm soát hoạt động của trợ lý AI, nhóm sẽ nghiên cứu xây dựng lớp điều phối và kiểm soát tác nhân AI (AI Agent Harness), có nhiệm vụ quản lý phạm vi sử dụng công cụ, kiểm tra quyền truy cập, xác thực tham số và yêu cầu người dùng xác nhận các thao tác thay đổi dữ liệu khi cần thiết.
+
+Qua đó, việc tích hợp trí tuệ nhân tạo có thể nâng cao khả năng hỗ trợ người dùng mà vẫn bảo đảm tính nhất quán dữ liệu và các quy tắc nghiệp vụ của hệ thống.
+
+\textbf{Cải thiện giao diện và đánh giá trải nghiệm người dùng}
+
+Nhóm sẽ tiếp tục hoàn thiện giao diện, chuẩn hóa các thành phần tương tác và tối ưu trải nghiệm sử dụng trên thiết bị di động. Các nội dung cải tiến tập trung vào việc đơn giản hóa quy trình thao tác, nâng cao tính trực quan và khả năng sử dụng của ứng dụng.
+
+Bên cạnh đó, nhóm sẽ tổ chức thử nghiệm và khảo sát người dùng nhằm đánh giá khả năng sử dụng của hệ thống thông qua mức độ hoàn thành tác vụ, thời gian thao tác và mức độ hài lòng. Kết quả thu thập được sẽ là cơ sở để xác định những vấn đề còn tồn tại và thực hiện các cải tiến phù hợp.
+
+\textbf{Kiểm thử và đánh giá hệ thống}
+
+Quá trình kiểm thử sẽ được thực hiện xuyên suốt các giai đoạn phát triển, bao gồm kiểm thử đơn vị, kiểm thử tích hợp và kiểm thử các luồng nghiệp vụ hoàn chỉnh. Nội dung đánh giá tập trung vào tính đúng đắn của nghiệp vụ, khả năng kiểm soát quyền truy cập, tính nhất quán dữ liệu, hiệu năng và khả năng xử lý lỗi của hệ thống.
+
+Đối với các chức năng tích hợp trí tuệ nhân tạo, nhóm sẽ đánh giá khả năng phân tích yêu cầu, mức độ phù hợp của kết quả trả về và hiệu quả của các cơ chế kiểm soát tác nhân AI. Kết quả kiểm thử và đánh giá là cơ sở để hoàn thiện sản phẩm trước khi kết thúc giai đoạn đồ án tốt nghiệp.
+
+\subsection{Kế hoạch thực hiện và phân công nhân sự}
+
+Kế hoạch thực hiện đồ án tốt nghiệp được xây dựng trong 15 tuần học, tính từ tuần đầu tiên của học kỳ II và không bao gồm hai tuần nghỉ Tết. Các nhóm công việc được tổ chức dựa trên mức độ ưu tiên, mối quan hệ phụ thuộc giữa các thành phần và khả năng triển khai song song của các thành viên.
+
+Trong tổng thời gian thực hiện, nhóm dành 13 tuần cho các hoạt động nghiên cứu, phát triển, kiểm thử và hoàn thiện sản phẩm. Hai tuần còn lại được bố trí làm thời gian dự phòng nhằm xử lý những vấn đề phát sinh trong quá trình thực hiện đề tài.
+Kế hoạch chi tiết theo tuần được thể hiện trong Hình~\ref{fig:ch6-gantt}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,keepaspectratio]{images/chap6/Triplify_Gantt_15_tuan.png}
+\vspace{3mm}
+\caption{Kế hoạch thực hiện đồ án tốt nghiệp trong 15 tuần.}
+\label{fig:ch6-gantt}
+\end{figure}
+
+Hai tuần dự phòng được bố trí tại tuần thứ 6 và tuần thứ 13. Tuần thứ 6 nằm sau giai đoạn hoàn thiện nền tảng dữ liệu và tích hợp thuật toán, nhằm dự trù thời gian xử lý các vấn đề kỹ thuật phát sinh trong quá trình tích hợp. Tuần thứ 13 được bố trí sau giai đoạn phát triển các chức năng chính và trước giai đoạn kiểm thử tổng thể, nhằm bảo đảm tiến độ hoàn thiện sản phẩm.
+
+Nội dung công việc, thời gian thực hiện và kết quả mong đợi tương ứng với từng nhóm công việc được trình bày trong bảng sau.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.19\textwidth-2\tabcolsep-1.3333\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.34\textwidth-2\tabcolsep-1.3333\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.47\textwidth-2\tabcolsep-1.3333\arrayrulewidth\relax}|}
+\caption{Phân công công việc và kết quả mong đợi.}\label{tab:ch6-phan-cong-cong-viec}\\
+\hline
+\textbf{Thời gian} & \textbf{Nội dung thực hiện} & \textbf{Kết quả mong đợi} \\ \hline
+\endfirsthead
+\caption[]{Phân công công việc và kết quả mong đợi (tiếp theo)}\\
+\hline
+\textbf{Thời gian} & \textbf{Nội dung thực hiện} & \textbf{Kết quả mong đợi} \\ \hline
+\endhead
+Tuần 1 & Hoàn thiện yêu cầu và thiết kế & Thống nhất phạm vi, kiến trúc và kế hoạch thực hiện. \\ \hline
+Tuần 2–3 & Chiến lược dữ liệu địa điểm & Cơ chế bổ sung, chuẩn hóa và cập nhật dữ liệu. \\ \hline
+Tuần 2–5 & Tích hợp thuật toán & Chức năng gợi ý và tối ưu lịch trình trong ứng dụng. \\ \hline
+Tuần 2–3, 7–8 & Hoàn thiện vòng đời chuyến đi & Hoàn thiện các nghiệp vụ trước, trong và sau chuyến đi. \\ \hline
+Tuần 6 & Dự phòng & Xử lý các vấn đề phát sinh. \\ \hline
+Tuần 7–9 & Thực nghiệm thuật toán & Kết quả đánh giá thuật toán trên dữ liệu thực tế. \\ \hline
+Tuần 8–9 & Xây dựng phòng trò chuyện & Chức năng trò chuyện trong không gian làm việc chung. \\ \hline
+Tuần 10–12 & Tích hợp trí tuệ nhân tạo & Tìm kiếm ngôn ngữ tự nhiên và trợ lý AI có kiểm soát. \\ \hline
+Tuần 10–12 & Cải thiện UI/UX và khảo sát & Kết quả khảo sát và giao diện được cải tiến. \\ \hline
+Tuần 2–5, 7–12 & Kiểm thử xuyên suốt & Phát hiện và xử lý các vấn đề trong quá trình phát triển. \\ \hline
+Tuần 13 & Dự phòng & Xử lý các vấn đề phát sinh. \\ \hline
+Tuần 14–15 & Kiểm thử tổng thể và hoàn thiện báo cáo & Sản phẩm hoàn chỉnh, kết quả đánh giá và báo cáo đồ án tốt nghiệp. \\ \hline
+\end{longtable}
+
+Hoạt động kiểm thử được thực hiện song song với quá trình phát triển nhằm phát hiện sớm các vấn đề liên quan đến nghiệp vụ, tính nhất quán dữ liệu và sự phối hợp giữa các thành phần của hệ thống.

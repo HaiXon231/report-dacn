@@ -1,2 +1,27 @@
 \section{Kết quả đạt được}
-% TODO: Bổ sung nội dung.
+
+Trong phạm vi đồ án chuyên ngành, nhóm đã tập trung thực hiện hai nội dung chính: xây dựng nền tảng hỗ trợ khám phá và quản lý chuyến đi theo nhóm, đồng thời nghiên cứu phương pháp gợi ý địa điểm và tối ưu lịch trình du lịch.
+
+\textbf{Về xây dựng hệ thống}
+
+Nhóm đã phân tích yêu cầu, thiết kế kiến trúc và hiện thực các thành phần cốt lõi của hệ thống Triplify theo mô hình client-server, với giao diện hướng đến thiết bị di động. Các kết quả hiện thực chính bao gồm:
+
+\begin{itemize}
+\item Xây dựng các chức năng quản lý tài khoản, chuyến đi, thành viên và phân quyền trong phạm vi từng chuyến đi.
+\item Xây dựng cơ chế tìm kiếm và khám phá địa điểm dựa trên sự kết hợp giữa nguồn dữ liệu nội bộ và dịch vụ cung cấp thông tin địa điểm bên ngoài.
+\item Hiện thực quy trình cộng tác lựa chọn địa điểm thông qua khảo sát sở thích, đề xuất, biểu quyết và bình luận.
+\item Xây dựng công cụ lập lịch trình thủ công, hỗ trợ phân bổ hoạt động theo ngày, điều chỉnh thời gian và thời lượng tham quan.
+\item Hiện thực các cơ chế đồng bộ dữ liệu, thông báo, kiểm soát quyền truy cập và xử lý xung đột trong quá trình cộng tác.
+\end{itemize}
+
+Những chức năng trên hình thành một quy trình lập kế hoạch du lịch theo nhóm, trong đó các thành viên có thể cùng trao đổi, thống nhất lựa chọn và chủ động xây dựng lịch trình trên một nền tảng chung.
+
+\textbf{Về nghiên cứu thuật toán}
+
+Nhóm đã xây dựng phương pháp đánh giá mức độ hữu dụng của địa điểm dựa trên sở thích và mức độ am hiểu điểm đến của các thành viên, đồng thời xác định tỷ lệ phân bổ thời gian mong muốn cho từng nhóm địa điểm.
+
+Đối với bài toán xây dựng lịch trình, nhóm đã mô hình hóa bài toán tối ưu lịch trình du lịch nhiều ngày dưới các ràng buộc về thời gian tham quan, thời gian di chuyển, giờ hoạt động của địa điểm, khung giờ ăn uống và quỹ thời gian của chuyến đi. Trên cơ sở đó, phương pháp giải dựa trên thuật toán tìm kiếm lân cận lớn thích ứng (Adaptive Large Neighborhood Search – ALNS) được nghiên cứu và hiện thực thử nghiệm.
+
+Kết quả thực nghiệm được trình bày tại Chương 4 cho thấy thuật toán ALNS đạt độ lệch trung bình so với giá trị tốt nhất đã biết là 0,279\% trên bộ kiểm thử gồm 66 instance, thấp hơn so với phương pháp GRASP và phương pháp chỉ sử dụng nghiệm khởi tạo. Đồng thời, toàn bộ 660 lần chạy ALNS trên bộ kiểm thử đều tìm được lịch trình khả thi.
+
+Những kết quả này cho thấy tiềm năng của phương pháp đề xuất đối với bài toán xây dựng lịch trình du lịch, đồng thời tạo nền tảng cho việc tích hợp thuật toán vào hệ thống Triplify.
