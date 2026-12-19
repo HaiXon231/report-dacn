@@ -1,10 +1,12 @@
 \section{Thiết kế cơ sở dữ liệu}
 
-Dữ liệu nguồn của Triplify được lưu trong PostgreSQL, gồm 27 bảng nghiệp vụ và được quản lý bằng các migration Flyway. Mục này trình bày mô hình dữ liệu tổng quát, các bảng, khóa chính, khóa ngoại và quan hệ giữa chúng. Các bảng được chia thành năm nhóm chức năng, tóm tắt trong Bảng~\ref{tab:nhom-bang}.
+Hệ thống sử dụng PostgreSQL để lưu toàn bộ dữ liệu nghiệp vụ. Bên cạnh đó, Redis được dùng để lưu tạm phiên đăng nhập, dịch vụ lưu trữ đám mây để chứa ảnh đại diện và ảnh địa điểm, còn thiết bị người dùng để giữ thông tin đăng nhập và một số tùy chọn cá nhân.
+
+Cơ sở dữ liệu PostgreSQL gồm 27 bảng nghiệp vụ, do các migration Flyway tạo và quản lý. Hình~\ref{fig:erd-tong-quan} thể hiện các bảng cùng khóa chính, khóa ngoại và quan hệ giữa chúng. Các bảng thuộc năm nhóm chức năng, được liệt kê ở Bảng~\ref{tab:nhom-bang}.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.88\textheight,height=0.95\textwidth,keepaspectratio,angle=90]{images/chap3/Fig_3_5_erd.pdf}
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{images/chap3/Fig_3_5_erd.pdf}
 \vspace{3mm}
 \caption{Sơ đồ quan hệ thực thể của cơ sở dữ liệu Triplify}\label{fig:erd-tong-quan}
 \end{figure}

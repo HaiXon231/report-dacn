@@ -21,7 +21,7 @@ Kênh thời gian thực & SSE, WebSocket & Thông báo thay đổi giữa các 
 \end{tabular}
 \end{table}
 
-Hình~\ref{fig:kien-truc-tong-the} minh họa quan hệ giữa các thành phần. Ứng dụng giao tiếp với Backend chủ yếu qua REST, đồng thời nhận tín hiệu thời gian thực qua SSE và WebSocket. Backend truy cập cơ sở dữ liệu và các dịch vụ bên ngoài được trình bày ở Mục~3.4.4.
+Hình~\ref{fig:kien-truc-tong-the} minh họa quan hệ giữa các thành phần. Ứng dụng giao tiếp với Backend chủ yếu qua REST, đồng thời nhận tín hiệu thời gian thực qua SSE và WebSocket. Backend truy cập cơ sở dữ liệu và các dịch vụ bên ngoài được trình bày ở Mục~3.4.3.
 
 \begin{figure}[H]
 \centering
@@ -57,10 +57,6 @@ Backend được thiết kế theo hướng module hóa. Mỗi nghiệp vụ ch�
 \end{figure}
 
 Mỗi yêu cầu từ ứng dụng được kiểm tra danh tính ở lớp bảo mật, sau đó đến lớp tiếp nhận để kiểm tra dữ liệu đầu vào, lớp xử lý nghiệp vụ để kiểm tra quyền hạn và quy tắc, và cuối cùng là lớp truy cập dữ liệu để đọc hoặc ghi vào cơ sở dữ liệu. Các dịch vụ bên ngoài được truy cập qua những giao diện trung lập, nên nghiệp vụ không phụ thuộc trực tiếp vào nhà cung cấp cụ thể. Các cơ chế phân quyền, đồng bộ, bảo đảm nhất quán và ước tính thời gian di chuyển được trình bày ở Mục~3.6.
-
-\subsection{Cơ sở dữ liệu}
-
-PostgreSQL là nơi lưu trữ dữ liệu nguồn của toàn hệ thống, gồm thông tin người dùng, chuyến đi, địa điểm và lịch trình. Một số nơi lưu trữ khác chỉ đóng vai trò hỗ trợ: Redis lưu tạm phiên đăng nhập, dịch vụ lưu trữ đám mây chứa ảnh đại diện và ảnh địa điểm, còn thiết bị người dùng lưu thông tin đăng nhập và một số tùy chọn cá nhân. Thiết kế chi tiết cơ sở dữ liệu được trình bày ở Mục~3.5.
 
 \subsection{Dịch vụ bên ngoài}
 
