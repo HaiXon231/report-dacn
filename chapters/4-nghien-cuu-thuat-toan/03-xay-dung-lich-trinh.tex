@@ -212,7 +212,7 @@ Thuật toán dừng khi đạt giới hạn thời gian chạy, số vòng lặ
 
 Một lịch trình được biểu diễn bởi tập tuyến $S=\{R_d\mid d\in\mathcal D\}$, với $R_d=(h,i_{d,1},\ldots,i_{d,n_d},h)$ và $n_d$ là số \acrshort{poi} trong ngày $d$. Mỗi tuyến lưu thứ tự ghé thăm, thời điểm bắt đầu hoạt động và thời gian chờ; tổng thời gian theo nhóm \acrshort{poi} được dùng để tính khoản phạt gamma. Mỗi \acrshort{poi} xuất hiện nhiều nhất một lần trong toàn bộ lịch trình. Bảng~\ref{tab:ch4:example-solution} ở Mục~\ref{sec:ch4:example} là một ví dụ của cách biểu diễn này, gồm hai tuyến ứng với hai ngày.
 
-Nghiệm ban đầu được xây dựng theo hai pha như Thuật toán~\ref{alg:ch4:initial-solution}. Pha đầu bố trí một nhà hàng khác nhau cho mỗi ngày, bảo đảm giờ mở cửa, khung giờ ăn trưa, thời gian khả dụng và giới hạn số \acrshort{poi}. Trong các lựa chọn khả thi, ưu tiên nhà hàng có điểm hữu dụng cao; khi hòa, chọn phương án có thời lượng tuyến nhỏ hơn. Nếu không bố trí được bữa trưa cho một ngày, thủ tục trả về trạng thái chưa tìm được nghiệm khởi tạo. Trạng thái này không chứng minh bài toán vô nghiệm, vì một cách phân bổ nhà hàng khác có thể vẫn khả thi.
+Nghiệm ban đầu được xây dựng theo hai pha như Thuật toán~\ref{alg:ch4:initial-solution}. Pha đầu bố trí một nhà hàng khác nhau cho mỗi ngày, bảo đảm giờ mở cửa, khung giờ ăn trưa, thời gian khả dụng và giới hạn số \acrshort{poi}. Trong các lựa chọn khả thi, ưu tiên nhà hàng có điểm hữu dụng cao; khi hòa, chọn phương án có thời lượng tuyến nhỏ hơn. Nếu không bố trí được bữa trưa cho một ngày, thủ tục trả về trạng thái chưa tìm được nghiệm khởi tạo.
 
 Pha tiếp theo chèn các \acrshort{poi} tham quan chưa được chọn. Với phương án chèn $\xi=(d,p)$, gồm ngày $d$ và vị trí $p$ trên tuyến, đặt
 \[
@@ -289,7 +289,7 @@ Pha sửa chữa xét tập $\mathcal P_{\mathrm{ins}}$ gồm các \acrshort{poi
 \[
 \operatorname{regret}_i=c_i^{(2)}-c_i^{(1)}.
 \]
-Nếu chỉ có một phương án khả thi, đặt $\operatorname{regret}_i=+\infty$. \acrshort{poi} có regret lớn nhất được chèn vào phương án tốt nhất; khi hòa, ưu tiên $c_i^{(1)}$ nhỏ hơn. Regret được tính lại sau mỗi lần chèn. Quy tắc một vị trí nhằm giữ cơ hội chọn \acrshort{poi}, không biến \acrshort{poi} đó thành điểm bắt buộc.
+Nếu chỉ có một phương án khả thi, đặt $\operatorname{regret}_i=+\infty$. \acrshort{poi} có regret lớn nhất được chèn vào phương án tốt nhất; khi hòa, ưu tiên $c_i^{(1)}$ nhỏ hơn. Regret được tính lại sau mỗi lần chèn. Để giảm chi phí tính toán, \acrshort{poi} không có phép chèn cải thiện ở một vòng bị loại khỏi phần còn lại của lượt sửa chữa đó, dù phép chèn của nó có thể trở nên có lợi sau khi các \acrshort{poi} khác được chèn; lượt sửa chữa kế tiếp xét lại toàn bộ $\mathcal P_{\mathrm{ins}}$. Quy tắc đặt regret bằng $+\infty$ khi chỉ có một phương án khả thi nhằm ưu tiên những \acrshort{poi} dễ mất cơ hội chèn. Quy tắc này không biến \acrshort{poi} đó thành điểm bắt buộc, vì \acrshort{poi} chỉ được chèn khi phép chèn làm giảm chi phí.
 
 \begin{algorithm}[H]
 \caption{Regret-position insertion}
@@ -302,6 +302,7 @@ Nếu chỉ có một phương án khả thi, đặt $\operatorname{regret}_i=+\
     \State Đánh giá phương án tốt nhất và regret của các POI còn lại
     \State $\mathcal B\gets\{i\in\mathcal P_{\mathrm{ins}}:\mathcal H_i(S')\ne\varnothing,\ c_i^{(1)}<0\}$
     \If{$\mathcal B=\varnothing$} \State \textbf{break} \EndIf
+    \State $\mathcal P_{\mathrm{ins}}\gets\mathcal B$ \Comment{loại các POI không có phép chèn cải thiện khỏi lượt này}
     \State Chọn $i^\star\in\mathcal B$ có regret lớn nhất và phương án tốt nhất $\xi^\star$
     \State $S'\gets S'\oplus(i^\star,\xi^\star)$; $\mathcal P_{\mathrm{ins}}\gets\mathcal P_{\mathrm{ins}}\setminus\{i^\star\}$
 \EndLoop

@@ -7,10 +7,10 @@ Mục này đánh giá thuật toán \acrshort{alns} trình bày ở Mục~\ref{
 
 \subsubsection{Dữ liệu}
 
-Các instance được chia thành bốn cỡ S, M, L và XL theo quy mô tăng dần, được sinh để bao phủ nhiều mức độ chặt của ràng buộc thời gian cùng các đặc trưng khác như hạn mức nhóm \acrshort{poi}, giờ mở cửa, phân bố địa lý và vị trí khách sạn. Bộ dữ liệu được tách thành hai phần độc lập:
+Các instance được chia thành bốn cỡ theo quy mô tăng dần: \acrshort{size-s} (\textit{small}, cỡ nhỏ, 1 ngày), \acrshort{size-m} (\textit{medium}, cỡ vừa, 3 ngày), \acrshort{size-l} (\textit{large}, cỡ lớn, 5 ngày) và \acrshort{size-xl} (\textit{extra large}, cỡ rất lớn, 7 ngày). Các instance được sinh để bao phủ nhiều mức độ chặt của ràng buộc thời gian cùng các đặc trưng khác như hạn mức nhóm \acrshort{poi}, giờ mở cửa, phân bố địa lý và vị trí khách sạn. Bộ dữ liệu được tách thành hai phần độc lập:
 \begin{itemize}
-    \item \textit{bộ hiệu chỉnh} gồm 36 instance (12 instance mỗi cỡ S, M, L), dùng để chọn tham số và phân tích thành phần;
-    \item \textit{bộ kiểm thử} gồm 66 instance (20 instance mỗi cỡ S, M, L và 6 instance cỡ XL), chỉ dùng cho đánh giá cuối cùng.
+    \item \textit{bộ hiệu chỉnh} gồm 36 instance (12 instance mỗi cỡ \acrshort{size-s}, \acrshort{size-m}, \acrshort{size-l}), dùng để chọn tham số và phân tích thành phần;
+    \item \textit{bộ kiểm thử} gồm 66 instance (20 instance mỗi cỡ \acrshort{size-s}, \acrshort{size-m}, \acrshort{size-l} và 6 instance cỡ \acrshort{size-xl}), dùng để đánh giá cuối cùng và không dùng để chọn tham số của thuật toán.
 \end{itemize}
 Bảng~\ref{tab:ch6:instances} tóm tắt quy mô các bộ.
 
@@ -18,7 +18,7 @@ Bảng~\ref{tab:ch6:instances} tóm tắt quy mô các bộ.
 
 \subsubsection{Cách sinh instance}
 
-Mỗi instance là một chuyến đi nhiều ngày (1, 3, 5 và 7 ngày cho cỡ S, M, L, XL) được sinh từ một seed cố định.
+Mỗi instance là một chuyến đi nhiều ngày (1, 3, 5 và 7 ngày cho cỡ \acrshort{size-s}, \acrshort{size-m}, \acrshort{size-l}, \acrshort{size-xl}) được sinh từ một seed cố định.
 \begin{itemize}
     \item \textit{Đầu vào của bài toán.} Độ hữu dụng $u_i$ của \acrshort{poi} và hạn mức $\gamma_c$ được lấy mẫu trực tiếp: $\gamma_c$ là trung bình các hàng của Bảng~\ref{tab:ch4:allocation-matrix} theo mức độ am hiểu thành phố của từng thành viên, còn $u_i$ được rút từ phân phối Beta.
     \item \textit{Điểm tham quan và nhà hàng.} Mỗi điểm tham quan thuộc một trong năm loại (ngoài trời, bảo tàng, chợ, biểu diễn, điểm ngắm cảnh), quyết định thời lượng tham quan $s_i$ (từ 20 đến 150 phút) và khung giờ mở cửa. Một phần điểm có khung giờ hẹp hoặc đóng cửa cả ngày, còn nhà hàng có khung giờ trưa riêng.
@@ -30,7 +30,7 @@ Hệ số phạt $\lambda_\gamma$ trong hàm mục tiêu~\eqref{eq:ch4:obj} đư
 
 \subsubsection{Ngân sách thời gian}
 
-Mọi thuật toán được so sánh với cùng một ngân sách thời gian thực cho mỗi lần chạy: 1 giây cho cỡ S, 3 giây cho cỡ M, 15 giây cho cỡ L và 40 giây cho cỡ XL. Các mức này được chọn từ phép đo tốc độ hội tụ trên các instance khó nhất. Với một instance cỡ L, giá trị mục tiêu trung bình trên 5 seed tại các ngân sách 8, 15 và 30 giây lần lượt là $23.470$, $23.506$ và $23.519$; với một instance cỡ XL, tại 20, 40 và 60 giây là $33.911$, $33.939$ và $33.947$. Phần cải thiện khi tăng ngân sách vượt các mức đã chọn là rất nhỏ.
+Mọi thuật toán được so sánh với cùng một ngân sách thời gian thực cho mỗi lần chạy: 1 giây cho cỡ \acrshort{size-s}, 3 giây cho cỡ \acrshort{size-m}, 15 giây cho cỡ \acrshort{size-l} và 40 giây cho cỡ \acrshort{size-xl}. Các mức này được chọn từ phép đo tốc độ hội tụ trên các instance khó nhất. Với một instance cỡ \acrshort{size-l}, giá trị mục tiêu trung bình trên 5 seed tại các ngân sách 8, 15 và 30 giây lần lượt là $23.470$, $23.506$ và $23.519$; với một instance cỡ \acrshort{size-xl}, tại 20, 40 và 60 giây là $33.911$, $33.939$ và $33.947$. Phần cải thiện khi tăng ngân sách vượt các mức đã chọn là rất nhỏ.
 
 \subsubsection{Đại lượng đo}
 
@@ -39,9 +39,9 @@ Chất lượng nghiệm được đo bằng độ lệch (\textit{gap}) so vớ
     \mathrm{gap}=100\,\frac{F^{\mathrm{bk}}-F}{|F^{\mathrm{bk}}|},
     \label{eq:ch6:gap}
 \end{equation}
-trong đó $F$ là giá trị hàm mục tiêu~\eqref{eq:ch4:obj} của nghiệm tìm được và $F^{\mathrm{bk}}$ là giá trị tốt nhất đã biết của instance. Với những instance mà Gurobi chứng minh được nghiệm tối ưu cho mô hình quy hoạch tuyến tính nguyên hỗn hợp ở Mục~\ref{sec:ch4:model}, $F^{\mathrm{bk}}$ là giá trị tối ưu. Với các instance còn lại, $F^{\mathrm{bk}}$ là giá trị lớn nhất trong các nghiệm khả thi đã tìm được, gồm nghiệm tốt nhất của Gurobi, kết quả các lần chạy dài của chính thuật toán (10 seed, ngân sách gấp 10 lần) và nghiệm tìm được trong các lần chạy của thuật toán ở các thí nghiệm. Gurobi chứng minh được nghiệm tối ưu cho 11/12 instance cỡ S, 3/12 cỡ M và 3/12 cỡ L của bộ hiệu chỉnh, và cho 18/20 instance cỡ S và 7/20 instance cỡ M của bộ kiểm thử. Gurobi không được chạy trên cỡ L và XL của bộ kiểm thử, nên hai cỡ này dùng nghiệm tốt nhất đã biết theo cách nêu trên. Gap càng nhỏ càng tốt.
+trong đó $F$ là giá trị hàm mục tiêu~\eqref{eq:ch4:obj} của nghiệm tìm được và $F^{\mathrm{bk}}$ là giá trị tốt nhất đã biết của instance. Với những instance mà Gurobi chứng minh được nghiệm tối ưu cho mô hình quy hoạch tuyến tính nguyên hỗn hợp ở Mục~\ref{sec:ch4:model}, $F^{\mathrm{bk}}$ là giá trị tối ưu. Với các instance còn lại, $F^{\mathrm{bk}}$ là giá trị lớn nhất trong các nghiệm khả thi đã tìm được, gồm nghiệm tốt nhất của Gurobi, kết quả các lần chạy dài của chính thuật toán (10 seed, ngân sách gấp 10 lần) và nghiệm tìm được trong các lần chạy của thuật toán ở các thí nghiệm. Gurobi chứng minh được nghiệm tối ưu cho 11/12 instance cỡ \acrshort{size-s}, 3/12 cỡ \acrshort{size-m} và 3/12 cỡ \acrshort{size-l} của bộ hiệu chỉnh, và cho 18/20 instance cỡ \acrshort{size-s} và 7/20 instance cỡ \acrshort{size-m} của bộ kiểm thử. Gurobi không được chạy trên cỡ \acrshort{size-l} và \acrshort{size-xl} của bộ kiểm thử, nên hai cỡ này dùng nghiệm tốt nhất đã biết theo cách nêu trên. Gap càng nhỏ càng tốt.
 
-Mỗi cấu hình được chạy 10 seed trên mỗi instance, 10 lần chạy song song trên cùng một máy. Do ngân sách tính theo thời gian thực nên số vòng lặp mỗi lần chạy phụ thuộc vào tải của máy và kết quả giữa các lần chạy lặp lại có nhiễu. Chạy lặp lại bốn lần cùng một cấu hình (cùng 10 seed) trên bộ hiệu chỉnh cho gap trung bình từ $0.314$ đến $0.339$.
+Mỗi cấu hình được chạy 10 seed trên mỗi instance, 10 lần chạy song song trên cùng một máy. Do ngân sách tính theo thời gian thực nên số vòng lặp mỗi lần chạy phụ thuộc vào tải của máy và kết quả giữa các lần chạy lặp lại có nhiễu. Cấu hình đầy đủ (cùng 10 seed) được chạy lặp lại nhiều lần trong các thí nghiệm của mục này, cho gap trung bình trên bộ hiệu chỉnh từ $0.314$ đến $0.339$.
 
 \subsubsection{Kiểm định thống kê}
 
@@ -57,9 +57,9 @@ Ngoài thuật toán đầy đủ, thực nghiệm sử dụng hai đường cơ
 
 \subsection{Hiệu chỉnh tham số}
 
-Các tham số của \acrshort{alns} được hiệu chỉnh bằng thư viện Optuna với bộ lấy mẫu TPE đa biến, 60 lần thử và 11 tham số tự do. Các ràng buộc giữa các tham số ($\varphi_1+\varphi_2+\varphi_3=1$, $\sigma_1>\sigma_2>\sigma_3>0$, $\delta_{\mathrm{end}}\le\delta_0$) được cài sẵn trong cách biến đổi tham số. Trong đó $\delta_0$ và $\delta_{\mathrm{end}}$ là độ xấu đi tương đối so với $|C(S_0)|$ được chấp nhận với xác suất $0.5$ lúc đầu và lúc cuối, tức $\theta_0=\delta_0|C(S_0)|/\ln 2$ và $\theta_{\mathrm{end}}=\delta_{\mathrm{end}}|C(S_0)|/\ln 2$ với $S_0$ là nghiệm khởi tạo.
+Các tham số của \acrshort{alns} được hiệu chỉnh bằng thư viện Optuna với bộ lấy mẫu \acrshort{tpe} đa biến, 60 lần thử và 11 tham số tự do. Các ràng buộc giữa các tham số ($\varphi_1+\varphi_2+\varphi_3=1$, $\sigma_1>\sigma_2>\sigma_3>0$, $\delta_{\mathrm{end}}\le\delta_0$) được cài sẵn trong cách biến đổi tham số. Trong đó $\delta_0$ và $\delta_{\mathrm{end}}$ là độ xấu đi tương đối so với $|C(S_0)|$ được chấp nhận với xác suất $0.5$ lúc đầu và lúc cuối, tức $\theta_0=\delta_0|C(S_0)|/\ln 2$ và $\theta_{\mathrm{end}}=\delta_{\mathrm{end}}|C(S_0)|/\ln 2$ với $S_0$ là nghiệm khởi tạo.
 
-Hàm mục tiêu của việc hiệu chỉnh là gap trung bình trên bộ hiệu chỉnh ở cả ba cỡ, tính trên 5 seed. Để tránh chọn một bộ tham số chỉ phù hợp với 5 seed này, ba bộ tốt nhất và bộ tham số mặc định ban đầu được chấm lại trên 10 seed khác. Gap trên 10 seed mới của bốn ứng viên lần lượt là $0.238$ (bộ được chọn), $0.350$, $0.385$ và $0.388$ (mặc định), tức bộ được chọn giảm gap khoảng $39\%$ so với mặc định. Bộ tham số được chọn trình bày ở Bảng~\ref{tab:ch6:tuned-params}, riêng hệ số phản ứng $\rho$ được điều chỉnh thêm như mô tả dưới đây.
+Hàm mục tiêu của việc hiệu chỉnh là gap trung bình trên bộ hiệu chỉnh ở cả ba cỡ, tính trên 5 seed. Để tránh chọn một bộ tham số chỉ phù hợp với 5 seed này, ba bộ tốt nhất và bộ tham số mặc định ban đầu được chấm lại trên 10 seed khác. Gap trên 10 seed mới của bốn ứng viên lần lượt là $0.238$ (bộ được chọn), $0.350$ và $0.385$ (hai bộ còn lại trong ba bộ tốt nhất) và $0.388$ (bộ mặc định). Bộ tham số được chọn trình bày ở Bảng~\ref{tab:ch6:tuned-params}, riêng hệ số phản ứng $\rho$ được điều chỉnh thêm như mô tả dưới đây.
 
 \input{tables/6-2-table.tex}
 
@@ -67,28 +67,38 @@ Hệ số phản ứng $\rho$ do Optuna chọn là $0.01$, gần cận dưới c
 
 \subsection{Đóng góp của từng thành phần}
 
-Để đánh giá đóng góp của từng thành phần, mỗi lần thay đổi một thành phần của thuật toán đầy đủ và giữ nguyên các tham số còn lại ở Bảng~\ref{tab:ch6:tuned-params}. Kết quả trên bộ hiệu chỉnh trình bày ở Bảng~\ref{tab:ch6:ablation}.
+Để đánh giá đóng góp của từng thành phần, mỗi lần thay đổi một thành phần của thuật toán đầy đủ và giữ nguyên các tham số còn lại ở Bảng~\ref{tab:ch6:tuned-params}. Kết quả trên bộ hiệu chỉnh trình bày ở Bảng~\ref{tab:ch6:ablation}. Mỗi hàng của bảng là một cấu hình. Cột Gap là gap trung bình trên 36 instance của bộ hiệu chỉnh, ba cột \acrshort{size-s}, \acrshort{size-m}, \acrshort{size-l} là gap trung bình riêng từng cỡ, và cột $\Delta$ là hiệu giữa gap của cấu hình và gap của thuật toán đầy đủ.
 
 \input{tables/6-3-table.tex}
 
+Các ô in đậm trong bảng là giá trị gap nhỏ nhất của cột, không phải kết luận về ý nghĩa thống kê. Ở cột \acrshort{size-s}, bảy cấu hình cùng có gap $0.000$ nên cùng được in đậm. Ở cột Gap, giá trị nhỏ nhất thuộc cấu hình bỏ Random Sequence Removal ($0.332$), thấp hơn thuật toán đầy đủ ($0.339$) là $0.007$. Chênh lệch này nhỏ hơn mức nhiễu khoảng $0.03$ điểm phần trăm và có $p_{\mathrm{Holm}}=1.000$, nên không đủ cơ sở để kết luận cấu hình đó tốt hơn.
+
 \subsubsection{Các thành phần có đóng góp rõ rệt}
 
-Bỏ tìm kiếm cục bộ làm gap tăng từ $0.339$ lên $1.068$, và bỏ tiêu chí \acrshort{sa} (chỉ nhận nghiệm không kém hơn) làm gap tăng lên $0.530$, trong đó cỡ S không còn đạt tối ưu (gap $0.146$). Cả hai đều khác biệt có ý nghĩa thống kê ($p_{\mathrm{Holm}}<0.001$). So với đường cơ sở, \acrshort{grasp} đã hiệu chỉnh đạt gap $2.246$ và chỉ khởi tạo nghiệm đạt $7.348$, đều kém hơn thuật toán đầy đủ có ý nghĩa thống kê. Do \acrshort{grasp} dùng cùng tìm kiếm cục bộ nên khoảng cách này thể hiện giá trị của khung phá hủy và sửa chữa kết hợp tiêu chí \acrshort{sa}.
+Thuật toán đầy đủ có gap trung bình $0.339$. Ở cỡ \acrshort{size-s}, gap bằng $0.000$ (làm tròn đến ba chữ số), tức ở cỡ này thuật toán gần như luôn đạt giá trị tốt nhất đã biết; ở cỡ \acrshort{size-m} và \acrshort{size-l}, gap lần lượt là $0.595$ và $0.423$. Cỡ M có gap cao nhất trong ba cỡ. Các instance cỡ \acrshort{size-m} của bộ hiệu chỉnh có áp lực thời gian cao hơn các cỡ còn lại (từ $1.51$ đến $3.51$, Bảng~\ref{tab:ch6:instances}), nhưng thực nghiệm này không đủ để tách riêng ảnh hưởng của yếu tố đó.
+
+Trong các thành phần được khảo sát, tìm kiếm cục bộ có ảnh hưởng lớn nhất. Khi bỏ nó, gap tăng từ $0.339$ lên $1.068$, gấp khoảng $3.2$ lần, và tăng ở cả ba cỡ ($0.327$ ở cỡ \acrshort{size-s}, $1.547$ ở cỡ \acrshort{size-m} và $1.329$ ở cỡ \acrshort{size-l}). Bỏ tiêu chí \acrshort{sa} (chỉ nhận nghiệm không kém hơn) làm gap tăng lên $0.530$, gấp khoảng $1.6$ lần: cỡ \acrshort{size-s} không còn đạt tối ưu ($0.146$ thay vì $0.000$), cỡ \acrshort{size-m} tăng lên $0.815$ và cỡ \acrshort{size-l} lên $0.629$. Cả hai chênh lệch đều có ý nghĩa thống kê ($p_{\mathrm{Holm}}<0.001$).
+
+Hai đường cơ sở kém hơn thuật toán đầy đủ ở cả ba cỡ: \acrshort{grasp} đã hiệu chỉnh có gap $2.246$ (gấp khoảng $6.6$ lần) và chỉ khởi tạo nghiệm có gap $7.348$ (gấp khoảng $21.7$ lần), cả hai với $p_{\mathrm{Holm}}<0.001$. Do \acrshort{grasp} dùng cùng tìm kiếm cục bộ nên khoảng cách này thể hiện giá trị của khung phá hủy và sửa chữa kết hợp tiêu chí \acrshort{sa}.
 
 \subsubsection{Các thành phần chưa phân biệt được}
 
-Việc bỏ từng toán tử phá hủy làm gap thay đổi từ $-0.007$ đến $+0.022$, và các chênh lệch này không có ý nghĩa thống kê. Tương tự, chọn toán tử ngẫu nhiên thay cho cơ chế trọng số thích ứng cho gap $0.363$ ($+0.024$, $p_{\mathrm{Holm}}=0.145$). Với toán tử sửa chữa, Random-order đứng một mình gần bằng thuật toán đầy đủ ($0.357$), còn Regret-position đứng một mình cho gap $0.663$ nhưng chênh lệch này tập trung ở cỡ S (gap $0.918$, trong khi ở cỡ M và L là $0.622$ và $0.447$). Vì chỉ một số instance chịu ảnh hưởng nên kiểm định theo cặp không cho kết quả có ý nghĩa ($p_{\mathrm{Holm}}=0.272$).
+Việc bỏ từng toán tử phá hủy làm gap thay đổi như sau: $+0.022$ khi bỏ Random Removal, $+0.012$ khi bỏ Worst Removal, $+0.018$ khi bỏ Shaw Removal và $-0.007$ khi bỏ Random Sequence Removal. Cả bốn chênh lệch đều có $p_{\mathrm{Holm}}=1.000$ và nằm trong hoặc gần mức nhiễu khoảng $0.03$ điểm phần trăm, nên thực nghiệm không cho biết toán tử nào có ích hay thừa. Tương tự, chọn toán tử ngẫu nhiên thay cho cơ chế trọng số thích ứng cho gap $0.363$ ($+0.024$, $p_{\mathrm{Holm}}=0.145$). Với toán tử sửa chữa, Random-order đứng một mình gần bằng thuật toán đầy đủ ($0.357$), còn Regret-position đứng một mình cho gap $0.663$ nhưng chênh lệch này tập trung ở cỡ \acrshort{size-s} (gap $0.918$, trong khi ở cỡ \acrshort{size-m} và \acrshort{size-l} là $0.622$ và $0.447$). Vì chỉ một số instance chịu ảnh hưởng nên kiểm định theo cặp không cho kết quả có ý nghĩa ($p_{\mathrm{Holm}}=0.272$).
 
 Các thành phần này có thể đóng góp khác nhau, nhưng ở cỡ mẫu và mức biến động hiện tại, kiểm định không đủ để chỉ ra sự khác nhau giữa chúng.
 
 \subsection{Kết quả trên bộ kiểm thử}
 \label{sec:ch6:test-results}
 
-Sau khi các tham số và thiết kế đã được chốt trên bộ hiệu chỉnh, thuật toán được đánh giá một lần trên bộ kiểm thử gồm 66 instance (Bảng~\ref{tab:ch6:test-results}), với bộ tham số ở Bảng~\ref{tab:ch6:tuned-params}, ngân sách thời gian đã chọn cho từng cỡ và 10 seed mỗi instance. Giá trị tốt nhất đã biết được xác định như ở mục thiết lập thực nghiệm. Với những instance chưa có nghiệm tối ưu được chứng minh, gap đo mức độ gần với nghiệm tốt nhất đã tìm được, không phải khoảng cách tới nghiệm tối ưu.
+Sau khi các tham số và thiết kế đã được chốt trên bộ hiệu chỉnh, thuật toán được đánh giá trên bộ kiểm thử gồm 66 instance (Bảng~\ref{tab:ch6:test-results}), với bộ tham số ở Bảng~\ref{tab:ch6:tuned-params}, ngân sách thời gian đã chọn cho từng cỡ và 10 seed mỗi instance. Giá trị tốt nhất đã biết được xác định như ở mục thiết lập thực nghiệm. Với những instance chưa có nghiệm tối ưu được chứng minh, gap đo mức độ gần với nghiệm tốt nhất đã tìm được, không phải khoảng cách tới nghiệm tối ưu.
 
 \input{tables/6-4-table.tex}
 
-\acrshort{alns} đạt gap trung bình $0.279\%$ trên toàn bộ kiểm thử, so với $1.349\%$ của \acrshort{grasp} đã hiệu chỉnh và $5.989\%$ của nghiệm khởi tạo. Chênh lệch giữa \acrshort{alns} và hai đường cơ sở có ý nghĩa thống kê ($p_{\mathrm{Holm}}<0.001$) và xuất hiện ở cả bốn cỡ. \acrshort{alns} đạt giá trị tốt nhất đã biết ở $51.1\%$ số lần chạy, so với $24.2\%$ của \acrshort{grasp} và $4.5\%$ của nghiệm khởi tạo. Toàn bộ 660 lần chạy của mỗi cấu hình đều cho lịch trình khả thi. Thứ tự các thuật toán và độ lớn tương đối của khoảng cách giữa chúng giống với kết quả trên bộ hiệu chỉnh (Bảng~\ref{tab:ch6:ablation}), nên kết quả không bị chi phối bởi việc tham số được chọn trên bộ hiệu chỉnh.
+\acrshort{alns} có gap thấp nhất ở mọi cột của Bảng~\ref{tab:ch6:test-results}. Trên 66 instance, gap trung bình của \acrshort{alns} là $0.279\%$, trong khi gap của \acrshort{grasp} đã hiệu chỉnh ($1.349\%$) gấp khoảng $4.8$ lần và gap của nghiệm khởi tạo ($5.989\%$) gấp khoảng $21.5$ lần. Chênh lệch giữa \acrshort{alns} và hai đường cơ sở có ý nghĩa thống kê ($p_{\mathrm{Holm}}<0.001$). \acrshort{alns} đạt giá trị tốt nhất đã biết ở $51.1\%$ số lần chạy, so với $24.2\%$ của \acrshort{grasp} và $4.5\%$ của nghiệm khởi tạo. Toàn bộ 660 lần chạy của mỗi cấu hình đều cho lịch trình khả thi.
+
+Xét theo cỡ, ở cỡ \acrshort{size-s} gap của \acrshort{alns} chỉ là $0.004$, và Gurobi chứng minh được nghiệm tối ưu cho $18/20$ instance ở cỡ này; \acrshort{grasp} đạt $0.662$. Gap của \acrshort{alns} tăng lên $0.304$ ở cỡ \acrshort{size-m} và cao nhất ở cỡ \acrshort{size-l} ($0.570$). Thực nghiệm này không cho biết nguyên nhân của mức tăng ở cỡ \acrshort{size-l}, và chưa thể kết luận thuật toán kém đi theo quy mô vì gap ở cỡ \acrshort{size-xl} lại thấp ($0.139$). Cần thận trọng khi đọc số này: ở cỡ \acrshort{size-l} và \acrshort{size-xl} Gurobi không được chạy nên giá trị tốt nhất đã biết chỉ lấy từ các lần chạy dài của chính thuật toán, và cỡ \acrshort{size-xl} chỉ có 6 instance. Vì vậy gap ở hai cỡ này đo mức độ gần với các lần chạy dài, không so sánh trực tiếp được với gap ở cỡ \acrshort{size-s} và \acrshort{size-m}. Ở cả ba cỡ \acrshort{size-m}, \acrshort{size-l} và \acrshort{size-xl}, gap của \acrshort{grasp} gấp khoảng từ $3.9$ lần (cỡ \acrshort{size-l}) đến $7.9$ lần (cỡ \acrshort{size-xl}) gap của \acrshort{alns}.
+
+Thứ tự các thuật toán và độ lớn tương đối của khoảng cách giữa chúng giống với kết quả trên bộ hiệu chỉnh (Bảng~\ref{tab:ch6:ablation}). Điều này gợi ý rằng kết quả không bị chi phối bởi việc tham số được chọn trên bộ hiệu chỉnh, dù không thể loại trừ hoàn toàn ảnh hưởng đó.
 
 \subsection{Hạn chế của đánh giá}
 

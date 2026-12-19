@@ -5,7 +5,7 @@
 	\label{tab:ch6:test-results}
 	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X *{7}{r}}
 		\toprule
-		\textbf{Cấu hình} & \textbf{Gap} & \textbf{S} & \textbf{M} & \textbf{L} & \textbf{XL} & \textbf{$\Delta$} & \textbf{$p_{\mathrm{Holm}}$} \\
+		\textbf{Cấu hình} & \textbf{Gap} & \textbf{\acrshort{size-s}} & \textbf{\acrshort{size-m}} & \textbf{\acrshort{size-l}} & \textbf{\acrshort{size-xl}} & \textbf{$\Delta$} & \textbf{$p_{\mathrm{Holm}}$} \\
 		\midrule
 		ALNS (bốn toán tử phá hủy) & \textbf{0.279} & \textbf{0.004} & \textbf{0.304} & \textbf{0.570} & \textbf{0.139} & -- & -- \\
 		\midrule
@@ -14,5 +14,5 @@
 		\bottomrule
 	\end{tabularx}
 	\par\vspace{2pt}
-	{\footnotesize\justifying\noindent $\Delta$: gap của cấu hình trừ gap của ALNS (dương là kém hơn). $p_{\mathrm{Holm}}$: kiểm định Wilcoxon theo cặp trên 66 instance, hiệu chỉnh Holm cho 2 phép so sánh; $^{*}$ là $p_{\mathrm{Holm}}<0.05$. In đậm: giá trị gap nhỏ nhất (tốt nhất) trong mỗi cột.\par}
+	{\footnotesize\justifying\noindent $\Delta$: gap của cấu hình trừ gap của ALNS (dương là kém hơn).\par\noindent $p_{\mathrm{Holm}}$: kiểm định Wilcoxon theo cặp trên 66 instance, hiệu chỉnh Holm cho 2 phép so sánh.\par\noindent $^{*}$ là $p_{\mathrm{Holm}}<0.05$.\par\noindent In đậm: giá trị gap nhỏ nhất trong cột, tức cấu hình cho nghiệm gần giá trị tốt nhất đã biết nhất ở cột đó (gap càng nhỏ càng tốt); các ô bằng nhau đều được in đậm.\par\noindent In đậm không có nghĩa là khác biệt có ý nghĩa thống kê, điều này được thể hiện ở cột $p_{\mathrm{Holm}}$.\par}
 \end{table}

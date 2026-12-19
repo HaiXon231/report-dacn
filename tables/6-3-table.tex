@@ -1,11 +1,11 @@
-\begin{table}[htbp]
+\begin{table}[h]
 	\centering
 	\small
 	\caption{Kết quả thí nghiệm loại bỏ thành phần trên bộ hiệu chỉnh (gap trung bình theo \%, 10 seed mỗi instance)}
 	\label{tab:ch6:ablation}
 	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X *{6}{r}}
 		\toprule
-		\textbf{Cấu hình} & \textbf{Gap} & \textbf{S} & \textbf{M} & \textbf{L} & \textbf{$\Delta$} & \textbf{$p_{\mathrm{Holm}}$} \\
+		\textbf{Cấu hình} & \textbf{Gap} & \textbf{\acrshort{size-s}} & \textbf{\acrshort{size-m}} & \textbf{\acrshort{size-l}} & \textbf{$\Delta$} & \textbf{$p_{\mathrm{Holm}}$} \\
 		\midrule
 		Toàn bộ thuật toán & 0.339 & \textbf{0.000} & 0.595 & \textbf{0.423} & -- & -- \\
 		\midrule
@@ -26,5 +26,5 @@
 		\bottomrule
 	\end{tabularx}
 	\par\vspace{2pt}
-	{\footnotesize\justifying\noindent $\Delta$: gap của cấu hình trừ gap của thuật toán đầy đủ (dương là kém hơn). $p_{\mathrm{Holm}}$: kiểm định Wilcoxon theo cặp trên 36 instance, hiệu chỉnh Holm riêng trong từng khối của bảng (các khối ngăn cách bởi đường kẻ ngang): bỏ từng toán tử phá hủy (4 phép), toán tử sửa chữa (2 phép), thành phần của khung (3 phép) và đường cơ sở (2 phép); $^{*}$ là $p_{\mathrm{Holm}}<0.05$. In đậm: giá trị gap nhỏ nhất (tốt nhất) trong mỗi cột.\par}
+	{\footnotesize\justifying\noindent $\Delta$: gap của cấu hình trừ gap của thuật toán đầy đủ (dương là kém hơn).\par\noindent $p_{\mathrm{Holm}}$: kiểm định Wilcoxon theo cặp trên 36 instance (các instance có chênh lệch bằng 0 không đóng góp vào kiểm định), hiệu chỉnh Holm riêng trong từng khối của bảng (các khối ngăn cách bởi đường kẻ ngang): bỏ từng toán tử phá hủy (4 phép), toán tử sửa chữa (2 phép), thành phần của khung (3 phép) và đường cơ sở (2 phép).\par\noindent $^{*}$ là $p_{\mathrm{Holm}}<0.05$.\par\noindent \par\noindent In đậm: giá trị gap nhỏ nhất trong cột, tức cấu hình cho nghiệm gần giá trị tốt nhất đã biết nhất ở cột đó (gap càng nhỏ càng tốt); các ô bằng nhau đều được in đậm.\par\noindent In đậm không có nghĩa là khác biệt có ý nghĩa thống kê, điều này được thể hiện ở cột $p_{\mathrm{Holm}}$.\par}
 \end{table}
